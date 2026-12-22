@@ -38,7 +38,7 @@ or town. On each one:
 - **tap the card** to see how many people are waiting and in care for each triage code, notices such
   as closures, the address and the phone number;
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
-  it to jump there.
+  it to jump there and open its card.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one (5, 10 or 20); the less crowded ones

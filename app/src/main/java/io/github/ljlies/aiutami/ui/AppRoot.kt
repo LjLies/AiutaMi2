@@ -85,7 +85,7 @@ fun AppRoot(vm: AppViewModel) {
                     ListActions(
                         onEmergency = { screen = Screen.EMERGENCY }, onSettings = { screen = Screen.SETTINGS }, onAskPermission = { ask.launch(LOCATION) },
                         onSort = vm::setSort, onFilter = vm::setFilter, onSaved = vm::setSaved, onQuery = vm::search,
-                        onToggle = vm::toggle, onBookmark = vm::bookmark, onRefresh = vm::refresh,
+                        onToggle = vm::toggle, onOpen = vm::open, onBookmark = vm::bookmark, onRefresh = vm::refresh,
                     )
                 },
             )

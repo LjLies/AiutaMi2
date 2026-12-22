@@ -184,6 +184,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         choice.update { it.copy(expanded = if (key in it.expanded) it.expanded - key else it.expanded + key) }
     }
 
+    /** Unfolds a card that something else led to. */
+    fun open(key: String) {
+        hold(20_000)
+        choice.update { it.copy(expanded = it.expanded + key) }
+    }
+
     fun setSort(sort: Sort) { settings.sort = sort; choice.update { it.copy(sort = sort) } }
     fun setFilter(filter: Filter) { settings.filter = filter; choice.update { it.copy(filter = filter) } }
     fun setSaved(saved: Boolean) = choice.update { it.copy(saved = saved) }

@@ -10,6 +10,7 @@ import android.content.Intent
 import android.location.Location
 import android.location.LocationManager
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasContentDescription
@@ -18,6 +19,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -29,7 +31,9 @@ import androidx.compose.ui.test.swipeUp
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.WebHttp
+import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assume.assumeTrue
@@ -170,6 +174,36 @@ class AppTest {
             list.performTouchInput { swipeDown(startY = centerY, endY = centerY + height / 3) }
             compose.onNodeWithText("Best balance").assertIsDisplayed()
             compose.onNodeWithText("Policlinico Milano").assertDoesNotExist()
+        }
+    }
+
+    /** Even from the end of the list, where there's nowhere to scroll until the card has unfolded. */
+    @Test
+    fun suggestionLeadsToItsCard() {
+        val fresh = WebHttp.current
+        lateinit var last: JSONObject
+        WebHttp.current = io.github.ljlies.aiutami.er.Http { q ->
+            if ("lista" !in q.url) return@Http fresh.send(q)
+            val json = JSONObject(fresh.send(q))
+            val rooms = json.getJSONArray("output").let { a -> (0 until a.length()).map(a::getJSONObject) }
+            fun far(r: JSONObject) = Geo.distance(45.4642, 9.19, r.getString("lat").toDouble(), r.getString("lon").toDouble())
+            // All full, but for the last one in the list
+            last = rooms.filter { it.getString("nome").endsWith("PS Generale") && far(it) < 10_000 }.maxBy(::far)
+            for (r in rooms) r.put("indAff", if (r === last) "10" else "313")
+            json.toString()
+        }
+        run {
+            waitFor("157%")
+            compose.onNodeWithText("Specialised").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodesWithText("Paediatric").fetchSemanticsNodes().isEmpty() }
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Search for others"))
+            val address = hasText(last.getString("indirizzo"), substring = true)
+            compose.onAllNodes(address).assertCountEquals(0)
+            compose.onAllNodesWithText("Less crowded", substring = true).onLast().performClick()
+            waitFor(address)
+            compose.mainClock.advanceTimeBy(3_000)
+            compose.onNode(address).assertIsDisplayed()
+            compose.onAllNodesWithText(last.getString("nome").removeSuffix(" PS Generale")).onLast().assertIsDisplayed()
         }
     }
 

@@ -4,7 +4,9 @@
 package io.github.ljlies.aiutami.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -89,13 +91,18 @@ fun FacilityCard(
     onBookmark: () -> Unit,
     onSuggestion: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** For a moment, to show that this is the one */
+    highlighted: Boolean = false,
     now: Instant = Instant.now(),
 ) {
     val colors = MaterialTheme.colorScheme
     val quiet = e.minor && !expanded
+    val container by animateColorAsState(
+        if (highlighted) colors.secondaryContainer else if (quiet) colors.surfaceContainerLow else colors.surfaceContainer, tween(400), label = "card",
+    )
     Card(
         onClick = onToggle, modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = if (quiet) colors.surfaceContainerLow else colors.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = container),
     ) {
         Column(
             // Everything is in the same place on all cards: the smaller ones are only lower and lighter

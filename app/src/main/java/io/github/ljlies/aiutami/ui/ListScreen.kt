@@ -59,8 +59,11 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -84,6 +87,8 @@ import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Filter
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Sort
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -97,9 +102,13 @@ class ListActions(
     val onSaved: (Boolean) -> Unit = {},
     val onQuery: (String?) -> Unit = {},
     val onToggle: (String) -> Unit = {},
+    val onOpen: (String) -> Unit = {},
     val onBookmark: (Entry) -> Unit = {},
     val onRefresh: () -> Unit = {},
 )
+
+private const val UNFOLDING_MS = 450L
+private const val POINTED_OUT_MS = 1200L
 
 /**
  * The emergency rooms nearby, or the bookmarked ones. The bar on top always stays, for the emergency
@@ -119,6 +128,8 @@ fun ListScreen(
     BackHandler(searching) { actions.onQuery(null) }
     BackHandler(!searching && state.saved) { actions.onSaved(false) }
     val scope = rememberCoroutineScope()
+    var jump by remember { mutableStateOf<Job?>(null) }
+    var pointedOut by remember { mutableStateOf<String?>(null) }
     val controls = rememberTopAppBarState()
     val behavior = TopAppBarDefaults.enterAlwaysScrollBehavior(controls, canScroll = {
         controls.heightOffset < 0 || listState.canScrollForward || listState.canScrollBackward
@@ -176,9 +187,22 @@ fun ListScreen(
                             onToggle = { actions.onToggle(e.key) }, onBookmark = { actions.onBookmark(e) },
                             onSuggestion = { key ->
                                 val i = state.entries.indexOfFirst { it.key == key }
-                                if (i >= 0) scope.launch { listState.animateScrollToItem(i + if (warned) 1 else 0) }
+                                if (i >= 0) {
+                                    val item = i + if (warned) 1 else 0
+                                    actions.onOpen(key)
+                                    jump?.cancel()
+                                    jump = scope.launch {
+                                        pointedOut = key
+                                        listState.animateScrollToItem(item)
+                                        // At the end of the list there's only room to go there once it has unfolded
+                                        delay(UNFOLDING_MS)
+                                        if (listState.firstVisibleItemIndex != item) listState.animateScrollToItem(item)
+                                        delay(POINTED_OUT_MS)
+                                        pointedOut = null
+                                    }
+                                }
                             },
-                            modifier = Modifier.animateItem(),
+                            modifier = Modifier.animateItem(), highlighted = e.key == pointedOut,
                         )
                     }
                     if (ready && !searching && !state.saved && state.entries.isNotEmpty()) item(key = 2) {
