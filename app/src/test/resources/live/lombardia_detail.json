@@ -1,0 +1,57 @@
+{
+ "codice": "OK",
+ "descrizione": "OK",
+ "output": {
+  "nomeStrut": "Pres Ospedaliero Montichiari",
+  "nomePs": "PS Generale",
+  "livelloPs": "PS",
+  "retePat": [
+   "STROKE"
+  ],
+  "aperto": "true",
+  "attesaG": null,
+  "attesaV": null,
+  "ultimoAgg": "2026-12-22T15:50:21.400Z",
+  "lat": "45.410775",
+  "lon": "10.406654",
+  "indAff": 130,
+  "specialita": [
+   "*Il PS  è attualmente coinvolto nella cantierizzazione lavori strutturali in adeguamento",
+   " alla normativa antisismica e antincendio (conclusione dei lavori prevista al 30/06/2026)"
+  ],
+  "indirizzo": "Via Giuseppe Ciotti, 154",
+  "cap": "25018",
+  "comune": "Montichiari",
+  "provincia": "Brescia",
+  "telefono": "03099631",
+  "messaggioApp": null,
+  "calcoloIndiceAff": "true",
+  "livelli": [
+   {
+    "livello": "1",
+    "attesa": 0,
+    "trat": 0
+   },
+   {
+    "livello": "2",
+    "attesa": 0,
+    "trat": 1
+   },
+   {
+    "livello": "3",
+    "attesa": 0,
+    "trat": 6
+   },
+   {
+    "livello": "4",
+    "attesa": 0,
+    "trat": 4
+   },
+   {
+    "livello": "5",
+    "attesa": 0,
+    "trat": 0
+   }
+  ]
+ }
+}

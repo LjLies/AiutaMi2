@@ -1,0 +1,99 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.aiutami.regions
+
+import io.github.ljlies.aiutami.er.Facility
+import io.github.ljlies.aiutami.er.Http
+import io.github.ljlies.aiutami.er.Label
+import io.github.ljlies.aiutami.er.Reading
+import io.github.ljlies.aiutami.er.TriageCode
+import java.io.IOException
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+
+/** An emergency room as a live service gives it, and what it says of it now. */
+data class Live(val facility: Facility, val reading: Reading)
+
+/**
+ * A live service, covering a region or part of one. To add one, implement this in a file of its
+ * own and list it in [Regions]; docs/REGIONS.md says how.
+ *
+ * Everything about a service stays in its own file: addresses, formats, triage colours, and how its
+ * figures become the app's crowding scale.
+ */
+interface Region {
+    /** Stays the same for good: it's in the facilities' keys, which bookmarks use. */
+    val id: String
+    /** Who publishes the data, as shown in the app */
+    val publisher: String
+    /** The page for people that shows the same data */
+    val website: String
+    /** False if this build can't use the service */
+    val enabled: Boolean get() = true
+
+    /**
+     * What the service says now. [wanted] are the catalogue's facilities of this service that are of
+     * interest, for services that would otherwise take many requests; the others return everything.
+     */
+    @Throws(IOException::class)
+    fun fetch(wanted: List<Facility>, http: Http): List<Live>
+
+    /** Whether [details] tells more than [fetch] */
+    val hasDetails: Boolean get() = false
+
+    /** More about one emergency room, in a request of its own. */
+    @Throws(IOException::class)
+    fun details(key: String, http: Http): Live = throw UnsupportedOperationException()
+}
+
+object Regions {
+    /** The live services in this build */
+    val all: List<Region> = listOf(Lombardia, Veneto, Liguria, Trentino, AltoAdige, ToscanaSudEst, Palermo).filter { it.enabled }
+
+    private val byId = all.associateBy { it.id }
+
+    /** The live service that [facility] comes from, if any. */
+    fun of(facility: Facility): Region? = byId[facility.source]
+}
+
+/** The national triage scale since 2019, which most regions use. */
+object NationalTriage {
+    val RED = TriageCode("red", 0xFFD32F2F, Label.EMERGENCY)
+    val ORANGE = TriageCode("orange", 0xFFF57C00, Label.URGENT)
+    val AZURE = TriageCode("azure", 0xFF29B6F6, Label.DEFERRABLE)
+    val GREEN = TriageCode("green", 0xFF43A047, Label.MINOR)
+    val WHITE = TriageCode("white", 0xFFFFFFFF, Label.NOT_URGENT)
+    /** Still used for the third code in some places */
+    val YELLOW = TriageCode("yellow", 0xFFFDD835, Label.DEFERRABLE)
+
+    val codes = listOf(RED, ORANGE, AZURE, GREEN, WHITE)
+}
+
+/** Help for reading what the services send. */
+internal object Read {
+    private val ITALY: ZoneId = ZoneId.of("Europe/Rome")
+    private val SPACES = Regex("\\s+")
+    private val ENTITIES = mapOf("&amp;" to "&", "&quot;" to "\"", "&#039;" to "'", "&#39;" to "'", "&apos;" to "'", "&nbsp;" to " ", "&agrave;" to "à",
+        "&egrave;" to "è", "&eacute;" to "é", "&igrave;" to "ì", "&ograve;" to "ò", "&ugrave;" to "ù", "&rsquo;" to "’")
+    private val ENTITY = Regex("&#?\\w+;")
+
+    /** A time in Italy, written as [pattern]; null if it isn't one. */
+    fun time(text: String?, pattern: String): Instant? = try {
+        LocalDateTime.parse(text!!.trim(), DateTimeFormatter.ofPattern(pattern)).atZone(ITALY).toInstant()
+    } catch (e: RuntimeException) {
+        null
+    }
+
+    fun tidy(text: String) = text.replace(ENTITY) { ENTITIES[it.value] ?: it.value }.replace(SPACES, " ").trim(' ', '-', ',')
+
+    /** The service changed its format: better a failure than wrong figures. */
+    fun unexpected(what: String): Nothing = throw IOException("Unexpected answer: $what")
+}
+
+/** org.json gives the word "null" for a null. */
+internal fun org.json.JSONObject.text(name: String): String = if (isNull(name)) "" else optString(name).trim()
+
+internal fun org.json.JSONObject.int(name: String): Int? = text(name).toDoubleOrNull()?.toInt()

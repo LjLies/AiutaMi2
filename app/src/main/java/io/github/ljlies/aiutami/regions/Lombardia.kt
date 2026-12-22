@@ -1,0 +1,130 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.aiutami.regions
+
+import io.github.ljlies.aiutami.BuildConfig
+import io.github.ljlies.aiutami.er.Count
+import io.github.ljlies.aiutami.er.Crowding
+import io.github.ljlies.aiutami.er.Facility
+import io.github.ljlies.aiutami.er.Http
+import io.github.ljlies.aiutami.er.HttpError
+import io.github.ljlies.aiutami.er.Kind
+import io.github.ljlies.aiutami.er.Reading
+import io.github.ljlies.aiutami.er.Request
+import org.json.JSONArray
+import org.json.JSONException
+import org.json.JSONObject
+
+/**
+ * The service behind Regione Lombardia's app (SALUTILE Pronto Soccorso).
+ *
+ * One request lists every emergency room with its crowding index; how many people there are, by
+ * code, takes a request for each. Both need a token, obtained with the app's own client credentials
+ * rather than anyone's account. Those aren't in the source code: a build without them
+ * (LOMBARDY_CLIENT, see docs/REGIONS.md) leaves this service out.
+ *
+ * The index is worked out like NEDOCS. The official app says not crowded up to 50, crowded up to
+ * 140, extremely crowded above, and stops at 180; the service doesn't, and more than 300 isn't rare.
+ */
+object Lombardia : Region {
+    override val id = "lombardia"
+    override val publisher = "Regione Lombardia"
+    override val website = "https://www.fascicolosanitario.regione.lombardia.it/"
+    override val enabled get() = BuildConfig.LOMBARDY_CLIENT.isNotEmpty()
+    override val hasDetails = true
+
+    private const val HOST = "https://api.servizirl.it"
+    private const val LIST = "/c/servizi.rl/siss/euol/v2.0.0/v2/lista-pronto-soccorso"
+    private const val DETAIL = "/c/servizi.rl/siss/euol/v3.0.0/v3/dettaglio-pronto-soccorso"
+    private const val TOKEN = "/oauth2/token?grant_type=client_credentials&scope=ref_euol%20gp_app"
+
+    // What "specialita" lists besides notices: true of most general ones, and no news to anyone
+    private val DEPARTMENTS = setOf("uo pediatria", "punto nascita")
+
+    @Volatile private var token: Pair<String, Long>? = null
+
+    override fun fetch(wanted: List<Facility>, http: Http): List<Live> =
+        parseList(call(LIST, JSONObject().put("sigla", "").put("lat", "0").put("lon", "0").put("distance", "false"), http))
+
+    override fun details(key: String, http: Http): Live =
+        parseDetail(key, call(DETAIL, JSONObject().put("id", key.substringAfter(':')), http))
+
+    private fun call(path: String, body: JSONObject, http: Http): String {
+        val headers = { fresh: Boolean -> mapOf("Authorization" to "Bearer " + token(http, fresh), "Content-Type" to "application/json") }
+        return try {
+            http.send(Request(HOST + path, body.toString(), headers(false)))
+        } catch (e: HttpError) {
+            if (e.code != 401) throw e
+            http.send(Request(HOST + path, body.toString(), headers(true)))
+        }
+    }
+
+    @Synchronized
+    private fun token(http: Http, fresh: Boolean): String {
+        val now = System.nanoTime() / 1_000_000_000
+        token?.let { (t, until) -> if (!fresh && now < until) return t }
+        val answer = JSONObject(http.send(Request(HOST + TOKEN, "", mapOf(
+            "Authorization" to "Basic " + BuildConfig.LOMBARDY_CLIENT, "Content-Type" to "application/x-www-form-urlencoded",
+        ))))
+        val t = answer.text("access_token").ifEmpty { Read.unexpected("no token") }
+        token = t to now + answer.optLong("expires_in", 300) - 60
+        return t
+    }
+
+    fun parseList(json: String): List<Live> {
+        val rows = output(json) as? JSONArray ?: Read.unexpected("no list")
+        return (0 until rows.length()).map { rows.getJSONObject(it) }.map { r ->
+            val name = r.text("nome")
+            Live(
+                Facility(
+                    "$id:" + r.text("id"), Read.tidy(name.removeSuffix("PS Generale")), Kind.guess(name),
+                    r.text("lat").toDoubleOrNull(), r.text("lon").toDoubleOrNull(), Read.tidy(r.text("indirizzo")),
+                    Read.tidy(r.text("comune")),
+                ),
+                Reading(time(r), index(r), open = r.text("aperto") != "false"),
+            )
+        }
+    }
+
+    fun parseDetail(key: String, json: String): Live {
+        val r = output(json) as? JSONObject ?: Read.unexpected("no detail")
+        val name = r.text("nomeStrut") + " " + r.text("nomePs")
+        val levels = r.optJSONArray("livelli") ?: JSONArray()
+        val counts = (0 until levels.length()).map { levels.getJSONObject(it) }.mapNotNull { l ->
+            val code = NationalTriage.codes.getOrNull((l.int("livello") ?: 0) - 1) ?: return@mapNotNull null
+            Count(code, l.int("attesa"), l.int("trat"))
+        }.filter { it.total != null }
+        return Live(
+            Facility(
+                key, Read.tidy(name.removeSuffix("PS Generale")), Kind.guess(name),
+                r.text("lat").toDoubleOrNull(), r.text("lon").toDoubleOrNull(), Read.tidy(r.text("indirizzo")),
+                Read.tidy(r.text("comune")), phone = r.text("telefono"),
+            ),
+            Reading(time(r), index(r), counts, r.text("aperto") != "false", notices(r)),
+        )
+    }
+
+    /** Closures, opening hours and the like come among the departments, between asterisks, long ones in pieces. */
+    private fun notices(r: JSONObject): List<String> {
+        val words = r.optJSONArray("specialita") ?: JSONArray()
+        val found = mutableListOf<String>()
+        for (i in 0 until words.length()) {
+            val w = Read.tidy(words.optString(i).replace('*', ' '))
+            if (w.isEmpty() || w.lowercase() in DEPARTMENTS) continue
+            if (found.isNotEmpty() && w[0].isLowerCase()) found[found.lastIndex] += " $w" else found += w
+        }
+        return found + listOf(Read.tidy(r.text("messaggioApp"))).filter { it.isNotEmpty() }
+    }
+
+    private fun output(json: String): Any? = try {
+        JSONObject(json).opt("output")
+    } catch (e: JSONException) {
+        Read.unexpected("not JSON")
+    }
+
+    private fun index(r: JSONObject) = r.int("indAff")?.let { Crowding(it.coerceAtLeast(0), it.toString()) }
+
+    /** Ends in Z, as if it were UTC, but it's the time in Italy. */
+    private fun time(r: JSONObject) = Read.time(r.text("ultimoAgg").take(19), "yyyy-MM-dd'T'HH:mm:ss")
+}

@@ -1,0 +1,3 @@
+Responses captured from public health services, kept unchanged or shortened as test fixtures, so
+that the app's parsers are tested against the real formats. They belong to those services; they
+are not covered by this project's licence and are not part of the app.

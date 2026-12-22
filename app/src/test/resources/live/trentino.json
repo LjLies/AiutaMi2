@@ -1,0 +1,497 @@
+[
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "1",
+      "azzurro": "0",
+      "arancio": "5",
+      "rosso": "1"
+     },
+     "ospedale": "Pronto Soccorso Generale Borgo",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto Soccorso Generale Borgo",
+     "attesa": {
+      "bianco": "1",
+      "verde": "1",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "2",
+      "azzurro": "3",
+      "arancio": "6",
+      "rosso": "1"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "004-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto Soccorso Generale Borgo",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154501"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "2",
+      "rosso": "1"
+     },
+     "ospedale": "Pronto soccorso generale Rovereto",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso generale Rovereto",
+     "attesa": {
+      "bianco": "2",
+      "verde": "8",
+      "azzurro": "3",
+      "arancio": "2",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "1",
+      "verde": "7",
+      "azzurro": "5",
+      "arancio": "6",
+      "rosso": "1"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "006-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso generale Rovereto",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154501"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "1",
+      "verde": "0",
+      "azzurro": "5",
+      "arancio": "6",
+      "rosso": "2"
+     },
+     "ospedale": "Pronto soccorso Generale Trento",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Generale Trento",
+     "attesa": {
+      "bianco": "0",
+      "verde": "22",
+      "azzurro": "7",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "1",
+      "verde": "11",
+      "azzurro": "20",
+      "arancio": "21",
+      "rosso": "4"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "001-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Generale Trento",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "1",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto soccorso Pediatrico Trento",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Pediatrico Trento",
+     "attesa": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "1",
+      "azzurro": "1",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "001-PS-PSP",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Pediatrico Trento",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "2",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto soccorso Chirurgico-Traumatologico Trento",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Chirurgico-Traumatologico Trento",
+     "attesa": {
+      "bianco": "0",
+      "verde": "3",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "2",
+      "azzurro": "2",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "001-PS-PSO",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Chirurgico-Traumatologico Trento",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto soccorso Ginecologico Trento",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Ginecologico Trento",
+     "attesa": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "1",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "1",
+      "azzurro": "1",
+      "arancio": "1",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "001-PS-PSG",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Ginecologico Trento",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto soccorso Oculistico Trento",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Oculistico Trento",
+     "attesa": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "1",
+      "verde": "2",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "001-PS-PSC",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Oculistico Trento",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "1",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto soccorso Tione",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto soccorso Tione",
+     "attesa": {
+      "bianco": "1",
+      "verde": "2",
+      "azzurro": "3",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "1",
+      "azzurro": "3",
+      "arancio": "3",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "007-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto soccorso Tione",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "1",
+      "rosso": "1"
+     },
+     "ospedale": "Pronto Soccorso Generale Cles",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto Soccorso Generale Cles",
+     "attesa": {
+      "bianco": "0",
+      "verde": "4",
+      "azzurro": "1",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "4",
+      "azzurro": "2",
+      "arancio": "5",
+      "rosso": "2"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "005-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto Soccorso Generale Cles",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "2",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto Soccorso Generale Arco",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto Soccorso Generale Arco",
+     "attesa": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "0",
+      "verde": "4",
+      "azzurro": "2",
+      "arancio": "5",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "010-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto Soccorso Generale Arco",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154502"
+  }
+ },
+ {
+  "risposta": {
+   "tipo": "OK",
+   "pronto_soccorso": {
+    "reparto": {
+     "osservazione": {
+      "bianco": "0",
+      "verde": "0",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "ospedale": "Pronto Soccorso Cavalese",
+     "direttore": "",
+     "descrizione_ambulatorio": "Pronto Soccorso Cavalese",
+     "attesa": {
+      "bianco": "2",
+      "verde": "4",
+      "azzurro": "0",
+      "arancio": "0",
+      "rosso": "0"
+     },
+     "localita": "",
+     "ambulatorio": {
+      "bianco": "1",
+      "verde": "4",
+      "azzurro": "4",
+      "arancio": "1",
+      "rosso": "0"
+     },
+     "unita_operativa": "U.O. di Medicina d'Urgenza\n e Pronto Soccorso",
+     "codice": "014-PS-PS",
+     "attesa-media": {
+      "bianco": "120",
+      "verde": "30",
+      "giallo": "10",
+      "rosso": "0"
+     },
+     "descrizione": "Pronto Soccorso Cavalese",
+     "messaggio": ""
+    }
+   },
+   "timestamp": "20261222 154503"
+  }
+ }
+]

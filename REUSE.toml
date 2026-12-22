@@ -1,0 +1,31 @@
+# Licensing of every file, for the REUSE tool (https://reuse.software): `reuse lint` checks it.
+# Source files may carry their own SPDX header; this covers the rest.
+version = 1
+
+# The app: code, resources, store texts and screenshots, the icon
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 LjL"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# The Gradle wrapper, as Gradle distributes it
+[[annotations]]
+path = ["gradlew", "gradlew.bat", "gradle/wrapper/gradle-wrapper.jar"]
+precedence = "override"
+SPDX-FileCopyrightText = "2015 the original author or authors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The offline catalogue, derived from OpenStreetMap (see NOTICE.md)
+[[annotations]]
+path = "app/src/main/assets/*.tsv"
+precedence = "override"
+SPDX-FileCopyrightText = ["OpenStreetMap contributors", "2026 LjL"]
+SPDX-License-Identifier = "ODbL-1.0"
+
+# Responses captured from the live services, used as test fixtures (see NOTICE.md)
+[[annotations]]
+path = "app/src/test/resources/live/**"
+precedence = "override"
+SPDX-FileCopyrightText = "The health services that published them"
+SPDX-License-Identifier = "LicenseRef-Captured-Responses"

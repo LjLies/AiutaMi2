@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Builds the offline catalogue from what fetch.py downloaded.
+
+    python3 fetch.py DIR && python3 build.py DIR ../../app/src/main/assets
+
+Writes catalogue_osm.tsv (from OpenStreetMap, ODbL) and catalogue_live.tsv (the emergency rooms
+that the live services list). Columns: key, name, kinds, lat, lon, address, municipality, province,
+phone. A live service's emergency room is left out of the OpenStreetMap file. Where a service gives
+no coordinates, they are OpenStreetMap's, and catalogue_live.tsv says so in a last column.
+"""
+
+import html
+import json
+import os
+import re
+import sys
+
+import osm
+
+# The live services that list every emergency room of their area: what only OpenStreetMap has there
+# is a closed one, a clinic, or a duplicate. Region or province codes, by ISTAT. (Veneto's service
+# lacks some that are open, such as Legnago's and Este's.)
+COMPLETE_REGIONS = {"03", "07"}
+COMPLETE_PROVINCES = {"021", "022"}
+
+# Services that give no coordinates: the municipality of each of their emergency rooms
+TRENTINO = {"001": "Trento", "004": "Borgo Valsugana", "005": "Cles", "006": "Rovereto", "007": "Tione di Trento", "010": "Arco", "014": "Cavalese"}
+ALTO_ADIGE = {"041001": "Bolzano", "041002": "Merano", "041004": "Bressanone", "041005": "Brunico", "041006": "Vipiteno", "041007": "San Candido", "041011": "Silandro"}
+TOSCANA_SUD_EST = {
+    "Casentino Bibbiena": "Bibbiena", "La Fratta Cortona": "Cortona", "La Gruccia Montevarchi": "Montevarchi", "San Donato Arezzo": "Arezzo",
+    "Sansepolcro": "Sansepolcro", "Castel del Piano": "Castel del Piano", "F. Petruccioli Pitigliano": "Pitigliano", "Misericordia Grosseto": "Grosseto",
+    "S. Andrea Massa Marittima": "Massa Marittima", "S. Giovanni di Dio Orbetello": "Orbetello", "Abbadia San Salvatore": "Abbadia San Salvatore",
+    "Campostaggia": "Poggibonsi", "Nottola": "Montepulciano",
+}
+PALERMO = {"Ingrassia": "Palermo", "Partinico": "Partinico", "Corleone": "Corleone", "Petralia": "Petralia Sottana", "Termini": "Termini Imerese"}
+# Villages without a hospital, where out-of-hours doctors are mapped as an emergency room
+NO_HOSPITAL = {"Arielli", "Forenza", "Fossa", "Francavilla al Mare", "Gagliano Aterno", "Lucoli"}
+PALERMO_NAMES = {"Ingrassia": r"ingrassia"}
+
+
+# Names that say nothing of which one it is
+GENERIC = r"(?i)((d\.?e\.?a\.?|ingresso) )?pronto soccorso( ospedale)?|ospedale( civile)?"
+
+
+class Municipalities:
+    def __init__(self, path):
+        self.items = []
+        for f in json.load(open(path, encoding="utf-8"))["features"]:
+            g = f["geometry"]
+            polygons = g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]
+            for rings in polygons:
+                xs, ys = [p[0] for p in rings[0]], [p[1] for p in rings[0]]
+                self.items.append((min(xs), max(xs), min(ys), max(ys), rings, f["properties"]))
+
+    @staticmethod
+    def inside(ring, x, y):
+        result, j = False, len(ring) - 1
+        for i in range(len(ring)):
+            (xi, yi), (xj, yj) = ring[i][:2], ring[j][:2]
+            if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+                result = not result
+            j = i
+        return result
+
+    def at(self, pos):
+        y, x = pos
+        for x0, x1, y0, y1, rings, props in self.items:
+            if x0 <= x <= x1 and y0 <= y <= y1 and self.inside(rings[0], x, y) and not any(self.inside(r, x, y) for r in rings[1:]):
+                return props
+        return None
+
+
+def tidy(name):
+    return re.sub(r"\s+", " ", html.unescape(name)).strip(" -")
+
+
+def live_rooms(folder):
+    """key, name, kinds, position (or None), address, city, phone."""
+
+    def load(name):
+        return json.load(open(os.path.join(folder, name), encoding="utf-8"))
+
+    for r in load("lombardia.json")["output"]:
+        yield {"key": "lombardia:" + r["id"], "name": tidy(re.sub(r"\s+PS Generale$", "", r["nome"])), "kinds": osm.kinds(r["nome"]),
+               "pos": (float(r["lat"]), float(r["lon"])), "address": tidy(r["indirizzo"] or "")}
+    for page in load("veneto.json"):
+        positions = json.loads(re.search(r"parseJSON\('(.*?)'\)", page).group(1).replace("\\'", "'"))
+        for row, p in zip(re.split(r'<tr class="(?:pari|dispari)">', page)[1:], positions):
+            name = tidy(re.search(r'psNomePs">([^<]*)', row).group(1))
+            address = tidy(re.search(r'psIndirizzo">([^<]*)', row).group(1))
+            yield {"key": "veneto:" + name, "name": name, "kinds": osm.kinds(name), "pos": (p["lat"], p["lng"]), "address": re.split(r",\s*(?=[^,]*, \d{5})", address)[0].strip(" ,")}
+    for r in load("liguria.json"):
+        name = tidy(r["descOsp"]) if r["descOsp"].startswith("Ospedale") else "Ospedale " + tidy(r["breveOsp"])
+        yield {"key": "liguria:" + r["codOsp"], "name": name, "kinds": osm.kinds(name + " " + (r["classificazione"] or "")),
+               "pos": (r["latitudine"], r["longitudine"]), "address": tidy(" ".join(filter(None, (r["indirizzo"], r["civico"]))))}
+    for r in load("trentino.json"):
+        r = r["risposta"]["pronto_soccorso"]["reparto"]
+        yield {"key": "trentino:" + r["codice"], "name": tidy(r["ospedale"]).replace("soccorso", "Soccorso").replace("generale", "Generale"), "kinds": osm.kinds(r["ospedale"]), "city": TRENTINO[r["codice"][:3]]}
+    for code, city in ALTO_ADIGE.items():
+        yield {"key": "altoadige:" + code, "name": "", "kinds": ["GENERAL"], "city": city}
+    for name, city in TOSCANA_SUD_EST.items():
+        yield {"key": "toscanasudest:" + name, "name": "", "kinds": ["GENERAL"], "city": city}
+    for name, city in PALERMO.items():
+        yield {"key": "palermo:" + name, "name": "", "kinds": ["GENERAL"], "city": city, "match": PALERMO_NAMES.get(name)}
+
+
+def main(folder, out):
+    places = Municipalities(os.path.join(folder, "municipalities.geojson"))
+    rooms = osm.emergency_rooms(os.path.join(folder, "osm.json"))
+    hospitals = [osm.element(e) for e in json.load(open(os.path.join(folder, "osm.json"), encoding="utf-8"))["elements"]]
+    for r in rooms + hospitals:
+        r["place"] = places.at(r["pos"])
+    rooms = [r for r in rooms if r["place"]]
+
+    live = []
+    for r in live_rooms(folder):
+        r["from_osm"] = ""
+        if not r.get("pos"):
+            fits = lambda h: h["place"] and h["place"]["name"].split("/")[0] == r["city"] and (not r.get("match") or re.search(r["match"], h["name"], re.I))
+            found = [h for h in rooms if fits(h)] or [h for h in hospitals if fits(h) and h["name"]]
+            if not found:
+                print("NOT PLACED", r["key"], r["city"])
+                continue
+            # A town with several: the one with the most said about it is the main hospital
+            best = max(found, key=lambda h: len(h["tags"]))
+            if len(found) > 1:
+                print("placed", r["key"], "at", best["name"], "among", [h["name"] for h in found])
+            r["pos"], r["name"], r["from_osm"] = best["pos"], r["name"] or best["name"] or "Ospedale di " + r["city"], best["key"]
+            r["address"], r["phone"] = best["address"], best["phone"]
+        r["place"] = places.at(r["pos"])
+        if not r["place"]:
+            print("OUTSIDE ITALY", r)
+        live.append(r)
+
+    grid = osm.Grid([h for h in hospitals if "hospital" in (h["tags"].get("amenity"), h["tags"].get("healthcare"))], lambda h: h["pos"])
+    kept = []
+    for r in rooms:
+        place = r["place"]
+        if place["name"] in NO_HOSPITAL:
+            continue
+        same = [l for l in live if osm.distance(l["pos"], r["pos"]) < 500]
+        if same:
+            continue
+        if place["reg_istat_code"] in COMPLETE_REGIONS or place["prov_istat_code"] in COMPLETE_PROVINCES:
+            print("only in OSM, left out:", r["name"] or "?", "|", place["name"], place["prov_acr"])
+            continue
+        # A large campus, mapped more than once
+        if r["name"] and any(k["name"] == r["name"] and osm.distance(k["pos"], r["pos"]) < 3000 for k in kept):
+            continue
+        r["name"] = re.sub(r"(?i)^(ingresso )?pronto soccorso (?=ospedal|policlinico|istituto|irccs)|\s*-\s*(emergency|accesso ambulanze)$", "", r["name"])
+        if not r["name"] or re.fullmatch(GENERIC, r["name"]):
+            named = [h for d, h in grid.near(r["pos"], 700) if h["name"] and not re.fullmatch(GENERIC, h["name"]) and not osm.NOT_ER.search(h["name"])]
+            if named and r["kinds"] == ["GENERAL"]:
+                r["name"] = named[0]["name"]
+        if not r["name"] and not r.get("entrances"):
+            continue
+        if not r["name"] or re.fullmatch(GENERIC, r["name"]):
+            r["name"] = (r["name"] or "Ospedale") + " di " + place["name"].split("/")[0]
+        kept.append(r)
+
+    def write(name, items, extra):
+        with open(os.path.join(out, name), "w", encoding="utf-8") as f:
+            for r in sorted(items, key=lambda r: r["key"]):
+                p = r["place"]
+                row = [r["key"], tidy(r["name"]), ",".join(r["kinds"]), "%.5f" % r["pos"][0], "%.5f" % r["pos"][1], r.get("address", ""),
+                       p["name"].split("/")[0], p["prov_acr"], r.get("phone", "")] + ([r["from_osm"]] if extra else [])
+                f.write("\t".join(re.sub(r"\s+", " ", c) for c in row) + "\n")
+        print(name, len(items))
+
+    write("catalogue_osm.tsv", kept, False)
+    write("catalogue_live.tsv", live, True)
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])

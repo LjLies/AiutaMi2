@@ -1,0 +1,60 @@
+{
+ "codice": "0",
+ "descrizione": "OK",
+ "output": {
+  "nomeStrut": "Policlinico Milano",
+  "nomePs": "PS Generale",
+  "livelloPs": "DEA II LIVELLO",
+  "retePat": [
+   "STAM",
+   "STEN",
+   "STEL",
+   "STROKE"
+  ],
+  "aperto": "true",
+  "attesaG": null,
+  "attesaV": null,
+  "ultimoAgg": "2026-12-22T15:50:13.075Z",
+  "lat": "45.459225",
+  "lon": "9.196419",
+  "indAff": 314,
+  "specialita": [
+   "**Il Punto nascita è presso \"Policlinico Milano, PS Ostetrico Ginecologico\"**",
+   "UO pediatria"
+  ],
+  "indirizzo": "Via San Barnaba, 8",
+  "cap": "20122",
+  "comune": "Milano",
+  "provincia": "Milano",
+  "telefono": "0255036686",
+  "messaggioApp": null,
+  "calcoloIndiceAff": "true",
+  "livelli": [
+   {
+    "livello": "1",
+    "attesa": 0,
+    "trat": 7
+   },
+   {
+    "livello": "2",
+    "attesa": 0,
+    "trat": 28
+   },
+   {
+    "livello": "3",
+    "attesa": 8,
+    "trat": 21
+   },
+   {
+    "livello": "4",
+    "attesa": 2,
+    "trat": 9
+   },
+   {
+    "livello": "5",
+    "attesa": 1,
+    "trat": 0
+   }
+  ]
+ }
+}

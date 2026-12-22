@@ -1,0 +1,93 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.aiutami.ui
+
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.core.os.LocaleListCompat
+import io.github.ljlies.aiutami.R
+import io.github.ljlies.aiutami.er.Balance
+
+@Composable
+fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit) {
+    var dialog by remember { mutableStateOf<String?>(null) }
+    val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
+        Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
+            Row2(stringResource(R.string.settings_worth), stringResource(R.string.settings_worth_value, worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
+            Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
+            Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
+        }
+    }
+    when (dialog) {
+        "worth" -> ChoiceDialog(stringResource(R.string.settings_worth), Balance.WORTH_CHOICES, worth, { stringResource(R.string.settings_worth_value, it) }) {
+            onWorth(it)
+            dialog = null
+        }
+        "language" -> ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), language, { languageName(it) }) {
+            dialog = null
+            AppCompatDelegate.setApplicationLocales(if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it))
+        }
+    }
+}
+
+@Composable
+private fun languageName(tag: String): String = when (tag) {
+    "en" -> "English"
+    "it" -> "Italiano"
+    else -> stringResource(R.string.language_system)
+}
+
+@Composable
+private fun Row2(title: String, desc: String, onClick: () -> Unit) {
+    ListItem(
+        headlineContent = { Text(title) }, supportingContent = { Text(desc) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent), modifier = Modifier.clickable(onClick = onClick),
+    )
+}
+
+@Composable
+private fun <T> ChoiceDialog(title: String, options: List<T>, selected: T, label: @Composable (T) -> String, onPick: (T) -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onPick(selected) },
+        title = { Text(title) },
+        text = {
+            Column {
+                for (o in options) Row(
+                    Modifier.fillMaxWidth().selectable(selected = o == selected, onClick = { onPick(o) }).padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = o == selected, onClick = { onPick(o) })
+                    Text(label(o), style = MaterialTheme.typography.bodyLarge)
+                }
+            }
+        },
+        confirmButton = {},
+    )
+}
