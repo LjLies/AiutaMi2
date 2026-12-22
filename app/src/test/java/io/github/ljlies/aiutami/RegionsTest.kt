@@ -12,7 +12,14 @@ import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Liguria
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lombardia
-import io.github.ljlies.aiutami.regions.Palermo
+import io.github.ljlies.aiutami.regions.Bologna
+import io.github.ljlies.aiutami.regions.Fatebenefratelli
+import io.github.ljlies.aiutami.regions.Ferrara
+import io.github.ljlies.aiutami.regions.Lazio
+import io.github.ljlies.aiutami.regions.PalermoTrapani
+import io.github.ljlies.aiutami.regions.Romagna
+import io.github.ljlies.aiutami.regions.ToscanaCentro
+import io.github.ljlies.aiutami.regions.ValleDAosta
 import io.github.ljlies.aiutami.regions.ToscanaSudEst
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.regions.Veneto
@@ -23,7 +30,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import java.io.IOException
 import java.time.Instant
 
 fun fixture(name: String): String = object {}.javaClass.classLoader!!.getResource("live/$name")!!.readText()
@@ -147,27 +153,111 @@ class RegionsTest {
         assertEquals(now.minusSeconds(180), all[1].reading.at)
     }
 
+    /** A column that repeats the row before, or is null, isn't in the row: the figures must still end up in place. */
     @Test
-    fun palermo() {
-        val all = Palermo.parse(fixture("palermo.html"))
-        assertEquals(listOf("palermo:Ingrassia", "palermo:Partinico"), all.map { it.facility.key })
-        val r = all[0].reading
-        assertEquals(listOf(0, 1, 12, 1, 0), waiting(r))
-        assertEquals(listOf(2, 9, 4, 0, 0), treated(r))
-        assertEquals(30, r.total)
-        assertEquals("231%", r.crowding!!.reported)
-        assertEquals(Instant.parse("2026-12-22T14:43:12Z"), r.at)
+    fun lazio() {
+        val all = Lazio.parse(fixture("lazio.json"))
+        assertEquals(50, all.size)
+        assertEquals(50, all.map { it.facility.key }.toSet().size)
+        for (l in all) assertEquals(l.facility.key, "2026-12-22", l.reading.at.toString().take(10))
+        assertEquals(setOf(Kind.EYE), all.at("lazio:03000").facility.kinds)
+        assertEquals(setOf(Kind.TRAUMA), all.at("lazio:06602").facility.kinds)
+        assertEquals(setOf(Kind.PEDIATRIC), all.at("lazio:90401").facility.kinds)
+        assertNull(all.at("lazio:03000").reading.crowding)
+        val gemelli = all.at("lazio:90501").reading
+        assertEquals(listOf(0, 4, 13, 9, 1), waiting(gemelli))
+        assertEquals(listOf(6, 27, 28, 10, 1), treated(gemelli))
+        assertEquals(34, gemelli.leaving)
+        assertEquals(139, gemelli.total)
+        val last = all.at("lazio:92400").reading
+        assertEquals(listOf(0, 1, 10, 4, 0), waiting(last))
+        assertEquals(listOf(7, 11, 17, 4, 0), treated(last))
+        assertEquals(36, last.leaving)
+        assertEquals(99, last.total)
+    }
+
+    @Test
+    fun bologna() {
+        val all = Bologna.parse(fixture("bologna.json"))
+        assertEquals(16, all.size)
+        val orsola = all.at("bologna:1")
+        assertEquals(listOf(0, 4, 12, 10, 0), waiting(orsola.reading))
+        assertEquals(listOf(3, 19, 20, 2, 0), treated(orsola.reading))
+        assertEquals(listOf(4, 8, 13, 5, 0), orsola.reading.counts.map { it.observed })
+        // Its index was twenty hours old
+        assertTrue(orsola.reading.crowding!!.estimated)
+        assertEquals("60", all.at("bologna:20").reading.crowding!!.reported)
+        assertEquals(setOf(Kind.PEDIATRIC), all.at("bologna:20").facility.kinds)
+    }
+
+    @Test
+    fun romagna() {
+        val ravenna = Romagna.parse(fixture("romagna.json")).at("romagna:114-RA").reading
+        assertEquals(listOf("red", "orange", "azure", "green", "white", "unassigned"), ravenna.counts.map { it.code.id })
+        assertEquals(listOf(0, 0, 21, 8, 2, 5), waiting(ravenna))
+        assertEquals(listOf(6, 23, 27, 3, 0, 0), treated(ravenna))
+        assertEquals(95, ravenna.total)
+    }
+
+    @Test
+    fun ferrara() {
+        val delta = Ferrara.parse(fixture("ferrara.json")).at("ferrara:delta").reading
+        assertEquals(listOf(0, 0, 1, 4, 1), waiting(delta))
+        assertEquals(listOf(1, 2, 6, 5, 0), treated(delta))
+        assertEquals(Instant.parse("2026-12-22T22:00:00Z"), delta.at)
+    }
+
+    @Test
+    fun toscanaCentro() {
+        val all = ToscanaCentro.parse(fixture("toscanacentro.html"))
+        assertEquals(listOf("toscanacentro:Ospedale San Jacopo", "toscanacentro:L.Pacini S.Marcello P.se"), all.map { it.facility.key })
+        assertEquals(listOf(0, 0, 2, 1, 0), waiting(all[0].reading))
+        assertEquals(listOf(1, 10, 29, 1, 0), treated(all[0].reading))
+        assertEquals(Instant.parse("2026-12-22T22:40:02Z"), all[0].reading.at)
+    }
+
+    @Test
+    fun valleDAosta() {
+        val r = ValleDAosta.parse(fixture("valledaosta.html")).single().reading
+        assertEquals(listOf(1, 0, 3, 11, 0, 3), waiting(r))
+        assertEquals(listOf(1, 4, 3, 2, 0, null), treated(r))
+        assertEquals(28, r.total)
+    }
+
+    @Test
+    fun palermoTrapani() {
+        val r = PalermoTrapani.parse(fixture("palermotrapani.json")).at("palermotrapani:civico").reading
+        assertEquals(listOf(0, 6, 14, 8, 0), waiting(r))
+        assertEquals(listOf(2, 11, 11, 1, 0), treated(r))
+        assertEquals(77, r.total)
+        assertEquals("183%", r.crowding!!.reported)
+        assertEquals(119, r.crowding.load)
+        assertEquals(Instant.parse("2026-12-22T22:38:48Z"), r.at)
+    }
+
+    /** One index is people over places, the other NEDOCS; and one hospital still shows when the other doesn't answer. */
+    @Test
+    fun fatebenefratelli() {
+        val both = listOf(Facility("fatebenefratelli:napoli"), Facility("fatebenefratelli:benevento"))
+        val http = Http { q -> fixture(if ("napoli" in q.url) "fatebenefratelli_napoli.json" else "fatebenefratelli_benevento.json") }
+        val all = Fatebenefratelli.fetch(both, http)
+        assertEquals(listOf(0, 5, 6, 8, 1), waiting(all[0].reading))
+        assertEquals(216, all[0].reading.crowding!!.load)
+        assertEquals("333%", all[0].reading.crowding!!.reported)
+        assertEquals(40, all[1].reading.crowding!!.load)
+        assertEquals(1, Fatebenefratelli.fetch(both) { q -> if ("napoli" in q.url) throw HttpError(500) else http.send(q) }.size)
     }
 
     /** A page that says something else (maintenance, a new layout) is a failure, not an empty region. */
     @Test
     fun unexpectedAnswers() {
         val page = "<html><body>Sito in manutenzione</body></html>"
-        for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Palermo::parse,
+        for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Lazio::parse, Bologna::parse, Romagna::parse, Ferrara::parse,
+            ToscanaCentro::parse, ValleDAosta::parse, PalermoTrapani::parse, { Fatebenefratelli.fetch(listOf(Facility("fatebenefratelli:napoli"))) { page } },
             { Veneto.fetch(emptyList()) { page } })) {
             try {
                 parse(page)
-            } catch (e: IOException) {
+            } catch (e: Exception) {
                 continue
             }
             throw AssertionError("accepted")

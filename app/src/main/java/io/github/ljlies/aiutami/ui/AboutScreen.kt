@@ -35,7 +35,6 @@ fun AboutScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.about_version, BuildConfig.VERSION_NAME))
                 Text(stringResource(R.string.about_summary))
             }
-            Section(stringResource(R.string.about_emergency_title), stringResource(R.string.about_emergency))
             Section(stringResource(R.string.about_crowding_title), stringResource(R.string.about_crowding))
             Section(stringResource(R.string.about_live_title), stringResource(R.string.about_live) + "\n" + Regions.all.joinToString("\n") { "• " + it.publisher })
             Section(stringResource(R.string.about_data_title), stringResource(R.string.about_data))

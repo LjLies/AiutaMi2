@@ -49,6 +49,40 @@ def veneto():
         return json.dumps([page for pages in pool.map(province, ["BL", "PD", "RO", "TV", "VE", "VR", "VI"]) for page in pages]).encode()
 
 
+LAZIO_REPORT = "7912cef6-a620-4e18-af0d-771dcb9d5a42"
+LAZIO_COLUMNS = ["CODICE", "ISTITUTO", "TIPO", "COMUNE", "lat", "lon", "tipostrada", "nomestrada", "civico"]
+
+
+def lazio():
+    """The table behind the region's public Power BI report, one list per row."""
+    select = [{"Column": {"Expression": {"SourceRef": {"Source": "p"}}, "Property": c}, "Name": c} for c in LAZIO_COLUMNS]
+    command = {
+        "Query": {"Version": 2, "From": [{"Name": "p", "Entity": "prontoSoccorsoAffollamento", "Type": 0}], "Select": select},
+        "Binding": {"Version": 1, "Primary": {"Groupings": [{"Projections": list(range(len(select)))}]},
+                    "DataReduction": {"DataVolume": 3, "Primary": {"Window": {"Count": 500}}}},
+    }
+    query = {"version": "1.0.0", "modelId": 2250073, "queries": [{"Query": {"Commands": [{"SemanticQueryDataShapeCommand": command}]}}]}
+    answer = json.loads(get("https://wabi-west-europe-f-primary-api.analysis.windows.net/public/reports/querydata?synchronous=true",
+                            json.dumps(query).encode(), {"Content-Type": "application/json", "X-PowerBI-ResourceKey": LAZIO_REPORT}))
+    data = answer["results"][0]["result"]["data"]["dsr"]["DS"][0]
+    rows, before, schema = [], None, None
+    for row in data["PH"][0]["DM0"]:
+        schema = schema or row["S"]
+        values, now = iter(row.get("C", [])), []
+        for i, column in enumerate(schema):
+            # Left out if the same as in the row before (R), or null; texts are often numbers in a dictionary
+            if row.get("R", 0) >> i & 1:
+                now.append(before[i])
+            elif row.get("\u00d8", 0) >> i & 1:
+                now.append(None)
+            else:
+                v = next(values)
+                now.append(data["ValueDicts"][column["DN"]][v] if "DN" in column and isinstance(v, int) else v)
+        before = now
+        rows.append(now)
+    return json.dumps([dict(zip(LAZIO_COLUMNS, r)) for r in rows], ensure_ascii=False).encode()
+
+
 JOBS = {
     "osm.json": lambda: get(OVERPASS, urllib.parse.urlencode({"data": osm.QUERY}).encode()),
     "municipalities.geojson": lambda: get(MUNICIPALITIES),
@@ -56,6 +90,8 @@ JOBS = {
     "veneto.json": veneto,
     "liguria.json": lambda: get("https://pslive.regione.liguria.it/api/prontosoccorso/all"),
     "trentino.json": lambda: get("https://servizi.apss.tn.it/opendata/STATOPS001.json"),
+    "bologna.json": lambda: get("https://infops.aosp.bo.it/er/v1/facilities"),
+    "lazio.json": lazio,
     "altoadige.json": lambda: get("https://dati.retecivica.bz.it/services/PS_Queue/json"),
 }
 

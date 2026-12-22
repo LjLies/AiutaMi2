@@ -1,0 +1,7 @@
+Live data in Lazio, Bologna, Ferrara, Romagna, the Florence area, Aosta Valley, all of Palermo and Trapani, and two hospitals in Naples and Benevento
+Crowding as a percentage, with the people waiting always shown
+Straight-line distances instead of guessed driving times
+A list that ends where there's enough to choose from
+A page with whom to call in Italy
+Clearer warnings when data is old
+Tapping the address starts navigation

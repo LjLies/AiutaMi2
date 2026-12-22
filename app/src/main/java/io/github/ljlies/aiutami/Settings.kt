@@ -29,10 +29,10 @@ class Settings(context: Context) {
             putStringSet("kinds", v.kinds.map { it.name }.toSet())
         }
 
-    /** Extra minutes of travel worth finding an empty emergency room instead of an overcrowded one */
+    /** Extra kilometres worth travelling to find an empty emergency room instead of an overcrowded one */
     var worth: Int
-        get() = prefs.getInt("worth", 20)
-        set(v) = prefs.edit { putInt("worth", v) }
+        get() = prefs.getInt("worth_km", 10)
+        set(v) = prefs.edit { putInt("worth_km", v) }
 
     /**
      * Kept whole, in the catalogue's format: a later version may know the same place under another

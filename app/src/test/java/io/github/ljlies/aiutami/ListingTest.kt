@@ -13,7 +13,6 @@ import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Estimate
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Filter
-import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.Http
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Level
@@ -94,7 +93,7 @@ class ListingTest {
         // Not the emptier one that comes before it, nor the one too far away
         assertEquals("quiet", list[1].suggestion!!.key)
         assertEquals("quiet", list[2].suggestion!!.key)
-        assertEquals(Geo.driveMinutes(6000.0) - Geo.driveMinutes(2000.0), list[1].suggestion!!.extraMinutes, 0.01)
+        assertEquals(6000.0, list[1].suggestion!!.metres, 0.01)
         assertNull(list[3].suggestion)
     }
 
@@ -110,7 +109,7 @@ class ListingTest {
 
     @Test
     fun balance() {
-        val all = listOf(entry("full", 1.0, 400), entry("unknown", 1.1, null), entry("quiet", 4.0, 10), entry("quiet far", 60.0, 0), entry("closed", 0.5, 0, open = false))
+        val all = listOf(entry("full", 1.0, 400), entry("unknown", 1.5, null), entry("quiet", 4.0, 10), entry("quiet far", 60.0, 0), entry("closed", 0.5, 0, open = false))
         assertEquals(listOf("quiet", "unknown", "full", "quiet far", "closed"), Listing.arrange(all, Sort.BALANCE, 20, now).map { it.key })
         // A specialised one that wasn't asked for doesn't come first for being empty
         val eyes = entry("eyes", 2.0, 0, setOf(Kind.EYE)).copy(minor = true)
@@ -118,6 +117,33 @@ class ListingTest {
         // Valuing emptiness at next to nothing leaves only distance
         assertEquals(listOf("full", "unknown", "quiet"), Listing.arrange(all, Sort.BALANCE, 1, now).map { it.key }.take(3))
         assertEquals(Balance(20).cost(Balance.Option(5.0, Crowding(400, ""), general)), 25.0, 0.001)
+    }
+
+    /** As many as are of use, wherever one is: a city's within 10 km, the country's nearest ones, never an endless list. */
+    @Test
+    fun nearbyDependsOnDensity() {
+        val eyes = setOf(Kind.EYE)
+        fun shown(vararg km: Double) = Listing.nearby(km.mapIndexed { i, d -> entry("$i", d, null) }).size
+        assertEquals(12, shown(*DoubleArray(12) { 0.5 * it }, 15.0, 20.0))
+        assertEquals(8, shown(*DoubleArray(20) { 5.0 * it }))
+        assertEquals(4, shown(20.0, 30.0, 40.0, 59.0, 61.0, 80.0))
+        assertEquals(3, shown(50.0, 90.0, 120.0, 130.0))
+        assertEquals(1, shown(300.0))
+        assertEquals(0, shown())
+        assertEquals(Listing.MOST, shown(*DoubleArray(80) { 0.1 * it }))
+        // Specialised ones that weren't asked for don't make up the number
+        val mixed = List(10) { entry("e$it", 11.0 + it, null, eyes).copy(minor = true) } + entry("g1", 12.0, null) + entry("g2", 25.0, null) + entry("g3", 40.0, null)
+        assertTrue(Listing.nearby(mixed).any { it.key == "g3" })
+    }
+
+    @Test
+    fun oldData() {
+        fun reading(minutes: Long) = Reading(null, received = now.minusSeconds(minutes * 60))
+        assertEquals(listOf(false, true, true), listOf(80L, 100L, 200L).map { reading(it).aged(now) })
+        assertEquals(listOf(false, false, true), listOf(80L, 100L, 200L).map { reading(it).stale(now) })
+        // What the service says goes before when it was received
+        assertTrue(Reading(now.minusSeconds(5 * 3600), received = now).stale(now))
+        assertFalse(Reading(null).stale(now))
     }
 
     @Test

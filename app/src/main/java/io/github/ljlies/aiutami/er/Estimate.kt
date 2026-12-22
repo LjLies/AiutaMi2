@@ -15,9 +15,10 @@ import kotlin.math.sqrt
  * levels. It wasn't tried on specialised ones, so those get no estimate.
  */
 object Estimate {
-    fun of(counts: List<Count>, kinds: Set<Kind>): Crowding? {
+    /** [others] are people who are there too, but aren't in [counts]. */
+    fun of(counts: List<Count>, kinds: Set<Kind>, others: Int = 0): Crowding? {
         if (Kind.GENERAL !in kinds) return null
-        val people = counts.mapNotNull { it.total }.takeIf { it.isNotEmpty() }?.sum() ?: return null
+        val people = counts.mapNotNull { it.total }.takeIf { it.isNotEmpty() }?.sum()?.plus(others) ?: return null
         return Crowding((27 * sqrt(people.toDouble())).roundToInt(), null)
     }
 

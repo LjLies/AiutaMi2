@@ -22,7 +22,7 @@ import osm
 # The live services that list every emergency room of their area: what only OpenStreetMap has there
 # is a closed one, a clinic, or a duplicate. Region or province codes, by ISTAT. (Veneto's service
 # lacks some that are open, such as Legnago's and Este's.)
-COMPLETE_REGIONS = {"03", "07"}
+COMPLETE_REGIONS = {"02", "03", "07", "12"}
 COMPLETE_PROVINCES = {"021", "022"}
 
 # Services that give no coordinates: the municipality of each of their emergency rooms
@@ -34,10 +34,64 @@ TOSCANA_SUD_EST = {
     "S. Andrea Massa Marittima": "Massa Marittima", "S. Giovanni di Dio Orbetello": "Orbetello", "Abbadia San Salvatore": "Abbadia San Salvatore",
     "Campostaggia": "Poggibonsi", "Nottola": "Montepulciano",
 }
-PALERMO = {"Ingrassia": "Palermo", "Partinico": "Partinico", "Corleone": "Corleone", "Petralia": "Petralia Sottana", "Termini": "Termini Imerese"}
+# Those that also have several in a town: key, name (or OpenStreetMap's), town, what tells it apart, kinds
+OTHERS = [
+    ("valledaosta:parini", "Ospedale Umberto Parini", "Aosta", "parini", "GENERAL"),
+    ("romagna:114-RA", "", "Ravenna", "croci", "GENERAL"),
+    ("romagna:114-FA", "", "Faenza", "", "GENERAL"),
+    ("romagna:114-LU", "", "Lugo", "", "GENERAL"),
+    ("romagna:114-FO", "", "Forl\u00ec", "morgagni|pierantoni", "GENERAL"),
+    ("romagna:114-CE", "", "Cesena", "bufalini", "GENERAL"),
+    ("romagna:114-RN", "", "Rimini", "infermi", "GENERAL"),
+    ("romagna:114-RC", "", "Riccione", "ceccarini", "GENERAL"),
+    ("ferrara:cona", "Ospedale di Cona (Arcispedale Sant'Anna)", "Ferrara", "cona|sant'anna", "GENERAL"),
+    ("ferrara:argenta", "", "Argenta", "", "GENERAL"),
+    ("ferrara:delta", "Ospedale del Delta", "Lagosanto", "", "GENERAL"),
+    ("ferrara:cento", "", "Cento", "", "GENERAL"),
+    ("toscanacentro:Ospedale San Jacopo", "Ospedale San Jacopo", "Pistoia", "jacopo", "GENERAL"),
+    ("toscanacentro:L.Pacini S.Marcello P.se", "", "San Marcello Piteglio", "", "GENERAL"),
+    ("toscanacentro:SS. Cosimo e Damiano Pescia", "Ospedale Santi Cosma e Damiano", "Pescia", "", "GENERAL"),
+    ("toscanacentro:Nuovo Ospedale di Prato S.Stefano", "", "Prato", "stefano", "GENERAL"),
+    ("toscanacentro:Nuovo Ospedale Borgo S.Lorenzo", "Ospedale del Mugello", "Borgo San Lorenzo", "", "GENERAL"),
+    ("toscanacentro:S.M. Annunziata Bagno a Ripoli", "", "Bagno a Ripoli", "annunziata", "GENERAL"),
+    ("toscanacentro:S. Maria Nuova Firenze", "Ospedale Santa Maria Nuova", "Firenze", "maria nuova", "GENERAL"),
+    ("toscanacentro:S.Giovanni Di Dio-Torregalli", "", "Firenze", "giovanni di dio", "GENERAL"),
+    ("toscanacentro:Ospedale S. Giuseppe Empoli", "Ospedale San Giuseppe", "Empoli", "", "GENERAL"),
+    ("fatebenefratelli:napoli", "Ospedale Buon Consiglio Fatebenefratelli", "Napoli", "fatebenefratelli", "GENERAL"),
+    ("fatebenefratelli:benevento", "Ospedale Sacro Cuore di Ges\u00f9 Fatebenefratelli", "Benevento", "fatebenefratelli|sacro cuore", "GENERAL"),
+    ("palermotrapani:civico", "Ospedale Civico", "Palermo", "civico", "GENERAL"),
+    ("palermotrapani:civico_ped", "Ospedale dei Bambini Di Cristina", "Palermo", "cristina|bambini", "PEDIATRIC"),
+    ("palermotrapani:policlinico", "Policlinico Paolo Giaccone", "Palermo", "giaccone|policlinico", "GENERAL"),
+    ("palermotrapani:buccheri", "Ospedale Buccheri La Ferla Fatebenefratelli", "Palermo", "buccheri", "GENERAL"),
+    ("palermotrapani:villa_sofia", "Ospedale Villa Sofia", "Palermo", "villa sofia", "GENERAL"),
+    ("palermotrapani:cervello", "Ospedale Vincenzo Cervello", "Palermo", "cervello", "GENERAL"),
+    ("palermotrapani:cervello_ped", "Ospedale Cervello, pronto soccorso pediatrico", "Palermo", "cervello", "PEDIATRIC"),
+    ("palermotrapani:ingrassia", "Ospedale Ingrassia", "Palermo", "ingrassia", "GENERAL"),
+    ("palermotrapani:partinico", "Ospedale Civico di Partinico", "Partinico", "", "GENERAL"),
+    ("palermotrapani:corleone", "Ospedale dei Bianchi", "Corleone", "", "GENERAL"),
+    ("palermotrapani:petralia", "Ospedale Madonna Santissima dell'Alto", "Petralia Sottana", "", "GENERAL"),
+    ("palermotrapani:giglio", "Fondazione Istituto Giuseppe Giglio", "Cefal\u00f9", "", "GENERAL"),
+    ("palermotrapani:termini", "Ospedale Salvatore Cimino", "Termini Imerese", "", "GENERAL"),
+    ("palermotrapani:trapani", "Ospedale Sant'Antonio Abate", "Erice", "antonio", "GENERAL"),
+    ("palermotrapani:marsala", "Ospedale Paolo Borsellino", "Marsala", "borsellino", "GENERAL"),
+    ("palermotrapani:mazara", "Ospedale Abele Ajello", "Mazara del Vallo", "", "GENERAL"),
+    ("palermotrapani:castelvetrano", "Ospedale Vittorio Emanuele II", "Castelvetrano", "", "GENERAL"),
+    ("palermotrapani:alcamo", "Ospedale San Vito e Santo Spirito", "Alcamo", "", "GENERAL"),
+    ("palermotrapani:pantelleria", "Ospedale Bernardo Nagar", "Pantelleria", "", "GENERAL"),
+]
+# InfoPS's names all begin with "Pronto Soccorso", and some are garbled
+BOLOGNA = {
+    1: "Policlinico Sant'Orsola", 2: "Ospedale Maggiore", 3: "Ospedale Maggiore, pronto soccorso pediatrico", 7: "Ospedale Maggiore, pronto soccorso ostetrico",
+    8: "Ospedale di San Giovanni in Persiceto", 12: "Ospedale Maggiore, pronto soccorso ortopedico", 19: "Policlinico Sant'Orsola, pronto soccorso oculistico",
+    20: "Policlinico Sant'Orsola, pronto soccorso pediatrico", 24: "Policlinico Sant'Orsola, pronto soccorso ostetrico-ginecologico", 26: "Istituto Ortopedico Rizzoli",
+}
+# Latina's I.C.O.T., which has no coordinates either
+LAZIO_KINDS = {"21200": ["TRAUMA"]}
+LAZIO_MATCH = {"21200": "icot", "00200": "scala", "91500": "campus", "90402": "palidoro|bambino", "30800": "casilino", "92400": "tor vergata"}
+# Emergency rooms that a complete service leaves out all the same
+MISSED = r"eastman"
 # Villages without a hospital, where out-of-hours doctors are mapped as an emergency room
 NO_HOSPITAL = {"Arielli", "Forenza", "Fossa", "Francavilla al Mare", "Gagliano Aterno", "Lucoli"}
-PALERMO_NAMES = {"Ingrassia": r"ingrassia"}
 
 
 # Names that say nothing of which one it is
@@ -102,8 +156,27 @@ def live_rooms(folder):
         yield {"key": "altoadige:" + code, "name": "", "kinds": ["GENERAL"], "city": city}
     for name, city in TOSCANA_SUD_EST.items():
         yield {"key": "toscanasudest:" + name, "name": "", "kinds": ["GENERAL"], "city": city}
-    for name, city in PALERMO.items():
-        yield {"key": "palermo:" + name, "name": "", "kinds": ["GENERAL"], "city": city, "match": PALERMO_NAMES.get(name)}
+    for key, name, city, match, kinds in OTHERS:
+        yield {"key": key, "name": name, "kinds": kinds.split(","), "city": city, "match": match}
+    for r in load("bologna.json")["results"]:
+        place = r["location"]
+        yield {"key": "bologna:" + str(r["id"]), "name": BOLOGNA.get(r["id"]) or tidy(r["name"].replace("Pronto Soccorso", "")), "kinds": osm.kinds(r["name"]),
+               "pos": tuple(float(x) for x in place["coordinates"].split(",")), "address": tidy(place["address"].split(" - ")[0])}
+    for r in load("lazio.json"):
+        name = tidy(r["ISTITUTO"]).replace("Pol. Univ.", "Policlinico Universitario").replace("FBF", "Fatebenefratelli")
+        name = re.sub("(Citta|Trinita|Gesu)'", lambda m: {"Citta": "Citt\u00e0", "Trinita": "Trinit\u00e0", "Gesu": "Ges\u00f9"}[m.group(1)], name)
+        if name == "Ospedale Civile":
+            name += " di " + r["COMUNE"]
+        elif not re.search(r"ospedal|policlinico|hospital|campus|\.t\.o|\.o\.t|bambino", name, re.I):
+            name = "Ospedale " + name
+        room = {"key": "lazio:" + r["CODICE"], "name": name, "kinds": LAZIO_KINDS.get(r["CODICE"]) or osm.kinds(name.replace(".", "")), "city": r["COMUNE"], "match": LAZIO_MATCH.get(r["CODICE"])}
+        if r["lat"]:
+            street = " ".join(r[c] or "" for c in ("tipostrada", "nomestrada", "civico")).replace("SNC", "").split()
+            street = [w if re.fullmatch("[IVX]{2,}", w) else w.lower() if i and re.fullmatch("(?i)d(i|ei|el|ella|elle|ell'|egli)|in", w) else w.capitalize() if w == w.upper() and len(w) > 1 else w for i, w in enumerate(street)]
+            # Some of its positions are a kilometre off, so OpenStreetMap's go first
+            word = max(re.findall(r"\w+", r["ISTITUTO"]), key=len)
+            room.update(pos=(float(r["lat"]), float(r["lon"])), address=" ".join(street), near=LAZIO_MATCH.get(r["CODICE"], word))
+        yield room
 
 
 def main(folder, out):
@@ -129,6 +202,15 @@ def main(folder, out):
                 print("placed", r["key"], "at", best["name"], "among", [h["name"] for h in found])
             r["pos"], r["name"], r["from_osm"] = best["pos"], r["name"] or best["name"] or "Ospedale di " + r["city"], best["key"]
             r["address"], r["phone"] = best["address"], best["phone"]
+        if r.get("near"):
+            named = sorted((osm.distance(h["pos"], r["pos"]), h not in rooms, h["key"]) for h in rooms + hospitals if re.search(r["near"], h["name"], re.I) and osm.distance(h["pos"], r["pos"]) < 2500)
+            if named:
+                far, _, key = min(named, key=lambda n: (n[1], n[0]))
+                if far > 300:
+                    print("moved by %d m:" % far, r["key"], r["name"])
+                    r["pos"], r["from_osm"] = next(h["pos"] for h in rooms + hospitals if h["key"] == key), key
+            else:
+                print("not in OSM:", r["key"], r["name"])
         r["place"] = places.at(r["pos"])
         if not r["place"]:
             print("OUTSIDE ITALY", r)
@@ -143,7 +225,9 @@ def main(folder, out):
         same = [l for l in live if osm.distance(l["pos"], r["pos"]) < 500]
         if same:
             continue
-        if place["reg_istat_code"] in COMPLETE_REGIONS or place["prov_istat_code"] in COMPLETE_PROVINCES:
+        if re.search(MISSED, r["name"], re.I):
+            pass
+        elif place["reg_istat_code"] in COMPLETE_REGIONS or place["prov_istat_code"] in COMPLETE_PROVINCES:
             print("only in OSM, left out:", r["name"] or "?", "|", place["name"], place["prov_acr"])
             continue
         # A large campus, mapped more than once

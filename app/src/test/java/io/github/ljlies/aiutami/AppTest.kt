@@ -10,6 +10,8 @@ import android.content.Intent
 import android.location.Location
 import android.location.LocationManager
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -21,6 +23,9 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -99,14 +104,18 @@ class AppTest {
     @Test
     fun nearbyToNavigation() {
         run {
-            waitFor("index 313")
-            // Unfolded, it asks for the people by code
+            waitFor("157%")
+            // How many are waiting is there before opening it, and the same afterwards
+            waitFor("11 waiting")
             compose.onNodeWithText("Policlinico Milano").performClick()
-            waitFor("11 people waiting")
-            compose.onNodeWithText("Orange: urgent").assertExists()
+            waitFor("Orange: urgent")
+            compose.onNodeWithText("11 waiting").assertExists()
 
             compose.onNodeWithContentDescription("Navigate to Policlinico Milano").performClick()
             val intent = shadowOf(app).nextStartedActivity
+            // So does the address
+            compose.onNodeWithText("Milano (MI)", substring = true).performClick()
+            assertEquals(intent.dataString, shadowOf(app).nextStartedActivity.dataString)
             assertEquals(Intent.ACTION_VIEW, intent.action)
             assertEquals("geo:45.459225,9.196419?q=45.459225,9.196419(Policlinico%20Milano)", intent.dataString)
         }
@@ -115,7 +124,7 @@ class AppTest {
     @Test
     fun searchAndBookmark() {
         run {
-            waitFor("index 313")
+            waitFor("157%")
             compose.onNodeWithContentDescription("Search emergency rooms").performClick()
             compose.onNode(hasSetTextAction()).performTextInput("cardarelli napoli")
             waitFor("Cardarelli")
@@ -123,6 +132,8 @@ class AppTest {
             waitFor(hasContentDescription("Add to bookmarks"))
             compose.onNodeWithContentDescription("Add to bookmarks").performClick()
             waitFor(hasContentDescription("Remove from bookmarks"))
+            compose.onNodeWithContentDescription("Close search").performClick()
+            waitFor("Bookmarks")
             compose.onNodeWithText("Bookmarks").performClick()
             waitFor("Cardarelli")
             compose.onNodeWithText("No live data here").assertExists()
@@ -132,14 +143,59 @@ class AppTest {
     }
 
     @Test
+    fun emergencyNumbers() {
+        run {
+            waitFor("112 Emergency")
+            compose.onNodeWithText("112 Emergency").performClick()
+            waitFor("Call 112")
+            compose.onNodeWithText("Call 112").performClick()
+            val intent = shadowOf(app).nextStartedActivity
+            // It only fills in the number: calling is up to the person
+            assertEquals(Intent.ACTION_DIAL, intent.action)
+            assertEquals("tel:112", intent.dataString)
+        }
+    }
+
+    /** The controls make room for the list, and are back at the first scroll up, wherever that is. */
+    @Test
+    fun controlsComeAndGo() {
+        run {
+            waitFor("157%")
+            val list = compose.onNode(hasScrollToIndexAction())
+            compose.onNodeWithText("Best balance").assertIsDisplayed()
+            repeat(3) { list.performTouchInput { swipeUp() } }
+            compose.onNodeWithText("Best balance").assertIsNotDisplayed()
+            compose.onNodeWithText("Policlinico Milano").assertDoesNotExist()
+            compose.onNodeWithText("112 Emergency").assertIsDisplayed()
+            list.performTouchInput { swipeDown(startY = centerY, endY = centerY + height / 3) }
+            compose.onNodeWithText("Best balance").assertIsDisplayed()
+            compose.onNodeWithText("Policlinico Milano").assertDoesNotExist()
+        }
+    }
+
+    /** The service stops answering, or its hospitals stop sending: either way it's said. */
+    @Test
+    fun oldFigures() {
+        val fresh = WebHttp.current
+        WebHttp.current = io.github.ljlies.aiutami.er.Http { q -> if ("lista" in q.url) fixture("lombardia_milano.json").replace("2026-", "2025-") else fresh.send(q) }
+        run { waitFor("Outdated: data from") }
+    }
+
+    @Test
+    fun noAnswer() {
+        WebHttp.current = io.github.ljlies.aiutami.er.Http { throw IOException("no network in tests") }
+        run { waitFor("No answer from: Regione Lombardia") }
+    }
+
+    @Test
     fun filterAndScroll() {
         run {
-            waitFor("index 313")
+            waitFor("157%")
             compose.onNodeWithText("Best balance").performClick()
-            waitFor("Travel time and crowding together")
+            waitFor("Distance and crowding together")
             compose.onNodeWithText("Specialised").performClick()
             compose.waitUntil(20_000) { compose.onAllNodesWithText("Paediatric").fetchSemanticsNodes().isEmpty() }
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Niguarda", substring = true))
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("These are the emergency rooms within", substring = true))
         }
         assertEquals(false, Settings(kept).filter.special)
     }

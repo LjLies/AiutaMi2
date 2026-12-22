@@ -7,7 +7,6 @@ import android.graphics.Bitmap
 import android.location.Location
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -25,14 +24,15 @@ import io.github.ljlies.aiutami.er.Service
 import io.github.ljlies.aiutami.er.Sort
 import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Live
+import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
+import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
 import io.github.ljlies.aiutami.ui.SettingsScreen
-import io.github.ljlies.aiutami.ui.Tab
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
@@ -72,17 +72,16 @@ class ScreenshotTest {
     private fun state(lat: Double, lon: Double, live: List<Live>, sort: Sort = Sort.CLOSEST, filter: Filter = Filter(), expanded: Int? = null): ListState {
         val readings = live.associate { it.facility.key to recent(it.reading) }
         val all = Catalogue.merge(Catalogue.get(RuntimeEnvironment.getApplication()), live.map { it.facility })
-        val entries = Listing.arrange(all.filter { it.placed && filter.shows(it) }.map { f ->
+        val entries = Listing.arrange(Listing.nearby(all.filter { it.placed && filter.shows(it) }.map { f ->
             val region = Regions.of(f)
             Entry(
                 f, Geo.distance(lat, lon, f.lat!!, f.lon!!), Geo.bearing(lat, lon, f.lat!!, f.lon!!), readings[f.key],
                 if (region == null) Service.NONE else if (f.key in readings) Service.READY else Service.LOADING,
                 region?.publisher, region?.website, filter.minor(f), f.key == "lombardia:33700900",
             )
-        }, sort, 20).take(30)
+        }), sort, 10)
         return ListState(
-            entries, entries.filter { it.reading != null && it.facility.general }.take(3).map { it.copy(bookmarked = true, suggestion = null) },
-            Location("test"), sort, filter, expanded = setOfNotNull(expanded?.let { entries[it].key }), ready = true,
+            entries, location = Location("test"), sort = sort, filter = filter, expanded = setOfNotNull(expanded?.let { entries[it].key }), ready = true,
         )
     }
 
@@ -94,8 +93,15 @@ class ScreenshotTest {
     private fun trento(expanded: Int?) = state(46.0720, 11.1195, Trentino.parse(fixture("trentino.json")) + AltoAdige.parse(fixture("altoadige.json")), expanded = expanded)
 
     @Composable
-    private fun List(state: ListState, tab: Tab = Tab.NEARBY, heading: Float? = 25f, scroll: Int = 0) =
-        ListScreen(state, tab, true, heading, WindowInsets(0), rememberLazyListState(scroll))
+    private fun List(state: ListState, heading: Float? = 25f, scroll: Int = 0) =
+        ListScreen(state, true, heading, rememberLazyListState(scroll))
+
+    private fun rome(expanded: Int? = null, sort: Sort = Sort.CLOSEST) = state(41.9028, 12.4964, Lazio.parse(fixture("lazio.json")), sort, expanded = expanded)
+    /** As after some hours without an answer */
+    private fun old(s: ListState) = s.copy(silent = listOf("Regione Lombardia"), entries = s.entries.mapIndexed { i, e ->
+        e.copy(service = Service.FAILED, reading = e.reading?.takeIf { i != 2 }?.copy(at = Instant.now().minusSeconds(if (i == 0) 2 * 3600L + 60 else 5 * 3600L)), suggestion = null)
+    })
+    private fun saved(s: ListState) = s.copy(saved = true, entries = s.entries.filter { it.reading != null && it.facility.general }.take(3).map { it.copy(bookmarked = true, suggestion = null) })
 
     @Test fun nearby() = shoot("nearby") { List(milan()) }
     @Test fun nearbyDark() = shoot("nearby-dark", dark = true) { List(milan(), scroll = 2) }
@@ -105,11 +111,18 @@ class ScreenshotTest {
     @Test fun pediatric() = shoot("pediatric") { List(milan(filter = Filter(general = false, kinds = setOf(Kind.PEDIATRIC)))) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
-    fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 9) }
-    @Test fun bookmarks() = shoot("bookmarks") { List(milan(), Tab.BOOKMARKS) }
-    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), Tab.NEARBY, false, null, WindowInsets(0)) }
+    fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
+    @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
+    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
-    @Test fun settings() = shoot("settings") { SettingsScreen(20, {}, {}, {}) }
+    @Test fun settings() = shoot("settings") { SettingsScreen(10, {}, {}, {}) }
+    @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
+    fun romeItalian() = shoot("rome-it") { List(rome()) }
+    @Test fun outdated() = shoot("outdated") { List(old(milan())) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h1500dp-xhdpi")
+    fun emergencyItalian() = shoot("emergency-it") { EmergencyScreen {} }
+    @Test fun emergency() = shoot("emergency", dark = true) { EmergencyScreen {} }
     @Test fun about() = shoot("about") { AboutScreen {} }
     @Test @Config(qualifiers = "it-rIT-w411dp-h2400dp-xhdpi")
     fun aboutItalian() = shoot("about-it") { AboutScreen {} }
@@ -120,12 +133,12 @@ class ScreenshotTest {
     @Test fun milanOpen() = shoot("milan-open") { List(milan(expanded = 0, details = policlinico)) }
 
     // Each in a test of its own: a test has one screen
-    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store1() = shoot("store/en-US/1") { List(milan()) }
-    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store2() = shoot("store/en-US/2") { List(milan(expanded = 0, details = policlinico)) }
-    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store3() = shoot("store/en-US/3") { List(milan(Sort.BALANCE)) }
-    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store4() = shoot("store/en-US/4", dark = true) { List(trento(5), scroll = 6) }
-    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store1Italian() = shoot("store/it-IT/1") { List(milan()) }
-    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store2Italian() = shoot("store/it-IT/2") { List(milan(expanded = 0, details = policlinico)) }
-    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store3Italian() = shoot("store/it-IT/3") { List(milan(Sort.BALANCE)) }
-    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store4Italian() = shoot("store/it-IT/4", dark = true) { List(trento(5), scroll = 6) }
+    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store1() = shoot("store/en-US/1") { List(rome()) }
+    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store2() = shoot("store/en-US/2") { List(rome(0)) }
+    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store3() = shoot("store/en-US/3") { List(rome(sort = Sort.BALANCE)) }
+    @Test @Config(qualifiers = "w411dp-h891dp-xxhdpi") fun store4() = shoot("store/en-US/4", dark = true) { List(milan(expanded = 0, details = policlinico)) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store1Italian() = shoot("store/it-IT/1") { List(rome()) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store2Italian() = shoot("store/it-IT/2") { List(rome(0)) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store3Italian() = shoot("store/it-IT/3") { List(rome(sort = Sort.BALANCE)) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xxhdpi") fun store4Italian() = shoot("store/it-IT/4", dark = true) { List(milan(expanded = 0, details = policlinico)) }
 }

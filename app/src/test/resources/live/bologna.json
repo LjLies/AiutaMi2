@@ -1,0 +1,679 @@
+{
+ "results": [
+  {
+   "id": 1,
+   "name": "Pronto Soccorso Generale Policlinico S. Orsola Bologna",
+   "fullName": "Pronto Soccorso Generale Policlinico S. Orsola Bologna",
+   "crowdingDegree": "142.44",
+   "crowdingDegreeTimestamp": "2026-12-22T02:00Z",
+   "modifiedOn": "2026-12-22T22:43:18.473463489Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 12,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 10,
+      "ORANGE": 4
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 3,
+      "AZURE": 20,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 19
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 4,
+      "AZURE": 13,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 5,
+      "ORANGE": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Pronto Soccorso Ospedale Maggiore Generale Bologna",
+   "fullName": "Pronto Soccorso Ospedale Maggiore Generale Bologna",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473563022Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 16,
+      "WHITE": 10,
+      "YELLOW": 0,
+      "GREEN": 9,
+      "ORANGE": 1
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 4,
+      "AZURE": 17,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 5,
+      "ORANGE": 12
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 5,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Pronto Soccorso Ospedale Maggiore Pediatrico Bologna",
+   "fullName": "Pronto Soccorso Ospedale Maggiore Pediatrico Bologna",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473601525Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 3,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 5,
+      "WHITE": 1,
+      "YELLOW": 0,
+      "GREEN": 4,
+      "ORANGE": 1
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 1,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Pronto Soccorso Ospedale di Bazzano",
+   "fullName": "Pronto Soccorso Ospedale di Bazzano",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473504385Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 3,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 4,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 6,
+      "ORANGE": 6
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Pronto Soccorso Ospedale di Vergato",
+   "fullName": "Pronto Soccorso Ospedale di Vergato",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473604659Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Pronto Soccorso Ospedale di Bentivoglio",
+   "fullName": "Pronto Soccorso Ospedale di Bentivoglio",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473408050Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 6,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 15,
+      "ORANGE": 2
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 15,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 8,
+      "ORANGE": 7
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 1,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Pronto Soccorso Ospedale Maggiore Ostetrico Bologna",
+   "fullName": "Pronto Soccorso Ospedale Maggiore Ostetrico Bologna",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473528857Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Pronto Soccorso Ospedale San Giovanni in Persiceto",
+   "fullName": "Pronto Soccorso Ospedale San Giovanni in Persiceto",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473477329Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 7,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 5,
+      "ORANGE": 2
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 2,
+      "AZURE": 7,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 7
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Pronto Soccorso Ospedale di Loiano",
+   "fullName": "Pronto Soccorso Ospedale di Loiano",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473569602Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 1
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Pronto Soccorso Ospedale di Porretta Terme",
+   "fullName": "Pronto Soccorso Ospedale di Porretta Terme",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473486075Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 3,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Pronto Soccorso Ospedale di Budrio",
+   "fullName": "Pronto Soccorso Ospedale di Budrio",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473517261Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Pronto Soccorso Ospedale Maggiore Ortopedico Bologna",
+   "fullName": "Pronto Soccorso Ospedale Maggiore Ortopedico Bologna",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473432721Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 1,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 9,
+      "WHITE": 1,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Pronto Soccorso Oculistico Policlinico  Malpighi Bologna",
+   "fullName": "Pronto Soccorso Oculistico Policlinico  Malpighi Bologna",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473589735Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Pronto Soccorso Pediatrico Policlinico  Malpighi Bologna",
+   "fullName": "Pronto Soccorso Pediatrico Policlinico  Malpighi Bologna",
+   "crowdingDegree": "59.87",
+   "crowdingDegreeTimestamp": "2026-12-22T21:00Z",
+   "modifiedOn": "2026-12-22T22:43:18.473615079Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 2,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 1,
+      "ORANGE": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Pronto Soccorso Ostetrico Ginecologico Policlinico  Malpighi Bologna",
+   "fullName": "Pronto Soccorso Ostetrico Ginecologico Policlinico  Malpighi Bologna",
+   "crowdingDegree": "61.09",
+   "crowdingDegreeTimestamp": "2026-12-22T21:00Z",
+   "modifiedOn": "2026-12-22T22:43:18.473585925Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 1,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 2
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 2,
+      "ORANGE": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name": "Pronto Soccorso Istituto Ortopedico Rizzoli",
+   "fullName": "Pronto Soccorso Istituto Ortopedico Rizzoli",
+   "crowdingDegree": "0",
+   "modifiedOn": "2026-12-22T22:43:18.473620703Z",
+   "totals": [
+    {
+     "type": "ACCEPTED",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "VISITING",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    },
+    {
+     "type": "ISTO",
+     "codes": {
+      "RED": 0,
+      "AZURE": 0,
+      "WHITE": 0,
+      "YELLOW": 0,
+      "GREEN": 0,
+      "ORANGE": 0
+     }
+    }
+   ]
+  }
+ ]
+}

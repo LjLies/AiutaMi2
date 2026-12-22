@@ -59,7 +59,7 @@ data class Facility(
 data class TriageCode(val id: String, val colour: Long, val label: Label)
 
 /** What a triage code means, in words the app can translate. */
-enum class Label { EMERGENCY, URGENT, DEFERRABLE, MINOR, NOT_URGENT }
+enum class Label { EMERGENCY, URGENT, DEFERRABLE, MINOR, NOT_URGENT, UNASSIGNED }
 
 /**
  * How many people have a triage code. Services that don't tell the ones waiting from the others
@@ -96,10 +96,19 @@ data class Reading(
     val open: Boolean = true,
     /** The service's own words: closures, opening hours, what's treated there */
     val notices: List<String> = emptyList(),
+    /** People who have been seen and wait for a bed in a ward, or to be moved elsewhere */
+    val leaving: Int? = null,
+    /** When this was received, for the services that give no time */
+    val received: Instant? = null,
 ) {
     val waiting: Int? get() = counts.mapNotNull { it.waiting }.takeIf { it.isNotEmpty() }?.sum()
-    val total: Int? get() = counts.mapNotNull { it.total }.takeIf { it.isNotEmpty() }?.sum()
+    val total: Int? get() = counts.mapNotNull { it.total }.takeIf { it.isNotEmpty() }?.sum()?.plus(leaving ?: 0)
+
+    fun age(now: Instant): Duration? = (at ?: received)?.let { Duration.between(it, now) }
+
+    /** Old enough to say so: some services only update every hour. */
+    fun aged(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofMinutes(90) }
 
     /** Too old to compare with others: the hospital has stopped sending its data. */
-    fun stale(now: Instant = Instant.now()) = at != null && Duration.between(at, now) > Duration.ofHours(3)
+    fun stale(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofHours(3) }
 }

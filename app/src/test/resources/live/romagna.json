@@ -1,0 +1,94 @@
+[
+ {
+  "encountersStatus": {
+   "opening": [
+    {
+     "code": "0",
+     "count": 5,
+     "name": "Non eseguito"
+    },
+    {
+     "code": "A",
+     "count": 23,
+     "name": "Arancione"
+    },
+    {
+     "code": "B",
+     "count": 2,
+     "name": "Bianco"
+    },
+    {
+     "code": "R",
+     "count": 6,
+     "name": "Rosso"
+    },
+    {
+     "code": "V",
+     "count": 11,
+     "name": "Verde"
+    },
+    {
+     "code": "Z",
+     "count": 48,
+     "name": "Azzurro"
+    }
+   ],
+   "openingWait": [
+    {
+     "averageTime": 389,
+     "code": "0",
+     "count": 5,
+     "maximumTime": 810,
+     "name": "Non eseguito"
+    },
+    {
+     "averageTime": 235,
+     "code": "B",
+     "count": 2,
+     "maximumTime": 247,
+     "name": "Bianco"
+    },
+    {
+     "averageTime": 228,
+     "code": "V",
+     "count": 8,
+     "maximumTime": 332,
+     "name": "Verde"
+    },
+    {
+     "averageTime": 260,
+     "code": "Z",
+     "count": 21,
+     "maximumTime": 481,
+     "name": "Azzurro"
+    }
+   ]
+  },
+  "id": "114-RA",
+  "name": "Pronto Soccorso Ravenna - Ospedale Santa Maria delle Croci"
+ },
+ {
+  "encountersStatus": {
+   "opening": [
+    {
+     "code": "B",
+     "count": 1,
+     "name": "Bianco"
+    },
+    {
+     "code": "V",
+     "count": 12,
+     "name": "Verde"
+    },
+    {
+     "code": "Z",
+     "count": 9,
+     "name": "Azzurro"
+    }
+   ],
+   "openingWait": []
+  },
+  "id": "114-FA",
+  "name": "Pronto Soccorso Faenza"
+ }
+]

@@ -1,18 +1,19 @@
 <b>In caso di emergenza chiama il 112.</b> Questa app non dà consigli medici.
 
 <ul>
-<li>L'elenco parte dal più vicino. Una freccia gira con il telefono per indicare ognuno e, se la tocchi, apre la tua app di navigazione.</li>
-<li>Dove ci sono dati in tempo reale, un colore mostra l'affollamento, e aprendo una scheda si vede quante persone sono in attesa e in cura per ogni codice di triage.</li>
+<li>L'elenco parte dal più vicino. Una freccia gira con il telefono per indicare ognuno e, se la tocchi, apre la tua app di navigazione. Le distanze sono in linea d'aria.</li>
+<li>Dove ci sono dati in tempo reale, una barra e una percentuale mostrano l'affollamento e, se si sa, quante persone sono in attesa; aprendo una scheda si vede quante sono in attesa e in cura per ogni codice di triage. I dati vecchi sono segnalati.</li>
 <li>Su uno affollato, l'app ne suggerisce uno meno affollato più avanti, se è abbastanza vicino da valere la strada.</li>
-<li>L'elenco si può anche ordinare per tempo di viaggio e affollamento insieme. Decidi tu quanti minuti in più vale un affollamento minore.</li>
+<li>L'elenco si può anche ordinare per distanza e affollamento insieme. Decidi tu quanti chilometri in più vale un affollamento minore.</li>
 <li>I pronto soccorso specialistici (pediatrici, ostetrici, oculistici e altri) si possono nascondere o scegliere per specialità.</li>
+<li>Una pagina dice chi chiamare in un'emergenza, e quando non lo è.</li>
 <li>Preferiti, e una ricerca in tutta Italia per ospedale o comune.</li>
 </ul>
 
-<b>I dati in tempo reale</b> coprono Lombardia, Veneto, Liguria, Trentino, Alto Adige, le province di Arezzo, Grosseto e Siena e cinque ospedali della provincia di Palermo. Altrove l'app mostra solo dove sono i pronto soccorso, da OpenStreetMap; quell'elenco funziona senza rete e può contenere errori.
+<b>I dati in tempo reale</b> coprono Lombardia, Lazio, Veneto, Liguria, Trentino, Alto Adige, Valle d'Aosta, le province di Bologna e Ferrara, la Romagna, gran parte della Toscana (non Careggi e il Meyer a Firenze, né il nord-ovest), le province di Palermo e Trapani e gli ospedali Fatebenefratelli di Napoli e Benevento. Altrove l'app mostra solo dove sono i pronto soccorso, da OpenStreetMap; quell'elenco funziona senza rete e può contenere errori.
 
 L'affollamento è un'indicazione approssimativa: le regioni lo misurano in modi diversi, e dove pubblicano solo il numero di persone l'app lo stima, e lo dice. Si viene visitati secondo l'urgenza, quindi non dice quanto aspetteresti. I dati vengono da siti e sistemi delle aziende sanitarie, non tutti pensati per altre app, quindi possono essere in ritardo o smettere di funzionare.
 
-La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che apri.
+La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI).
 
 AiutaMi non è affiliata a nessuna regione, azienda sanitaria o ospedale.

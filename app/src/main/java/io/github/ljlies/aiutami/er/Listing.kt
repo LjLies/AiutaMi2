@@ -19,7 +19,7 @@ enum class Sort { CLOSEST, BALANCE }
 /** Whether there's live data about a facility. */
 enum class Service { NONE, LOADING, READY, FAILED }
 
-data class Suggestion(val key: String, val name: String, val level: Level, val extraMinutes: Double)
+data class Suggestion(val key: String, val name: String, val crowding: Crowding, val metres: Double)
 
 /** An emergency room as shown in a list. */
 data class Entry(
@@ -35,30 +35,46 @@ data class Entry(
     val suggestion: Suggestion? = null,
 ) {
     val key get() = facility.key
-    val minutes get() = metres?.let(Geo::driveMinutes)
 
     fun option(now: Instant) = Balance.Option(
-        minutes ?: Double.MAX_VALUE, reading?.takeIf { !it.stale(now) }?.crowding, facility.kinds, reading?.open != false,
+        metres?.div(1000) ?: Double.MAX_VALUE, reading?.takeIf { !it.stale(now) }?.crowding, facility.kinds, reading?.open != false,
     )
 }
 
 /** Puts entries in order. */
 object Listing {
-    /** How many of the closest ones are weighed against each other. */
-    const val WEIGHED = 40
+    /** The most to show at once */
+    const val MOST = 30
+    private const val ENOUGH = 8
+    private const val FEW = 3
+    private const val AT_LEAST = 10_000.0
+    private const val AT_MOST = 60_000.0
 
     fun closest(entries: List<Entry>): List<Entry> = entries.sortedWith(compareBy(nullsLast()) { it.metres })
 
+    /**
+     * The ones near enough to be of use, closest first: up to the [ENOUGH]th, but at least those
+     * within 10 km and none over 60, unless there would be fewer than [FEW]. The specialised ones
+     * that nobody asked for don't count, or a city's would leave out the next general one.
+     */
+    fun nearby(entries: List<Entry>): List<Entry> {
+        val sorted = closest(entries).filter { it.metres != null }
+        val main = sorted.filter { !it.minor }.map { it.metres!! }.ifEmpty { sorted.map { it.metres!! } }
+        if (main.isEmpty()) return emptyList()
+        fun upTo(n: Int) = main[minOf(n, main.size) - 1]
+        val radius = maxOf(upTo(ENOUGH).coerceIn(AT_LEAST, AT_MOST), upTo(FEW))
+        return sorted.takeWhile { it.metres!! <= radius }.take(MOST)
+    }
+
     fun arrange(entries: List<Entry>, sort: Sort, worth: Int, now: Instant = Instant.now()): List<Entry> {
-        val byDistance = closest(entries)
+        val near = closest(entries)
         val balance = Balance(worth)
-        val near = byDistance.take(WEIGHED).filter { it.metres != null }
         val options = near.map { it.option(now) }
-        val weighed = when (sort) {
+        return when (sort) {
             Sort.CLOSEST -> near.mapIndexed { i, e ->
                 e.copy(suggestion = balance.better(options, i)?.let { b ->
-                    val other = near[b.index]
-                    Suggestion(other.key, other.facility.name, other.reading!!.crowding!!.level, b.extraMinutes)
+                    val other = near[b]
+                    Suggestion(other.key, other.facility.name, other.reading!!.crowding!!, other.metres!!)
                 })
             }
             // Closed ones are no use, however near. A quiet specialised one isn't either to whoever
@@ -68,7 +84,6 @@ object Listing {
                 { i -> balance.cost(options[i].let { o -> if (near[i].minor) o.copy(crowding = Crowding(Balance.FULL, null)) else o }) },
             )).map { near[it] }
         }
-        return weighed + byDistance.drop(near.size)
     }
 
     /** [fresh] in the order that [shown] had, so that nothing moves under a finger. */
