@@ -10,7 +10,7 @@ English and Italian).
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Emergency rooms nearby, by distance">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="People waiting and in care, by triage code">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Sorted by best balance of distance and crowding">
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="An emergency room in Trentino, in the dark theme">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="An emergency room in Milan, in the dark theme">
 </p>
 
 ## Installing
@@ -25,23 +25,29 @@ Android 8.0 or later is needed.
 
 ## Using it
 
-**Nearby** lists the emergency rooms by distance. On each one:
+The list starts from the closest emergency room, and ends where there's enough to choose from: 10 km
+in a large city, up to 60 where they are sparse. The magnifying glass searches all of Italy by hospital
+or town. On each one:
 
-- **the arrow** turns with the phone to point at it; tap it to go there with your navigation app;
-- **the coloured label and bar** say how crowded it is. With ≈ it's the app's own estimate;
-- **the star** keeps it in Bookmarks;
+- **the arrow** turns with the phone to point at it; tap it to go there with your navigation app. The
+  address, in an open card, does the same;
+- **the bar, the percentage and the coloured label** say how crowded it is: 100% is an overcrowded
+  emergency room, and there can be more. With ≈ it's the app's own estimate;
+- **a red strip** says that its data is more than an hour and a half old;
+- **the star** adds it to Bookmarks, the first of the buttons above the list;
 - **tap the card** to see how many people are waiting and in care for each triage code, notices such
   as closures, the address and the phone number;
-- **"Crowded, about 5 min further"** and the like: a less crowded one further down the list, near
-  enough to be worth the way. Tap it to jump there.
+- **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
+  it to jump there and open its card.
 
-**Best balance** sorts the closest 40 by travel time and crowding together. In Settings you say how
-many more minutes you'd travel to find an empty emergency room instead of a full one (10, 20 or 35);
-the less crowded ones in between are worth a proportional part of that.
+**Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
+you'd travel to find an empty emergency room instead of a full one (5, 10 or 20); the less crowded ones
+in between are worth a proportional part of that.
 
 **General** and **Specialised** show or hide each sort. Specialised ones (paediatric, obstetric, eyes…)
-are smaller among the others, unless you pick their speciality or hide the general ones. The magnifying glass
-searches all of Italy by hospital or town.
+have a lighter card among the others, unless you pick their speciality or hide the general ones.
+
+**112 Emergency** opens a page with whom to call in Italy, and for what.
 
 The app follows the phone's language; Settings → Language changes it, and so does the
 system's "App languages" page on Android 13 and later.
@@ -52,11 +58,17 @@ system's "App languages" page on Android 13 and later.
 | --- | --- | --- |
 | Lombardy | index | waiting, in care |
 | Liguria | index | waiting, in care |
-| Palermo, five hospitals of the ASP | index | waiting, in care, under observation |
+| Provinces of Palermo and Trapani | index | waiting, in care, under observation |
+| Fatebenefratelli hospitals of Naples and Benevento | index | waiting, in care |
+| Lazio | estimated | waiting, in care, under observation |
 | Veneto | estimated | waiting, in care |
+| Province of Bologna | estimated, sometimes index | waiting, in care, under observation |
+| Romagna, province of Ferrara | estimated | waiting, in care |
+| Florence, Empoli, Prato, Pistoia (not Careggi and Meyer) | estimated | waiting, in care, under observation |
+| Provinces of Arezzo, Grosseto and Siena | estimated | total |
 | Trentino | estimated | waiting, in care, under observation |
 | South Tyrol | estimated | total |
-| Provinces of Arezzo, Grosseto and Siena | estimated | total |
+| Aosta Valley | estimated | waiting, in care |
 
 Lombardy's needs credentials that aren't in this repository, so a build made without them has no
 live data there: see [docs/REGIONS.md](docs/REGIONS.md).
@@ -66,17 +78,18 @@ OpenStreetMap.
 
 ## Good to know
 
-- **Crowding is a rough guide.** Regions measure it differently, and the app puts them on one scale
-  modelled on Lombardy's index. Where there's no index, the estimate comes from the number of people
+- **Crowding is a rough guide.** Regions measure it differently, and the app puts them on one scale,
+  that of the NEDOCS index, where 200 is 100%. Where there's no index, the estimate comes from the number of people
   alone: compared with Lombardy's index, it gives the right level 7 times in 10.
 - **Being crowded says little about your own wait**, which depends on how urgent your case is.
 - **The catalogue can be wrong**: an emergency room may be missing, closed, or only open by day.
 - **Live data comes from the services' public websites and systems**, which aren't all meant for other
   apps. It can be late or wrong, or stop working.
-- **Distances are straight lines** and times a guess from them, without looking at roads or traffic.
+- **Distances are straight lines**: the way there is longer, and the app doesn't know the traffic.
 - **Permissions:** location, to find what's near; it stays on the phone. Live services are asked for a
-  whole region or province at a time (in Lombardy, also for each emergency room you open), which
-  tells them roughly which area you're interested in. The navigation app you open gets the
+  whole region or province at a time (in Lombardy, also for each emergency room you see in the
+  list), which tells them roughly which area you're interested in. Lazio's data comes from Microsoft's
+  servers (Power BI). The navigation app you open gets the
   emergency room's position.
 
 ## Building

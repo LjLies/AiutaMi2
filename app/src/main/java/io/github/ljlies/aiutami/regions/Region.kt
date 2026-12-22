@@ -3,6 +3,7 @@
 
 package io.github.ljlies.aiutami.regions
 
+import io.github.ljlies.aiutami.er.Crowding
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Http
 import io.github.ljlies.aiutami.er.Label
@@ -13,6 +14,7 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlin.math.roundToInt
 
 /** An emergency room as a live service gives it, and what it says of it now. */
 data class Live(val facility: Facility, val reading: Reading)
@@ -51,7 +53,9 @@ interface Region {
 
 object Regions {
     /** The live services in this build */
-    val all: List<Region> = listOf(Lombardia, Veneto, Liguria, Trentino, AltoAdige, ToscanaSudEst, Palermo).filter { it.enabled }
+    val all: List<Region> = listOf(
+        ValleDAosta, Lombardia, Veneto, Trentino, AltoAdige, Liguria, Bologna, Ferrara, Romagna, ToscanaCentro, ToscanaSudEst, Lazio, Fatebenefratelli, PalermoTrapani,
+    ).filter { it.enabled }
 
     private val byId = all.associateBy { it.id }
 
@@ -68,6 +72,9 @@ object NationalTriage {
     val WHITE = TriageCode("white", 0xFFFFFFFF, Label.NOT_URGENT)
     /** Still used for the third code in some places */
     val YELLOW = TriageCode("yellow", 0xFFFDD835, Label.DEFERRABLE)
+
+    /** Not a code: those who haven't been given one yet */
+    val UNASSIGNED = TriageCode("unassigned", 0xFF9E9E9E, Label.UNASSIGNED)
 
     val codes = listOf(RED, ORANGE, AZURE, GREEN, WHITE)
 }
@@ -88,6 +95,10 @@ internal object Read {
     }
 
     fun tidy(text: String) = text.replace(ENTITY) { ENTITIES[it.value] ?: it.value }.replace(SPACES, " ").trim(' ', '-', ',')
+
+    /** Crowding from an index that is people over treatment places, as in "183%": full at 100%, very crowded at twice that. */
+    fun occupancy(text: String): Crowding? = text.removeSuffix("%").trim().replace(',', '.').toDoubleOrNull()
+        ?.let { Crowding((it * 0.65).roundToInt(), "${it.roundToInt()}%") }
 
     /** The service changed its format: better a failure than wrong figures. */
     fun unexpected(what: String): Nothing = throw IOException("Unexpected answer: $what")

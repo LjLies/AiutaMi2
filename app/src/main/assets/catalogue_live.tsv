@@ -5,6 +5,78 @@ altoadige:041005	Ospedale Brunico	GENERAL	46.79966	11.93668		Brunico	BZ		osm:w22
 altoadige:041006	Ospedale Vipiteno	GENERAL	46.89816	11.42574		Vipiteno	BZ		osm:w1108972120
 altoadige:041007	Ospedale San Candido	GENERAL	46.73377	12.28420	Freisinger Straße - Via Freising 2	San Candido	BZ	+39 0474 917111	osm:w216694015
 altoadige:041011	Ospedale di distretto Silandro	GENERAL	46.62901	10.77835	Krankenhausstraße 3	Silandro	BZ		osm:w162815290
+bologna:1	Policlinico Sant'Orsola	GENERAL	44.48950	11.36306	Via Albertoni, 15	Bologna	BO		
+bologna:10	Ospedale di Porretta Terme	GENERAL	44.16405	10.97058	Via Oreste Zagnoni, 5	Alto Reno Terme	BO		
+bologna:11	Ospedale di Budrio	GENERAL	44.53505	11.53508	Via Benni, 44	Budrio	BO		
+bologna:12	Ospedale Maggiore, pronto soccorso ortopedico	TRAUMA	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO		
+bologna:19	Policlinico Sant'Orsola, pronto soccorso oculistico	EYE	44.48950	11.36306	Via Albertoni, 15	Bologna	BO		
+bologna:2	Ospedale Maggiore	GENERAL	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO		
+bologna:20	Policlinico Sant'Orsola, pronto soccorso pediatrico	PEDIATRIC	44.48950	11.36306	Via Albertoni, 15	Bologna	BO		
+bologna:24	Policlinico Sant'Orsola, pronto soccorso ostetrico-ginecologico	OBSTETRIC	44.48950	11.36306	Via Albertoni, 15	Bologna	BO		
+bologna:26	Istituto Ortopedico Rizzoli	TRAUMA	44.48023	11.34258	Via Giulio Cesare Pupilli, 1	Bologna	BO		
+bologna:3	Ospedale Maggiore, pronto soccorso pediatrico	PEDIATRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO		
+bologna:4	Ospedale di Bazzano	GENERAL	44.49987	11.08780	Viale dei Martiri, 10/b	Valsamoggia	BO		
+bologna:5	Ospedale di Vergato	GENERAL	44.28167	11.10884	Via Dell'Ospedale, 1	Vergato	BO		
+bologna:6	Ospedale di Bentivoglio	GENERAL	44.63425	11.41509	Via Marconi, 35	Bentivoglio	BO		
+bologna:7	Ospedale Maggiore, pronto soccorso ostetrico	OBSTETRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO		
+bologna:8	Ospedale di San Giovanni in Persiceto	GENERAL	44.63242	11.19499	Via Enzo Palma, 1	San Giovanni in Persiceto	BO		
+bologna:9	Ospedale di Loiano	GENERAL	44.26708	11.32512	Via Roma, 8	Loiano	BO		
+fatebenefratelli:benevento	Ospedale Sacro Cuore di Gesù Fatebenefratelli	GENERAL	41.13608	14.77361	Viale Principe di Napoli 14a	Benevento	BN		osm:w272307466
+fatebenefratelli:napoli	Ospedale Buon Consiglio Fatebenefratelli	GENERAL	40.81541	14.19956	Via Alessandro Manzoni 220	Napoli	NA	+39 081 598 18 09	osm:w421648129
+ferrara:argenta	Ospedale Civile Mazzolani-Vandini	GENERAL	44.61218	11.83538		Argenta	FE		osm:w1203782129
+ferrara:cento	Santissima Annunziata	GENERAL	44.72386	11.29005	Via Giovanni Vicini 2	Cento	FE	+39 051 6838111	osm:w176487926
+ferrara:cona	Ospedale di Cona (Arcispedale Sant'Anna)	GENERAL	44.80018	11.69849		Ferrara	FE		osm:w363791164
+ferrara:delta	Ospedale del Delta	GENERAL	44.77490	12.12243		Lagosanto	FE	+39 0533 723111	osm:w1265932858
+lazio:00200	Ospedale Civile di Acquapendente	GENERAL	42.74593	11.86487	Via Cesare Battisti 68a	Acquapendente	VT		osm:n5220500591
+lazio:00300	Ospedale Andosilla	GENERAL	42.28955	12.41813	Via Vincenzo Ferretti 169	Civita Castellana	VT		
+lazio:00700	Ospedale Civile di Tarquinia	GENERAL	42.25037	11.75922	Viale Igea 68	Tarquinia	VT		
+lazio:01901	Ospedale San Camillo De Lellis	GENERAL	42.42174	12.90673	Via John Fitzgerald Kennedy	Rieti	RI		
+lazio:02601	Ospedale Santo Spirito	GENERAL	41.90010	12.46280	Lungotevere in Sassia 1	Roma	RM		
+lazio:03000	Ospedale Oftalmico	EYE	41.90874	12.44839	Piazzale degli Eroi 11	Roma	RM		
+lazio:04300	Ospedali Riuniti	GENERAL	41.46017	12.63606	Via Cupa dei Marmi	Anzio	RM		
+lazio:04500	Ospedale San Paolo	GENERAL	42.09870	11.80937	Largo Donatori del Sangue 1	Civitavecchia	RM		
+lazio:04600	Ospedale L. Parodi Delfino	GENERAL	41.72764	13.00471	Piazza A. Aldo Moro 1	Colleferro	RM		osm:w253890887
+lazio:04700	Ospedale San Sebastiano Martire	GENERAL	41.80891	12.67525	Via Tuscolana 2	Frascati	RM		
+lazio:04900	Ospedale Santissimo Gonfalone	GENERAL	42.05041	12.62137	Via Faravelli R. 27	Monterotondo	RM		
+lazio:05100	Ospedale Coniugi Bernardini	GENERAL	41.83494	12.88836	Via Pio XII	Palestrina	RM		
+lazio:05200	Ospedale A. Angelucci	GENERAL	41.93221	13.08629	Contrada Colle Cisterna	Subiaco	RM		osm:n5220316843
+lazio:05300	Ospedale San Giovanni Evangelista	GENERAL	41.96020	12.80172	Via Parrozzani 3	Tivoli	RM		
+lazio:05400	Ospedale P. Colombo	GENERAL	41.68757	12.78141	Via Orti Ginetti 1	Velletri	RM		osm:r7888648
+lazio:05900	Ospedale Padre Pio	GENERAL	42.09602	12.17231	Via delle Coste	Bracciano	RM		osm:r12695109
+lazio:06100	Ospedale G. Battista Grassi	GENERAL	41.73006	12.29906	Via Gian Carlo Passeroni 23	Roma	RM		
+lazio:06601	Ospedale Sant'Eugenio	GENERAL	41.82242	12.47202	Piazzale Umanesimo 10	Roma	RM		
+lazio:06602	C.T.O. Andrea Alesini	TRAUMA	41.85917	12.48693	Via San Nemesio 21	Roma	RM		
+lazio:07100	Ospedale San Pietro-Fatebenefratelli	GENERAL	41.96243	12.44894	Via Cassia 600	Roma	RM		
+lazio:07300	Ospedale San Carlo di Nancy	GENERAL	41.89770	12.43686	Via Aurelia 275	Roma	RM		
+lazio:07400	Ospedale Cristo Re	GENERAL	41.91847	12.42062	Via delle Calasanziane 25	Roma	RM		
+lazio:07600	Ospedale Madre G. Vannini	GENERAL	41.88066	12.54269	Via di Acqua Bullicante 4	Roma	RM		
+lazio:13400	Ospedale Sant'Anna	GENERAL	41.67204	12.49636	Via del Mare 69	Pomezia	RM		osm:w1484718897
+lazio:20000	Ospedale Santa Maria Goretti	GENERAL	41.46226	12.90838	Via Giuseppe Reni 14	Latina	LT		
+lazio:20401	Ospedale A. Fiorini	GENERAL	41.29895	13.23215	Via Firenze 70	Terracina	LT		osm:n5220323072
+lazio:20402	Ospedale San Giovanni di Dio	GENERAL	41.35939	13.41672	Via San Magno	Fondi	LT		
+lazio:20600	Ospedale Dono Svizzero	GENERAL	41.26168	13.61876	Via Palmiro Togliatti	Formia	LT		
+lazio:21200	I.C.O.T.	TRAUMA	41.44092	12.90123	Via Franco Faggiana 1668	Latina	LT		osm:r13500133
+lazio:21500	Ospedale Città di Aprilia	GENERAL	41.58795	12.64622	Via delle Palme 25	Aprilia	LT		
+lazio:21601	Ospedale F. Spaziani	GENERAL	41.63625	13.32503	Via Armando Fabi	Frosinone	FR		
+lazio:21602	Ospedale San Benedetto	GENERAL	41.73761	13.33441	Via Chiappitto	Alatri	FR		osm:n5222094765
+lazio:22600	Ospedale Santissima Trinità	GENERAL	41.72963	13.63541	Via San Marciano	Sora	FR		osm:w365118479
+lazio:22800	Ospedale Santa Scolastica	GENERAL	41.50545	13.84353	Via San Pasquale 1	Cassino	FR		osm:w737719603
+lazio:26700	Ospedale Sandro Pertini	GENERAL	41.92152	12.54044	Via dei Monti Tiburtini 385	Roma	RM		osm:w23036615
+lazio:27100	Ospedale Belcolle	GENERAL	42.39750	12.11972	Strada Sammartinese	Viterbo	VT		
+lazio:28501	Ospedale San Filippo Neri	GENERAL	41.94725	12.41551	Via Giovanni Martinotti	Roma	RM		
+lazio:29200	Ospedale dei Castelli	GENERAL	41.67710	12.64720	Via Nettunense	Ariccia	RM		osm:w655734059
+lazio:30500	Ospedale Fatebenefratelli-Gemelli Isola Tiberina	GENERAL	41.89052	12.47763	Piazza Fatebenefratelli 2	Roma	RM		
+lazio:30700	Aurelia Hospital	GENERAL	41.88570	12.40032	Via Aurelia 860	Roma	RM		
+lazio:30800	Policlinico Casilino	GENERAL	41.86761	12.58989	Via Casilina 1049	Roma	RM		
+lazio:90100	Ospedale San Camillo-Forlanini	GENERAL	41.87062	12.45636	Circonvallazione Gianicolense 86	Roma	RM		
+lazio:90200	Ospedale San Giovanni Addolorata	GENERAL	41.88515	12.49872	Via dell' Amba Aradam 9	Roma	RM		osm:w1077377642
+lazio:90401	Bambino Gesù	PEDIATRIC	41.89768	12.46138	Piazza di Sant'onofrio 4	Roma	RM		
+lazio:90402	Bambino Gesù Palidoro	PEDIATRIC	41.91913	12.14144	Via Torre di Palidoro	Fiumicino	RM		osm:r14330292
+lazio:90501	Policlinico Universitario A. Gemelli	GENERAL	41.93067	12.43118	Largo Agostino Gemelli 8	Roma	RM		osm:w98249056
+lazio:90600	Policlinico Universitario Umberto I	GENERAL	41.90799	12.50877	Viale del Policlinico 155	Roma	RM		
+lazio:91500	Campus Biomedico	GENERAL	41.77035	12.46978	Via Álvaro del Portillo 192	Roma	RM		osm:w224640835
+lazio:91900	Ospedale Sant'Andrea	GENERAL	41.98117	12.46879	Via di Grottarossa 1035	Roma	RM		
+lazio:92400	Policlinico Universitario Tor Vergata	GENERAL	41.85784	12.62861	Viale Oxford	Roma	RM		
 liguria:07000101	Ospedale Sant'Agata	GENERAL	43.89146	8.03031	Via Sant'Agata 57	Imperia	IM		
 liguria:07000102	Ospedale Giovanni Borea	GENERAL	43.82222	7.77911	Via Giovanni Borea 56	Sanremo	IM		
 liguria:07000103	Ospedale Saint Charles	GENERAL	43.78476	7.64801	Via Aurelia 122	Bordighera	IM		
@@ -146,11 +218,41 @@ lombardia:9428399	Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatric
 lombardia:9428651	Ospedale Salvini Garbagnate	GENERAL	45.58313	9.09266	Viale Carlo Forlanini, 95	Garbagnate Milanese	MI		
 lombardia:9429231	Ospedale Di Circolo Rho	GENERAL	45.53443	9.03333	Via Generale Luigi Cadorna, 4	Rho	MI		
 lombardia:9429921	Pres. Ospedaliero Città Sesto	GENERAL	45.53497	9.22430	Viale Giacomo Matteotti, 13	Sesto San Giovanni	MI		
-palermo:Corleone	Ospedale dei Bianchi	GENERAL	37.81661	13.29885	Via Don Giovanni Colletto 42	Corleone	PA		osm:w1099997475
-palermo:Ingrassia	Ospedale G. F. Ingrassia	GENERAL	38.09282	13.31140		Palermo	PA		osm:w81421631
-palermo:Partinico	Ospedale Civico di Partinico	GENERAL	38.03751	13.11541		Partinico	PA	+39 091 8911111	osm:w556714636
-palermo:Petralia	Ospedale Madonna dell'Alto	GENERAL	37.81883	14.09098		Petralia Sottana	PA		osm:w1108460024
-palermo:Termini	Presidio Ospedaliero "Salvatore Cimino"	GENERAL	37.98339	13.68599		Termini Imerese	PA		osm:w1408152460
+palermotrapani:alcamo	Ospedale San Vito e Santo Spirito	GENERAL	37.98233	12.96057		Alcamo	TP		osm:n1503692847
+palermotrapani:buccheri	Ospedale Buccheri La Ferla Fatebenefratelli	GENERAL	38.10616	13.38611		Palermo	PA		osm:w42412741
+palermotrapani:castelvetrano	Ospedale Vittorio Emanuele II	GENERAL	37.67418	12.79663		Castelvetrano	TP	+39 0924 930111	osm:w137082747
+palermotrapani:cervello	Ospedale Vincenzo Cervello	GENERAL	38.15518	13.31302		Palermo	PA		osm:w35630832
+palermotrapani:cervello_ped	Ospedale Cervello, pronto soccorso pediatrico	PEDIATRIC	38.15518	13.31302		Palermo	PA		osm:w35630832
+palermotrapani:civico	Ospedale Civico	GENERAL	38.10321	13.35825		Palermo	PA		osm:w24623403
+palermotrapani:civico_ped	Ospedale dei Bambini Di Cristina	PEDIATRIC	38.10321	13.35825		Palermo	PA		osm:w24623403
+palermotrapani:corleone	Ospedale dei Bianchi	GENERAL	37.81661	13.29885	Via Don Giovanni Colletto 42	Corleone	PA		osm:w1099997475
+palermotrapani:giglio	Fondazione Istituto Giuseppe Giglio	GENERAL	38.02819	14.01264		Cefalù	PA		osm:w676721263
+palermotrapani:ingrassia	Ospedale Ingrassia	GENERAL	38.09282	13.31140		Palermo	PA		osm:w81421631
+palermotrapani:marsala	Ospedale Paolo Borsellino	GENERAL	37.79466	12.49857		Marsala	TP		osm:w708150289
+palermotrapani:mazara	Ospedale Abele Ajello	GENERAL	37.65748	12.60034		Mazara del Vallo	TP		osm:w33341533
+palermotrapani:pantelleria	Ospedale Bernardo Nagar	GENERAL	36.83473	11.94496		Pantelleria	TP	+39 0923 910234	osm:w389667030
+palermotrapani:partinico	Ospedale Civico di Partinico	GENERAL	38.03751	13.11541		Partinico	PA	+39 091 8911111	osm:w556714636
+palermotrapani:petralia	Ospedale Madonna Santissima dell'Alto	GENERAL	37.81883	14.09098		Petralia Sottana	PA		osm:w1108460024
+palermotrapani:policlinico	Policlinico Paolo Giaccone	GENERAL	38.10640	13.36050		Palermo	PA		osm:w24623368
+palermotrapani:termini	Ospedale Salvatore Cimino	GENERAL	37.98339	13.68599		Termini Imerese	PA		osm:w1408152460
+palermotrapani:trapani	Ospedale Sant'Antonio Abate	GENERAL	38.02795	12.54987		Erice	TP	+39 0923 809111	osm:w137082746
+palermotrapani:villa_sofia	Ospedale Villa Sofia	GENERAL	38.15477	13.33680		Palermo	PA		osm:w24747811
+romagna:114-CE	Ospedale Maurizio Bufalini	GENERAL	44.13429	12.25950		Cesena	FC		osm:w185201701
+romagna:114-FA	Ospedale degli Infermi	GENERAL	44.28817	11.87419	Viale Stradone 9	Faenza	RA	+39 0546 601111	osm:w151931888
+romagna:114-FO	Ospedale Morgagni-Pierantoni	GENERAL	44.20745	12.01930	Via Carlo Forlanini 34	Forlì	FC		osm:w26925328
+romagna:114-LU	Ospedale Umberto I	GENERAL	44.41621	11.91940	Viale Dante Alighieri 10	Lugo	RA		osm:w657705177
+romagna:114-RA	Santa Maria delle Croci	GENERAL	44.41078	12.18790	Viale Vincenzo Randi 5	Ravenna	RA	+39 0544285111	osm:w325970683
+romagna:114-RC	Ospedale Ceccarini	GENERAL	43.99457	12.65012		Riccione	RN		osm:w25634359
+romagna:114-RN	Ospedale Infermi Rimini	GENERAL	44.04590	12.58825		Rimini	RN		osm:w26036682
+toscanacentro:L.Pacini S.Marcello P.se	Ospedale Lorenzo Pacini	GENERAL	44.05597	10.78854	Via Guglielmo Marconi 160	San Marcello Piteglio	PT	+39 0573 63401	osm:w356914182
+toscanacentro:Nuovo Ospedale Borgo S.Lorenzo	Ospedale del Mugello	GENERAL	43.95858	11.37460	Viale della Resistenza 60	Borgo San Lorenzo	FI	+39 055 84511	osm:w60965210
+toscanacentro:Nuovo Ospedale di Prato S.Stefano	Ospedale Santo Stefano	GENERAL	43.89050	11.06392	Via Suor Niccolina Infermiera 20/22	Prato	PO	+39 0574 801111	osm:w152850656
+toscanacentro:Ospedale S. Giuseppe Empoli	Ospedale San Giuseppe	GENERAL	43.72241	10.93346	Viale Giovanni Boccaccio 16	Empoli	FI	+39 0571 7051	osm:w26798608
+toscanacentro:Ospedale San Jacopo	Ospedale San Jacopo	GENERAL	43.91808	10.90412	Via Ciliegiole 97	Pistoia	PT	+39 0573 3521	osm:w140059422
+toscanacentro:S. Maria Nuova Firenze	Ospedale Santa Maria Nuova	GENERAL	43.77358	11.26036	Piazza di Santa Maria Nuova 1	Firenze	FI	+39 055 69381	osm:w682528180
+toscanacentro:S.Giovanni Di Dio-Torregalli	Nuovo Ospedale San Giovanni di Dio	GENERAL	43.75816	11.20370	Via di Torregalli 3	Firenze	FI	+39 055 6932111	osm:w42808132
+toscanacentro:S.M. Annunziata Bagno a Ripoli	Ospedale Santa Maria Annunziata	GENERAL	43.73162	11.30520	Via dell'Antella 58	Bagno a Ripoli	FI	+39 055 69361	osm:w32390497
+toscanacentro:SS. Cosimo e Damiano Pescia	Ospedale Santi Cosma e Damiano	GENERAL	43.90266	10.69085	Via Cesare Battisti 2	Pescia	PT	+39 0572 4601	osm:w247655727
 toscanasudest:Abbadia San Salvatore	Presidio Ospedaliero Amiata Val d'Orcia	GENERAL	42.88265	11.67428	Via Bolzano 9	Abbadia San Salvatore	SI	+39 0577 7821	osm:w666251035
 toscanasudest:Campostaggia	Ospedale dell'Alta Val d'Elsa	GENERAL	43.45108	11.14863	Località Campostaggia	Poggibonsi	SI	+39 0577 9941	osm:r12707272
 toscanasudest:Casentino Bibbiena	Ospedale del Casentino	GENERAL	43.69954	11.82081		Bibbiena	AR	+39 0575 5681	osm:w787143765
@@ -174,6 +276,7 @@ trentino:006-PS-PS	Pronto Soccorso Generale Rovereto	GENERAL	45.88123	11.04013	C
 trentino:007-PS-PS	Pronto Soccorso Tione	GENERAL	46.04151	10.72405	Via Ospedale 11	Tione di Trento	TN	+39 0465 331111	osm:w1154484175
 trentino:010-PS-PS	Pronto Soccorso Generale Arco	GENERAL	45.91908	10.87511	Viale dei Capitelli 48	Arco	TN	+39 0464 582222	osm:w860159765
 trentino:014-PS-PS	Pronto Soccorso Cavalese	GENERAL	46.28837	11.45590	Via dei Dossi 21	Cavalese	TN	+39 0462 242111	osm:w1154713762
+valledaosta:parini	Ospedale Umberto Parini	GENERAL	45.74064	7.31381		Aosta	AO		osm:w248009220
 veneto:Pronto Soccorso AOUI Verona Osp. B.Roma	Pronto Soccorso AOUI Verona Osp. B.Roma	GENERAL	45.40428	10.99190	Piazzale L. A. Scuro, 10	Verona	VR		
 veneto:Pronto Soccorso Agordo	Pronto Soccorso Agordo	GENERAL	46.28322	12.03880	Via Fontana, 36	Agordo	BL		
 veneto:Pronto Soccorso Asiago	Pronto Soccorso Asiago	GENERAL	45.86244	11.52325	Via Martiri di Granezza, 42	Asiago	VI		

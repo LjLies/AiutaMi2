@@ -1,0 +1,39 @@
+{
+ "data": "22/12/2026",
+ "ora": "23:10:12",
+ "struttura": {
+  "codice": "01",
+  "descrizione": "OSPEDALE S.CUORE DI GESU'",
+  "ragioneSociale": "PROVINCIA RELIGIOSA F.B.F."
+ },
+ "tipoProntoSoccorso": {
+  "codice": "G",
+  "descrizione": "GENERALE"
+ },
+ "pazientiInAttesa": {
+  "totaleCodiciRossi": 0,
+  "totaleCodiciGialli": 0,
+  "totaleCodiciArancioni": 0,
+  "totaleCodiciAzzurri": 0,
+  "totaleCodiciVerdi": 0,
+  "totaleCodiciBianchi": 0,
+  "totalePazienti": 0
+ },
+ "pazientiInTrattamento": {
+  "totaleCodiciRossi": 0,
+  "totaleCodiciGialli": 0,
+  "totaleCodiciArancioni": 2,
+  "totaleCodiciAzzurri": 6,
+  "totaleCodiciVerdi": 0,
+  "totaleCodiciBianchi": 0,
+  "totalePazienti": 8
+ },
+ "indicatoreSovraffollamento": {
+  "valore": "40",
+  "colore": "black",
+  "tipo": "NEDOCS",
+  "formula": "NEDOCS = 85,8 × (c / a) + 600 × (f / b) + 13,4 × d + 0,93 × e + 5,64 × g − 20\n\nOccupazione PS = 85,8 × (c / a) = 57,20\nAttesa Ricovero = 600 × (f / b) = 0,00\n\na (n° posti letto presidiati in PS) = 12\nb (n° posti letto in Ospedale) = 178\nc (n° pazienti in PS) = 8\nd (n° pazienti con codice Rosso) = 0\ne (tempo attesa massimo per il ricovero (ore)) = 0,00\nf (n° pazienti in attesa di ricovero) = 0\ng (tempo massimo tra triage e ingresso in sala (ore)) = 0,58\n"
+ },
+ "numeroAccessiProntoSoccorsoOdierno": 62,
+ "numeroAccessiProntoSoccorsoAnno": 19942
+}

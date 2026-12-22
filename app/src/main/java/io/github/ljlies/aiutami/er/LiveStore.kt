@@ -11,6 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
+import java.time.Instant
 
 /** What the live services have said so far. */
 data class LiveData(
@@ -29,7 +30,7 @@ data class LiveData(
         val l = listed[key]
         val d = detailed[key] ?: return l
         if (l == null || l.at == null || d.at == null || l.at <= d.at) return d
-        return l.copy(counts = d.counts, notices = d.notices)
+        return l.copy(counts = d.counts, notices = d.notices, leaving = d.leaving)
     }
 }
 
@@ -46,7 +47,7 @@ class LiveStore(private val scope: CoroutineScope, private val http: Http, priva
         val keys = start(due.map { it.key })
         scope.launch {
             ask(region, keys) {
-                val live = region.fetch(due, http)
+                val live = region.fetch(due, http).map(::received)
                 synchronized(asked) { live.forEach { asked[it.facility.key] = clock() } }
                 _data.update { d ->
                     d.copy(facilities = d.facilities + live.associate { it.facility.key to known(d, it) }, listed = d.listed + live.associate { it.facility.key to it.reading })
@@ -62,11 +63,13 @@ class LiveStore(private val scope: CoroutineScope, private val http: Http, priva
         val keys = start(listOf(request))
         scope.launch {
             ask(region, keys) {
-                val live = region.details(key, http)
+                val live = received(region.details(key, http))
                 _data.update { d -> d.copy(facilities = d.facilities + (key to known(d, live)), detailed = d.detailed + (key to live.reading)) }
             }
         }
     }
+
+    private fun received(live: Live) = live.copy(reading = live.reading.copy(received = Instant.ofEpochMilli(clock())))
 
     /** Details say more of a facility (its phone number) than the list: that isn't to be lost. */
     private fun known(d: LiveData, live: Live) = d.facilities[live.facility.key]?.updated(live.facility) ?: live.facility

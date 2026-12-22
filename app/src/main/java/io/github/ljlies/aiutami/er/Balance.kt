@@ -3,28 +3,24 @@
 
 package io.github.ljlies.aiutami.er
 
-import kotlin.math.max
-
 /**
- * Weighing distance against crowding, with a single exchange rate: [worth], the extra minutes of
- * travel one would accept to find an empty emergency room instead of an overcrowded one.
+ * Weighing distance against crowding, with a single exchange rate: [worth], the extra kilometres
+ * one would travel to find an empty emergency room instead of an overcrowded one. As the crow
+ * flies: without a map and the traffic, a time would only look more exact than it is.
  */
 class Balance(private val worth: Int) {
     /** What the balance needs to know of a place. */
-    data class Option(val minutes: Double, val crowding: Crowding?, val kinds: Set<Kind>, val open: Boolean = true)
+    data class Option(val km: Double, val crowding: Crowding?, val kinds: Set<Kind>, val open: Boolean = true)
 
-    /** A place further on, and the extra minutes to get there. */
-    data class Better(val index: Int, val extraMinutes: Double)
-
-    /** Travel plus crowding, in minutes. Unknown crowding counts as the usual one. */
-    fun cost(o: Option): Double = o.minutes + worth * (o.crowding?.load ?: USUAL).coerceAtMost(FULL) / FULL.toDouble()
+    /** Distance plus crowding, in kilometres. Unknown crowding counts as the usual one. */
+    fun cost(o: Option): Double = o.km + worth * (o.crowding?.load ?: USUAL).coerceAtMost(FULL) / FULL.toDouble()
 
     /**
-     * For the place [at] a position of [options], sorted by travel time: the best of the ones
-     * further on that is enough less crowded to be worth the way. The ones before it, which one
-     * has already gone past in the list, don't come into it.
+     * For the place [at] a position of [options], sorted by distance: the best of the ones further
+     * on that is enough less crowded to be worth the way. The ones before it, which one has already
+     * gone past in the list, don't come into it.
      */
-    fun better(options: List<Option>, at: Int): Better? {
+    fun better(options: List<Option>, at: Int): Int? {
         val here = options[at]
         val load = here.crowding?.load ?: return null
         if (here.crowding.level == Level.QUIET) return null
@@ -32,11 +28,10 @@ class Balance(private val worth: Int) {
             .filter { i ->
                 val o = options[i]
                 val other = o.crowding ?: return@filter false
-                o.open && o.kinds.containsAll(here.kinds) && o.minutes - here.minutes <= worth &&
+                o.open && o.kinds.containsAll(here.kinds) && o.km - here.km <= worth &&
                     load - other.load >= NOTICEABLE && other.level < here.crowding.level && cost(o) < cost(here)
             }
             .minByOrNull { cost(options[it]) }
-            ?.let { Better(it, max(0.0, options[it].minutes - here.minutes)) }
     }
 
     companion object {
@@ -46,6 +41,6 @@ class Balance(private val worth: Int) {
         const val USUAL = 140
         /** A difference worth mentioning, considering how rough the figures are */
         const val NOTICEABLE = 40
-        val WORTH_CHOICES = listOf(10, 20, 35)
+        val WORTH_CHOICES = listOf(5, 10, 20)
     }
 }

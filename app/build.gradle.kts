@@ -31,11 +31,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.ljlies.aiutami"
+        // Provisional: apart from the code's package (namespace), so that it installs beside another
+        // app that uses that one
+        applicationId = "io.github.ljlies.aiutami2"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0-beta1"
+        versionCode = 3
+        versionName = "0.2.0-beta2"
         buildConfigField("String", "LOMBARDY_CLIENT", "\"$lombardyClient\"")
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/AiutaMi2\"")
     }

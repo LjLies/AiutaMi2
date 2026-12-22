@@ -1,0 +1,140 @@
+{
+ "dettaglio": [
+  {
+   "id": "civico",
+   "nome": "A.R.N.A.S. CIVICO",
+   "prov": "Palermo",
+   "indice": "183%",
+   "attesa": {
+    "rosso": 0,
+    "arancione": 6,
+    "azzurro": 14,
+    "verde": 8,
+    "bianco": 0,
+    "totale": 28
+   },
+   "trattamento": {
+    "rosso": 2,
+    "arancione": 11,
+    "azzurro": 11,
+    "verde": 1,
+    "bianco": 0,
+    "totale": 25
+   },
+   "osservazione": {
+    "rosso": 6,
+    "arancione": 4,
+    "azzurro": 8,
+    "verde": 6,
+    "bianco": 0,
+    "totale": 24
+   },
+   "totale_complessivo": 77,
+   "last_update": "22/12/2026 23:38:48",
+   "fonte_ok": true,
+   "ultimo_tentativo": "22/12/2026 23:38:48"
+  },
+  {
+   "id": "civico_ped",
+   "nome": "A.R.N.A.S. CIVICO PEDIATRICO",
+   "prov": "Palermo",
+   "indice": "175%",
+   "attesa": {
+    "rosso": 0,
+    "arancione": 0,
+    "azzurro": 3,
+    "verde": 0,
+    "bianco": 0,
+    "totale": 3
+   },
+   "trattamento": {
+    "rosso": 0,
+    "arancione": 4,
+    "azzurro": 9,
+    "verde": 1,
+    "bianco": 0,
+    "totale": 14
+   },
+   "osservazione": {
+    "rosso": 1,
+    "arancione": 5,
+    "azzurro": 5,
+    "verde": 1,
+    "bianco": 0,
+    "totale": 12
+   },
+   "totale_complessivo": 29,
+   "last_update": "22/12/2026 23:38:48",
+   "fonte_ok": true,
+   "ultimo_tentativo": "22/12/2026 23:38:48"
+  },
+  {
+   "id": "policlinico",
+   "nome": "POLICLINICO PAOLO GIACCONE",
+   "prov": "Palermo",
+   "indice": "168%",
+   "attesa": {
+    "rosso": 0,
+    "arancione": 3,
+    "azzurro": 5,
+    "verde": 3,
+    "bianco": 0,
+    "totale": 11
+   },
+   "trattamento": {
+    "rosso": 4,
+    "arancione": 8,
+    "azzurro": 12,
+    "verde": 7,
+    "bianco": 0,
+    "totale": 31
+   },
+   "osservazione": {
+    "rosso": 0,
+    "arancione": 0,
+    "azzurro": 0,
+    "verde": 0,
+    "bianco": 0,
+    "totale": 0
+   },
+   "totale_complessivo": 42,
+   "last_update": "22/12/2026 23:38:48",
+   "fonte_ok": true,
+   "ultimo_tentativo": "22/12/2026 23:38:48"
+  },
+  {
+   "id": "buccheri",
+   "nome": "BUCCHERI LA FERLA",
+   "prov": "Palermo",
+   "indice": "525%",
+   "attesa": {
+    "rosso": 0,
+    "arancione": 0,
+    "azzurro": 20,
+    "verde": 13,
+    "bianco": 0,
+    "totale": 33
+   },
+   "trattamento": {
+    "rosso": 6,
+    "arancione": 11,
+    "azzurro": 10,
+    "verde": 3,
+    "bianco": 0,
+    "totale": 30
+   },
+   "osservazione": {
+    "rosso": 0,
+    "arancione": 0,
+    "azzurro": 0,
+    "verde": 0,
+    "bianco": 0,
+    "totale": 0
+   },
+   "totale_complessivo": 63,
+   "last_update": "22/12/2026 23:28:38",
+   "fonte_ok": true,
+   "ultimo_tentativo": "22/12/2026 23:38:59"
+  }
+ ]
+}

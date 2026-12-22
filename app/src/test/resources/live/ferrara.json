@@ -1,0 +1,270 @@
+[
+ {
+  "attesa": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 0,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 0,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 1,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 4,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 1,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 6
+  },
+  "id": "delta",
+  "label": "Ospedale Del Delta",
+  "lastUpdate": "22/12/2026 23:00:00",
+  "map": "https://goo.gl/maps/GXmo3DpfVXu4NdMr9",
+  "tot": 20,
+  "visita": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 1,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 2,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 6,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 5,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 14
+  }
+ },
+ {
+  "attesa": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 0,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 0,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 0,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 0,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 0
+  },
+  "id": "argenta",
+  "label": "Ospedale Argenta",
+  "lastUpdate": "22/12/2026 23:00:00",
+  "map": "https://goo.gl/maps/jCpsdUsDcfaB9a1z5",
+  "tot": 4,
+  "visita": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 0,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 0,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 2,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 2,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 4
+  }
+ },
+ {
+  "attesa": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 0,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 4,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 26,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 3,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 1,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 34
+  },
+  "id": "cona",
+  "label": "Ospedale di Cona",
+  "lastUpdate": "22/12/2026 23:40:10",
+  "map": "https://goo.gl/maps/ytDmxDRU9KTn3edq5",
+  "tot": 92,
+  "visita": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 8,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 24,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 21,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 5,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 58
+  }
+ },
+ {
+  "attesa": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 0,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 1,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 2,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 1,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 4
+  },
+  "id": "cento",
+  "label": "Ospedale Cento",
+  "lastUpdate": "22/12/2026 23:00:00",
+  "map": "https://goo.gl/maps/MAheR5377YS79yfM8",
+  "tot": 12,
+  "visita": {
+   "priorities": [
+    {
+     "code": "R",
+     "count": 1,
+     "name": "Rosso"
+    },
+    {
+     "code": "A",
+     "count": 4,
+     "name": "Arancio"
+    },
+    {
+     "code": "Z",
+     "count": 3,
+     "name": "Azzurro"
+    },
+    {
+     "code": "V",
+     "count": 0,
+     "name": "Verde"
+    },
+    {
+     "code": "B",
+     "count": 0,
+     "name": "Bianco"
+    }
+   ],
+   "tot": 8
+  }
+ }
+]

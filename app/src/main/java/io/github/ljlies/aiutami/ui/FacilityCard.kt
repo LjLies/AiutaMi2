@@ -4,7 +4,9 @@
 package io.github.ljlies.aiutami.ui
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +31,7 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Directions
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
@@ -87,28 +91,32 @@ fun FacilityCard(
     onBookmark: () -> Unit,
     onSuggestion: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** For a moment, to show that this is the one */
+    highlighted: Boolean = false,
     now: Instant = Instant.now(),
 ) {
     val colors = MaterialTheme.colorScheme
     val quiet = e.minor && !expanded
+    val container by animateColorAsState(
+        if (highlighted) colors.secondaryContainer else if (quiet) colors.surfaceContainerLow else colors.surfaceContainer, tween(400), label = "card",
+    )
     Card(
-        onClick = onToggle, modifier = modifier.fillMaxWidth().padding(horizontal = if (quiet) 12.dp else 0.dp),
-        shape = if (quiet) MaterialTheme.shapes.medium else MaterialTheme.shapes.large,
-        colors = CardDefaults.cardColors(containerColor = if (quiet) colors.surfaceContainerLow else colors.surfaceContainer),
+        onClick = onToggle, modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large,
+        colors = CardDefaults.cardColors(containerColor = container),
     ) {
         Column(
-            if (quiet) Modifier.padding(start = 16.dp, end = 4.dp) else Modifier.padding(start = 20.dp, top = 12.dp, end = 8.dp, bottom = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            // Everything is in the same place on all cards: the smaller ones are only lower and lighter
+            Modifier.padding(start = 20.dp, top = if (quiet) 6.dp else 12.dp, end = 8.dp, bottom = if (quiet) 10.dp else 14.dp),
+            verticalArrangement = Arrangement.spacedBy(if (quiet) 2.dp else 8.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(vertical = if (quiet) 8.dp else 0.dp)) {
+                Column(Modifier.weight(1f)) {
                     Text(
                         e.facility.name, maxLines = if (expanded) 5 else 2, overflow = TextOverflow.Ellipsis,
                         style = if (quiet) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.titleMedium,
                         color = if (quiet) colors.onSurfaceVariant else colors.onSurface,
                     )
                     Text(where(e), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                    if (quiet) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) { Status(e, now) }
                 }
                 if (!quiet) IconButton(onClick = onBookmark) {
                     Icon(
@@ -119,18 +127,17 @@ fun FacilityCard(
                 }
                 Arrow(e, heading, quiet)
             }
-            if (!quiet) {
-                Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    e.reading?.crowding?.let { Meter(it) }
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) { Status(e, now) }
-                        Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(20.dp), tint = colors.outline)
-                    }
-                    e.reading?.notices?.takeIf { !expanded }?.firstOrNull()?.let { Notice(it, maxLines = 1) }
+            Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.stale(now)) }
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) { Status(e, now, percent = !quiet) }
+                    Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(20.dp), tint = colors.outline)
                 }
-                e.suggestion?.let { SuggestionRow(it) { onSuggestion(it.key) } }
-                AnimatedVisibility(expanded) { Details(e, now) }
+                Age(e, now)
+                if (!quiet) e.reading?.notices?.takeIf { !expanded }?.firstOrNull()?.let { Notice(it, maxLines = 1) }
             }
+            if (!quiet) e.suggestion?.let { SuggestionRow(it) { onSuggestion(it.key) } }
+            AnimatedVisibility(expanded) { Details(e, now) }
         }
     }
 }
@@ -161,26 +168,20 @@ private fun Arrow(e: Entry, heading: Float?, quiet: Boolean) {
 
 @Composable
 private fun where(e: Entry): String {
-    val metres = e.metres
-    val far = if (metres == null) null else stringResource(
-        R.string.distance_drive, if (metres < 1000) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000),
-        durationText(e.minutes!!),
-    )
     // What it treats, unless it's in its name already
     val kinds = e.facility.kinds.filter { it != Kind.GENERAL && it !in Kind.guess(e.facility.name) }.map { stringResource(kindName(it)) }
     val town = e.facility.municipality.takeIf { it.isNotEmpty() && !e.facility.name.contains(it, ignoreCase = true) }
-    return (listOf(far, town) + kinds).filterNotNull().joinToString(" · ")
+    return (listOf(e.metres?.let(::distanceText), town) + kinds).filterNotNull().joinToString(" · ")
 }
 
-@Composable
-private fun durationText(minutes: Double): String {
-    val m = minutes.roundToInt().coerceAtLeast(1)
-    return if (m < 60) stringResource(R.string.minutes, m) else stringResource(R.string.hours_minutes, m / 60, m % 60)
-}
+private fun distanceText(metres: Double) = if (metres < 995) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000)
 
-/** The level in words, then what is behind it; or why there's no level. */
+/**
+ * The level in words and how many people are waiting, the same whether the card is open or not; or
+ * why there's no level. Without the bar and its [percent], an estimate is marked here.
+ */
 @Composable
-private fun Status(e: Entry, now: Instant) {
+private fun Status(e: Entry, now: Instant, percent: Boolean) {
     val r = e.reading
     val style = MaterialTheme.typography.bodySmall
     val colour = MaterialTheme.colorScheme.onSurfaceVariant
@@ -197,18 +198,40 @@ private fun Status(e: Entry, now: Instant) {
     }
     if (!r.open) Pill(stringResource(R.string.closed), LevelColours.of(Level.EXTREME))
     else r.crowding?.let { c ->
-        Pill((if (c.estimated) "≈ " else "") + stringResource(levelName(c.level)), LevelColours.of(c.level))
+        Pill((if (c.estimated && !percent) "≈ " else "") + stringResource(levelName(c.level)), if (r.stale(now)) LevelColours.old() else LevelColours.of(c.level))
     }
     val waiting = r.waiting
     val total = r.total
     val text = when {
-        r.stale(now) || e.service == Service.FAILED && r.at != null -> stringResource(R.string.updated, agoText(r.at!!, now))
         waiting != null -> pluralStringResource(R.plurals.waiting, waiting, waiting)
         total != null -> pluralStringResource(R.plurals.people, total, total)
-        else -> r.crowding?.reported?.let { stringResource(R.string.index, it) } ?: if (r.open) stringResource(R.string.live_empty) else ""
+        r.crowding == null && r.open -> stringResource(R.string.live_empty)
+        // The index comes first, the people a moment later
+        else -> ""
     }
     if (r.crowding != null || !r.open) Spacer(Modifier.width(8.dp))
-    Text(text, style = style, color = if (r.stale(now)) MaterialTheme.colorScheme.error else colour, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(text, style = style, color = colour, maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
+/** Says so, if the data isn't recent or the service has stopped answering. */
+@Composable
+private fun Age(e: Entry, now: Instant) {
+    val r = e.reading ?: return
+    val age = (r.at ?: r.received)?.let { agoText(it, now) } ?: return
+    val text = when {
+        r.stale(now) -> stringResource(R.string.old_data, age)
+        r.aged(now) || e.service == Service.FAILED -> stringResource(R.string.updated, age)
+        else -> return
+    }
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.errorContainer).padding(horizontal = 10.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = colors.onErrorContainer)
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = MaterialTheme.typography.labelMedium, color = colors.onErrorContainer)
+    }
 }
 
 @Composable
@@ -228,13 +251,21 @@ private fun Pill(text: String, colours: Pair<Color, Color>) = Text(
     modifier = Modifier.background(colours.first, CircleShape).padding(horizontal = 10.dp, vertical = 3.dp),
 )
 
+private fun percentText(c: Crowding) = (if (c.estimated) "≈ " else "") + "${(c.load * 100f / Balance.FULL).roundToInt()}%"
+
 /** How full, up to overcrowded; the pill below says it in words. */
 @Composable
-private fun Meter(c: Crowding) {
-    val fraction = (c.load / Balance.FULL.toFloat()).coerceIn(0.03f, 1f)
-    Box(Modifier.fillMaxWidth().height(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest).clearAndSetSemantics {}) {
-        Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().clip(CircleShape).background(LevelColours.bar(c.level)))
+private fun Meter(c: Crowding, old: Boolean) = Row(verticalAlignment = Alignment.CenterVertically) {
+    val fraction = c.load / Balance.FULL.toFloat()
+    val colour = if (old) MaterialTheme.colorScheme.outline else LevelColours.bar(c.level)
+    Box(Modifier.weight(1f).height(6.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHighest).clearAndSetSemantics {}) {
+        Box(Modifier.fillMaxWidth(fraction.coerceIn(0.03f, 1f)).fillMaxHeight().clip(CircleShape).background(colour))
     }
+    Text(
+        percentText(c),
+        style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.End,
+        modifier = Modifier.widthIn(min = 52.dp),
+    )
 }
 
 @Composable
@@ -249,7 +280,7 @@ private fun SuggestionRow(s: Suggestion, onClick: () -> Unit) {
         Spacer(Modifier.width(10.dp))
         Column {
             Text(
-                stringResource(R.string.suggestion, stringResource(levelName(s.level)), durationText(s.extraMinutes)),
+                stringResource(R.string.suggestion, percentText(s.crowding), distanceText(s.metres)),
                 style = MaterialTheme.typography.labelMedium, color = colors.onSecondaryContainer,
             )
             Text(s.name, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = colors.onSecondaryContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -277,6 +308,7 @@ private fun Details(e: Entry, now: Instant) {
         r?.notices?.forEach { Notice(it) }
         if (r != null && r.counts.isNotEmpty()) CountTable(r.counts)
         else if (r != null && e.service == Service.LOADING) Text(stringResource(R.string.live_loading), style = small, color = dim)
+        r?.leaving?.takeIf { it > 0 }?.let { Text(pluralStringResource(R.plurals.leaving, it, it), style = small, color = dim) }
         r?.crowding?.let { c ->
             Text(
                 if (c.estimated) stringResource(R.string.crowding_estimated) else stringResource(R.string.crowding_reported, c.reported!!, e.publisher.orEmpty()),
@@ -285,7 +317,15 @@ private fun Details(e: Entry, now: Instant) {
         }
         val f = e.facility
         val address = listOf(f.address, f.municipality).filter { it.isNotEmpty() }.joinToString(", ") + if (f.province.length == 2) " (${f.province})" else ""
-        if (address.isNotBlank()) Text(address, style = MaterialTheme.typography.bodyMedium)
+        if (address.isNotBlank()) Row(
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.navigate_to, f.name)) { context.navigateTo(f) }
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(Icons.Filled.Directions, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.primary)
+            Spacer(Modifier.width(10.dp))
+            Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
+        }
         Text(source(e, r, now), style = small, color = dim)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (f.phone.isNotEmpty()) FilledTonalButton(onClick = { context.dial(f.phone.substringBefore(';')) }) {
@@ -305,11 +345,11 @@ private fun source(e: Entry, r: Reading?, now: Instant): String = when {
     else -> stringResource(R.string.source_service, e.publisher)
 }
 
-/** People by triage code, in the columns that the service tells apart. */
+/** People by triage code, in the columns that the service tells apart; the ones waiting, which matter most, stand out. */
 @Composable
 private fun CountTable(counts: List<Count>) {
     val columns = listOf<Pair<Int, (Count) -> Int?>>(
-        R.string.column_waiting to { it.waiting }, R.string.column_treated to { it.treated }, R.string.column_observed to { it.observed },
+        R.string.column_observed to { it.observed }, R.string.column_treated to { it.treated }, R.string.column_waiting to { it.waiting },
     ).filter { (_, value) -> counts.any { value(it) != null } }.ifEmpty { listOf(R.string.column_present to { c: Count -> c.total }) }
     val header = MaterialTheme.typography.labelMedium
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -318,16 +358,23 @@ private fun CountTable(counts: List<Count>) {
             Box(Modifier.weight(1f)) { title() }
             for (c in cells) Box(Modifier.width(if (columns.size > 2) 64.dp else 76.dp), contentAlignment = Alignment.Center) { c() }
         }
-        line({}, columns.map { (name, _) -> { Text(stringResource(name), style = header, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center) } })
+        line({}, columns.map { (name, _) -> {
+            val waiting = name == R.string.column_waiting
+            Text(
+                stringResource(name), style = header, textAlign = TextAlign.Center, fontWeight = if (waiting) FontWeight.Bold else FontWeight.Medium,
+                color = if (waiting) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } })
         for (c in counts) line({
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(14.dp).background(Color(c.code.colour), CircleShape).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.code_label, codeName(c.code.id), stringResource(labelName(c.code.label))), style = MaterialTheme.typography.bodyMedium)
+                val label = stringResource(labelName(c.code.label))
+                Text(if (c.code.label == Label.UNASSIGNED) label else stringResource(R.string.code_label, codeName(c.code.id), label), style = MaterialTheme.typography.bodyMedium)
             }
-        }, columns.map { (_, value) -> { Number(value(c), FontWeight.Normal) } })
+        }, columns.map { (name, value) -> { Number(value(c), if (name == R.string.column_waiting) FontWeight.Bold else FontWeight.Normal) } })
         line({ Text(stringResource(R.string.total), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) },
-            columns.map { (_, value) -> { Number(counts.mapNotNull(value).sum(), FontWeight.SemiBold) } })
+            columns.map { (name, value) -> { Number(counts.mapNotNull(value).sum(), if (name == R.string.column_waiting) FontWeight.Bold else FontWeight.SemiBold) } })
     }
 }
 
@@ -356,6 +403,7 @@ private fun labelName(l: Label) = when (l) {
     Label.DEFERRABLE -> R.string.triage_deferrable
     Label.MINOR -> R.string.triage_minor
     Label.NOT_URGENT -> R.string.triage_not_urgent
+    Label.UNASSIGNED -> R.string.triage_unassigned
 }
 
 private fun levelName(l: Level) = when (l) {
@@ -373,6 +421,10 @@ private object LevelColours {
         Level.VERY_CROWDED -> Color(0xFFFFCFA3) to Color(0xFF572A00)
         Level.EXTREME -> Color(0xFFF6C6C2) to Color(0xFF5F1410)
     }
+
+    /** For data too old to go by */
+    @Composable
+    fun old() = MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurfaceVariant
 
     fun bar(l: Level): Color = when (l) {
         Level.QUIET -> Color(0xFF5FAE79)

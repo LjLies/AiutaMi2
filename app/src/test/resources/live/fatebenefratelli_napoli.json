@@ -1,0 +1,39 @@
+{
+ "data": "22/12/2026",
+ "ora": "23:50:03",
+ "struttura": {
+  "codice": "01",
+  "descrizione": "OSPEDALE BUON CONSIGLIO",
+  "ragioneSociale": "PROVINCIA RELIGIOSA F.B.F."
+ },
+ "tipoProntoSoccorso": {
+  "codice": "G",
+  "descrizione": "GENERALE"
+ },
+ "pazientiInAttesa": {
+  "totaleCodiciRossi": 0,
+  "totaleCodiciGialli": 0,
+  "totaleCodiciArancioni": 5,
+  "totaleCodiciAzzurri": 6,
+  "totaleCodiciVerdi": 8,
+  "totaleCodiciBianchi": 1,
+  "totalePazienti": 21
+ },
+ "pazientiInTrattamento": {
+  "totaleCodiciRossi": 0,
+  "totaleCodiciGialli": 0,
+  "totaleCodiciArancioni": 5,
+  "totaleCodiciAzzurri": 12,
+  "totaleCodiciVerdi": 2,
+  "totaleCodiciBianchi": 0,
+  "totalePazienti": 19
+ },
+ "indicatoreSovraffollamento": {
+  "valore": "333%",
+  "colore": "black",
+  "tipo": "SIMPLE",
+  "formula": "(a / b) x 100\n\na (n° pazienti in PS) = 40\nb (n° posti letto presidiati in PS) = 12\n"
+ },
+ "numeroAccessiProntoSoccorsoOdierno": 69,
+ "numeroAccessiProntoSoccorsoAnno": 27643
+}

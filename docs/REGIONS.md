@@ -20,6 +20,7 @@ measure crowding.
    - **Crowding:** turn the service's own index into the app's scale (0 empty, 50 crowded, 140 very
      crowded, 200 extremely crowded), with the index as published in `reported`. If it has none, use
      `Estimate.of`.
+   - **Beds:** `leaving` is for people who have been seen and wait for a bed or a transfer.
    - If the answer isn't what you expect, throw (`Read.unexpected`), so the app says that live data
      is unavailable instead of showing wrong figures.
 2. Add it to the list in `Regions`.
@@ -29,9 +30,18 @@ measure crowding.
 5. Add it to the table in the README and to the store texts.
 
 Services that were tried and didn't answer from outside Italy, so may be worth another look from there:
-Friuli Venezia Giulia (servizionline.sanita.fvg.it/psonline), Puglia (sanita.puglia.it), Abruzzo's
-ASLs, Caserta, Messina, Vercelli and Siena's hospital.
-[emergency-room-italy-api](https://github.com/maxgallo/emergency-room-italy-api) lists more.
+Friuli Venezia Giulia (servizionline.sanita.fvg.it/psonline), Puglia (sanita.puglia.it), Sardinia
+(monitorps.sardegnasalute.it), Molise (asrem.molise.it), Cosenza (aspcs.it/ps), Catanzaro
+(aourenatodulbecco.it), Caserta, Abruzzo's ASLs, Messina and Siena's hospital.
+[emergency-room-italy-api](https://github.com/maxgallo/emergency-room-italy-api) lists more,
+and so do [prontosoccorsi.it](https://prontosoccorsi.it/) and [mappasalute.it](https://mappasalute.it/fonti/).
+
+Left out on purpose:
+
+- Vercelli and Borgosesia (psmonitor-verc.hitech-sanita.it): it answers with one record per patient,
+  with the time of arrival and what was done to them, which is more than an app should go and fetch.
+- The hospitals of Turin (listeps.cittadellasalute.to.it): the page is there, with no figures in it.
+- Lazio's data set on dati.lazio.it: it stopped in July 2021. `Lazio.kt` uses the region's Power BI report.
 
 ## Lombardy's credentials
 

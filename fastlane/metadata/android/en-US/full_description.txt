@@ -1,18 +1,19 @@
 <b>In an emergency call 112.</b> This app gives no medical advice.
 
 <ul>
-<li>The list starts from the closest one. An arrow turns with the phone to point at each, and opens your navigation app when tapped.</li>
-<li>Where there is live data, a colour shows the crowding, and opening a card shows how many people are waiting and in care for each triage code.</li>
+<li>The list starts from the closest one. An arrow turns with the phone to point at each, and opens your navigation app when tapped. Distances are straight lines.</li>
+<li>Where there is live data, a bar and a percentage show the crowding and, if it is known, how many people are waiting; opening a card shows how many are waiting and in care for each triage code. Old data is marked.</li>
 <li>On a crowded one, the app suggests a less crowded one further on, if it's near enough to be worth the way.</li>
-<li>The list can also be sorted by travel time and crowding together. You decide how many more minutes less crowding is worth.</li>
+<li>The list can also be sorted by distance and crowding together. You decide how many more kilometres less crowding is worth.</li>
 <li>Specialised emergency rooms (paediatric, obstetric, eyes and others) can be hidden or picked by speciality.</li>
+<li>A page says whom to call in an emergency, and when it isn't one.</li>
 <li>Bookmarks, and a search over all of Italy by hospital or town.</li>
 </ul>
 
-<b>Live data</b> covers Lombardy, Veneto, Liguria, Trentino, South Tyrol, the provinces of Arezzo, Grosseto and Siena, and five hospitals in the province of Palermo. Elsewhere the app only shows where emergency rooms are, from OpenStreetMap; that list works offline, and may have mistakes.
+<b>Live data</b> covers Lombardy, Lazio, Veneto, Liguria, Trentino, South Tyrol, Aosta Valley, the provinces of Bologna and Ferrara, Romagna, most of Tuscany (not Careggi and Meyer in Florence, nor the north-west), the provinces of Palermo and Trapani, and the Fatebenefratelli hospitals of Naples and Benevento. Elsewhere the app only shows where emergency rooms are, from OpenStreetMap; that list works offline, and may have mistakes.
 
 Crowding is a rough guide: regions measure it differently, and where they only publish the number of people the app estimates it, and says so. Patients are seen by urgency, so it doesn't tell how long you would wait. The data comes from the health services' websites and systems, which aren't all meant for other apps, so it can be late or stop working.
 
-Your location stays on the phone. The live services are asked for a whole region or province, and in Lombardy also for each emergency room you open.
+Your location stays on the phone. The live services are asked for a whole region or province, and in Lombardy also for each emergency room you see in the list. Lazio's data comes from Microsoft's servers (Power BI).
 
 AiutaMi isn't affiliated with any region, health service or hospital.

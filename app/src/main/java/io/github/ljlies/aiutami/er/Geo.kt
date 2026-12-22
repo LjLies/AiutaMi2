@@ -5,7 +5,6 @@ package io.github.ljlies.aiutami.er
 
 import kotlin.math.atan2
 import kotlin.math.cos
-import kotlin.math.min
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -29,15 +28,5 @@ object Geo {
         val y = sin(dl) * cos(p2)
         val x = cos(p1) * sin(p2) - sin(p1) * cos(p2) * cos(dl)
         return (Math.toDegrees(atan2(y, x)) + 360) % 360
-    }
-
-    /**
-     * Minutes by car for a straight-line [metres], without a map: roads are longer than the
-     * straight line by about a third, and faster the further one goes (22 km/h in town, 61 on
-     * trips of 30 km and more).
-     */
-    fun driveMinutes(metres: Double): Double {
-        val km = metres / 1000
-        return km * 1.35 / (22 + 1.3 * min(km, 30.0)) * 60
     }
 }
