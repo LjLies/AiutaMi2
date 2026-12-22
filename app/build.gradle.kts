@@ -31,7 +31,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.ljlies.aiutami"
+        // Provisional: apart from the code's package (namespace), so that it installs beside another
+        // app that uses that one
+        applicationId = "io.github.ljlies.aiutami2"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

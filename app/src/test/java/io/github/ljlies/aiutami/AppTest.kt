@@ -36,6 +36,9 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.IOException
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 /** The whole app, in the middle of Milan, with a service that answers what Lombardy's did. */
 @RunWith(RobolectricTestRunner::class)
@@ -52,8 +55,8 @@ class AppTest {
         WebHttp.current = io.github.ljlies.aiutami.er.Http { q ->
             when {
                 "token" in q.url -> """{"access_token":"t","expires_in":1611}"""
-                "lista" in q.url -> fixture("lombardia_milano.json")
-                "156301" in q.body.orEmpty() -> fixture("lombardia_milano_detail.json")
+                "lista" in q.url -> recent(fixture("lombardia_milano.json"))
+                "156301" in q.body.orEmpty() -> recent(fixture("lombardia_milano_detail.json"))
                 else -> throw IOException("no network in tests")
             }
         }
@@ -67,6 +70,10 @@ class AppTest {
             time = System.currentTimeMillis()
         })
     }
+
+    /** With the time of now: figures some hours old are shown as such, without the index. */
+    private fun recent(json: String) =
+        json.replace(Regex("(\"ultimoAgg\": \")[^\"]*"), "$1" + LocalDateTime.now(ZoneId.of("Europe/Rome")).withNano(0).format(DateTimeFormatter.ISO_LOCAL_DATE_TIME) + ".000Z")
 
     /**
      * Where the app keeps its settings. Each test gets an Application of its own, but view models
