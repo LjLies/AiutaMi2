@@ -24,6 +24,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.SystemClock
 import android.provider.Settings
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
@@ -37,18 +38,19 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Locations
 import io.github.ljlies.aiutami.ui.distanceText
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -132,16 +134,20 @@ class ArrivalService : Service() {
                 coroutineScope {
                     val showing = launch { show(trial) }
                     speaking?.join()
-                    if (reached != null) {
-                        // As long as one is there: more people may have to see it
-                        withTimeoutOrNull(KEPT_MS) { Arrival.left(roughPositions(), reached) }
-                        showing.cancel()
+                    // As long as one is there: more people may have to see it
+                    if (reached != null) withTimeoutOrNull(KEPT_MS) { Arrival.left(roughPositions(), reached) }
+                    else {
+                        // Asleep, the wait would be longer
+                        awake.acquire(TRIAL_KEPT_MS + POST_AWAKE_MS)
+                        delay(TRIAL_KEPT_MS)
                     }
+                    showing.cancel()
                 }
             }
             following = null
             _kept.value = false
-            ServiceCompat.stopForeground(this@ArrivalService, if (trial) ServiceCompat.STOP_FOREGROUND_DETACH else ServiceCompat.STOP_FOREGROUND_REMOVE)
+            if (awake.isHeld) awake.release()
+            ServiceCompat.stopForeground(this@ArrivalService, ServiceCompat.STOP_FOREGROUND_REMOVE)
             endIfIdle()
         }
     }
@@ -176,31 +182,41 @@ class ArrivalService : Service() {
      * what makes it work on a locked phone without unlocking. If Android allows it (a permission,
      * from 14), on a locked phone it also opens by itself; in use, it shows on top of the other app,
      * to be tapped. Then it opens by itself as soon as the screen goes off, posted as a new one.
+     *
+     * Later on it's only posted again when the screen goes off: Android can hide from the lock screen
+     * what was there when the notifications were last opened, until it's updated.
      */
     private suspend fun show(trial: Boolean) {
         val inUse = getSystemService(PowerManager::class.java).isInteractive && !getSystemService(KeyguardManager::class.java).isKeyguardLocked
+        var opens = inUse
         shown = ARRIVED_ID
         foreground(shown, arrivedNotification(trial))
         val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
-        if (inUse && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) return MedicalInfo.open(this)
-        if (!inUse || !opensWhenLocked(this)) return
-        val screenOff = CompletableDeferred<Unit>()
+        if (inUse && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+            MedicalInfo.open(this)
+            opens = false
+        }
+        val since = SystemClock.elapsedRealtime()
+        screenOffs().collect {
+            // Until the system considers it off
+            delay(SCREEN_OFF_MS)
+            val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this)
+            opens = false
+            if (open) shown = AGAIN_ID
+            foreground(shown, arrivedNotification(trial, again = !open))
+        }
+    }
+
+    private fun screenOffs(): Flow<Unit> = callbackFlow {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                awake.acquire(AWAKE_MS)
-                screenOff.complete(Unit)
+                // Not to shorten a longer one, for the voice
+                if (!awake.isHeld) awake.acquire(POST_AWAKE_MS)
+                trySend(Unit)
             }
         }
-        ContextCompat.registerReceiver(this, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
-        try {
-            if (withTimeoutOrNull(SCREEN_ON_MS) { screenOff.await() } == null) return
-        } finally {
-            unregisterReceiver(receiver)
-        }
-        // Until the system considers it off
-        delay(SCREEN_OFF_MS)
-        shown = AGAIN_ID
-        foreground(shown, arrivedNotification(trial))
+        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
+        awaitClose { unregisterReceiver(receiver) }
     }
 
     private fun say() {
@@ -241,7 +257,7 @@ class ArrivalService : Service() {
         .addAction(0, words.getString(R.string.cancel), action(STOP, 1))
         .build()
 
-    /** [again] if it has been swiped away: back, quietly */
+    /** [again] if it was there already: back, quietly */
     private fun arrivedNotification(trial: Boolean = false, again: Boolean = false): Notification {
         val open = MedicalInfo.screen(this)?.let { PendingIntent.getActivity(this, 2, it, PendingIntent.FLAG_IMMUTABLE) }
         return builder(ARRIVED)
@@ -256,12 +272,10 @@ class ArrivalService : Service() {
             // The patient may not be able to speak
             .addAction(0, words.getString(R.string.arrived_say), action(SAY, 3))
             .setSilent(again)
-            .apply {
-                if (!again) setFullScreenIntent(open, true)
-                if (trial) setTimeoutAfter(TRIAL_KEPT_MS)
-                // From Android 14 it can be swiped away nonetheless
-                else setOngoing(true).setDeleteIntent(action(KEEP, 4))
-            }
+            .apply { if (!again) setFullScreenIntent(open, true) }
+            .setOngoing(true)
+            // From Android 14 it can be swiped away nonetheless
+            .setDeleteIntent(if (trial) action(STOP, 1) else action(KEEP, 4))
             .build()
     }
 
@@ -295,6 +309,7 @@ class ArrivalService : Service() {
         private const val ROUGH_INTERVAL_MS = 15 * 60_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
+        private const val POST_AWAKE_MS = 5_000L
         const val TRIAL_MS = 10_000L
         private const val NEAR_INTERVAL_MS = 10_000L
         private const val FAR_INTERVAL_MS = 30_000L
