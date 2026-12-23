@@ -7,6 +7,7 @@
 <li>The list can also be sorted by distance and crowding together. You decide how many more kilometres less crowding is worth.</li>
 <li>Specialised emergency rooms (paediatric, obstetric, eyes and others) can be hidden or picked by speciality.</li>
 <li>A page says whom to call in an emergency, and when it isn't one.</li>
+<li>If you're the patient, the phone can show the medical info kept in Android when you reach the emergency room, even if locked, and announce it aloud in Italian. This needs a phone with Android's own emergency info screen.</li>
 <li>Bookmarks, and a search over all of Italy by hospital or town.</li>
 </ul>
 

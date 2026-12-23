@@ -42,6 +42,14 @@ or town. On each one:
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
   it to jump there and open its card; Back returns to the one you came from.
 
+**Medical info on arrival**, in an open card, is for when you're the patient and this is your phone. When you
+reach that emergency room, the phone opens the emergency info kept in Android (allergies, medications, blood
+type, contacts) and says in Italian, loudly and once, that it's there. If the phone is locked, the info shows over
+the lock screen; if you're using another app, such as the navigation, tap the notification to open it. The
+notification can also repeat the announcement, once there's staff to hear it. Fill in the info in Android's
+settings, under Safety and emergency, and try it all from AiutaMi's Settings. It has to be asked for each
+time, and only appears on phones that have Android's own emergency info screen.
+
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
 apart they are where you are; the less crowded ones
@@ -108,6 +116,10 @@ OpenStreetMap.
   list), which tells them roughly which area you're interested in. Lazio's data comes from Microsoft's
   servers (Power BI), and some from prontosoccorsi.it, also when a service doesn't answer. The navigation app you open gets the
   emergency room's position.
+- **Medical info on arrival** uses your precise location, also while the app isn't on screen, until you
+  arrive, you cancel it or four hours pass, and notifications to open the info. AiutaMi can't read
+  the info, or tell whether it's filled in. Whoever holds the phone can see it, as from the lock screen's
+  emergency button.
 
 ## Building
 

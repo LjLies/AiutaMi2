@@ -1,0 +1,27 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.aiutami.medical
+
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ApplicationInfo
+
+/**
+ * The phone's own emergency information (blood type, allergies, medications, contacts). Apps can't
+ * read it, but the system's screen that shows it, the one behind the lock screen's emergency
+ * button, can be opened by any app, and shows over the lock screen.
+ */
+object MedicalInfo {
+    /** TelephonyManager.ACTION_EMERGENCY_ASSISTANCE, which isn't in the public SDK */
+    const val ACTION = "android.telephony.action.EMERGENCY_ASSISTANCE"
+    private const val ANDROID = "com.android.emergency"
+
+    /** Opens the system's screen; null if this phone has none that apps may open. */
+    fun screen(context: Context): Intent? = context.packageManager.queryIntentActivities(Intent(ACTION), 0)
+        .map { it.activityInfo }
+        // Only the system's: any app could declare that it answers this
+        .filter { it.exported && it.permission == null && it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0 }
+        .let { all -> all.find { it.packageName == ANDROID } ?: all.firstOrNull() }
+        ?.let { Intent(ACTION).setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+}

@@ -35,12 +35,13 @@ import io.github.ljlies.aiutami.R
 import io.github.ljlies.aiutami.er.Balance
 
 @Composable
-fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit) {
+fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, onTryArrival: (() -> Unit)? = null) {
     var dialog by remember { mutableStateOf<String?>(null) }
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             Row2(stringResource(R.string.settings_worth), worthText(worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
+            onTryArrival?.let { Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it) }
             Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
         }

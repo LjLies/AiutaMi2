@@ -111,13 +111,16 @@ class ScreenshotTest {
     fun nearbyItalianSmall() = shoot("nearby-it-small") { List(milan()) }
     @Test fun balance() = shoot("balance") { List(milan(Sort.BALANCE), heading = null) }
     @Test fun pediatric() = shoot("pediatric") { List(milan(filter = Filter(general = false, kinds = setOf(Kind.PEDIATRIC)))) }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
+    fun medicalInfo() = shoot("medical-info-it") { List(rome(0).copy(medicalInfo = true)) }
+    @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(medicalInfo = true, destination = it.entries[0].key) }) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
     @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
-    @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}) }
+    @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, {}) }
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun romeItalian() = shoot("rome-it") { List(rome()) }

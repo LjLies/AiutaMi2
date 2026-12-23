@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.MedicalInformation
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Card
@@ -93,6 +94,9 @@ fun FacilityCard(
     modifier: Modifier = Modifier,
     /** For a moment, to show that this is the one */
     highlighted: Boolean = false,
+    /** Whether the medical information will be shown on arrival here; null if this phone can't */
+    arrival: Boolean? = null,
+    onArrival: () -> Unit = {},
     now: Instant = Instant.now(),
 ) {
     val colors = MaterialTheme.colorScheme
@@ -137,7 +141,7 @@ fun FacilityCard(
                 if (!quiet) e.reading?.notices?.takeIf { !expanded }?.firstOrNull()?.let { Notice(it, maxLines = 1) }
             }
             if (!quiet) e.suggestion?.let { SuggestionRow(it) { onSuggestion(it.key) } }
-            AnimatedVisibility(expanded) { Details(e, now) }
+            AnimatedVisibility(expanded) { Details(e, arrival, onArrival, now) }
         }
     }
 }
@@ -301,7 +305,7 @@ private fun Notice(text: String, maxLines: Int = Int.MAX_VALUE) {
 }
 
 @Composable
-private fun Details(e: Entry, now: Instant) {
+private fun Details(e: Entry, arrival: Boolean?, onArrival: () -> Unit, now: Instant) {
     val context = LocalContext.current
     val r = e.reading
     val small = MaterialTheme.typography.bodySmall
@@ -330,6 +334,7 @@ private fun Details(e: Entry, now: Instant) {
             Spacer(Modifier.width(10.dp))
             Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
+        arrival?.let { MedicalInfoOnArrival(it, onArrival) }
         Text(source(e, r, now), style = small, color = dim)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (f.phone.isNotEmpty()) FilledTonalButton(onClick = { context.dial(f.phone.substringBefore(';')) }) {
@@ -339,6 +344,28 @@ private fun Details(e: Entry, now: Instant) {
             }
             e.website?.let { url -> TextButton(onClick = { context.browse(url) }) { Text(stringResource(R.string.open_website)) } }
         }
+    }
+}
+
+/** For the patient, on their own phone: what it will do on getting there, and how to call it off. */
+@Composable
+private fun MedicalInfoOnArrival(on: Boolean, onChange: () -> Unit) {
+    if (on) Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        val colour = MaterialTheme.colorScheme.onSecondaryContainer
+        Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
+        Spacer(Modifier.width(10.dp))
+        Text(stringResource(R.string.arrival_on), Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
+        TextButton(onClick = onChange) { Text(stringResource(R.string.cancel)) }
+    } else Column {
+        FilledTonalButton(onClick = onChange) {
+            Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.arrival_off))
+        }
+        Text(stringResource(R.string.arrival_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

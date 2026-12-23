@@ -1,0 +1,2 @@
+On arrival at the emergency room, the phone can show its medical info, even if locked, and announce it aloud: open a card to ask for it
+Settings has a way to try it
