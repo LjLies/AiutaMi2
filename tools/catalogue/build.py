@@ -23,7 +23,7 @@ import osm
 # is a closed one, a clinic, or a duplicate. Region or province codes, by ISTAT. (Veneto's service
 # lacks some that are open, such as Legnago's and Este's.)
 COMPLETE_REGIONS = {"02", "03", "07", "12"}
-COMPLETE_PROVINCES = {"021", "022"}
+COMPLETE_PROVINCES = {"021", "022", "067"}
 
 # Services that give no coordinates: the municipality of each of their emergency rooms
 TRENTINO = {"001": "Trento", "004": "Borgo Valsugana", "005": "Cles", "006": "Rovereto", "007": "Tione di Trento", "010": "Arco", "014": "Cavalese"}
@@ -79,8 +79,8 @@ OTHERS = [
     ("palermotrapani:alcamo", "Ospedale San Vito e Santo Spirito", "Alcamo", "", "GENERAL"),
     ("palermotrapani:pantelleria", "Ospedale Bernardo Nagar", "Pantelleria", "", "GENERAL"),
 ]
-# Those that prontosoccorsi.it has, with the OpenStreetMap object each one is: key, name, kinds, object
-PRONTOSOCCORSI = [
+# Those of prontosoccorsi.it and others, with the OpenStreetMap object each one is: key, name, kinds, object
+KNOWN = [
     ("friuli:114", "Istituto Burlo Garofolo", "PEDIATRIC", "n9767109865"),
     ("friuli:115", "Ospedale di Cattinara", "GENERAL", "w732678830"),
     ("friuli:116", "Ospedale San Giovanni di Dio", "GENERAL", "w133278661"),
@@ -108,6 +108,11 @@ PRONTOSOCCORSI = [
     ("caserta:343", "Ospedale Sant'Anna e San Sebastiano", "GENERAL", "n5254646845"),
     ("vercelli:346", "Ospedale Santi Pietro e Paolo", "GENERAL", "r14568054"),
     ("vercelli:347", "Ospedale Sant'Andrea", "GENERAL", "w85774753"),
+    ("siena:scotte", "Policlinico Santa Maria alle Scotte", "GENERAL", "w47120406"),
+    ("teramo:TERAMO", "Ospedale Giuseppe Mazzini", "GENERAL", "w120171255"),
+    ("teramo:GIULIANOVA", "Ospedale Maria Santissima dello Splendore", "GENERAL", "r19581797"),
+    ("teramo:ATRI", "Ospedale San Liberatore", "GENERAL", "w224748948"),
+    ("teramo:SANT'OMERO", "Ospedale Val Vibrata", "GENERAL", "w125433560"),
 ]
 # Cariati's hospital is a building without a name, which fetch.py doesn't get
 UNNAMED = {"w783629413": {"pos": (39.489737, 16.958348), "address": "", "phone": ""}}
@@ -192,7 +197,7 @@ def live_rooms(folder):
         yield {"key": "toscanasudest:" + name, "name": "", "kinds": ["GENERAL"], "city": city}
     for key, name, city, match, kinds in OTHERS:
         yield {"key": key, "name": name, "kinds": kinds.split(","), "city": city, "match": match}
-    for key, name, kinds, element in PRONTOSOCCORSI:
+    for key, name, kinds, element in KNOWN:
         yield {"key": key, "name": name, "kinds": kinds.split(","), "element": element}
     for r in load("bologna.json")["results"]:
         place = r["location"]

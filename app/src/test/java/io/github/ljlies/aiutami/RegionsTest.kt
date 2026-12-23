@@ -20,6 +20,8 @@ import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.PalermoTrapani
 import io.github.ljlies.aiutami.regions.ProntoSoccorsi
 import io.github.ljlies.aiutami.regions.Romagna
+import io.github.ljlies.aiutami.regions.Siena
+import io.github.ljlies.aiutami.regions.Teramo
 import io.github.ljlies.aiutami.regions.ToscanaCentro
 import io.github.ljlies.aiutami.regions.ValleDAosta
 import io.github.ljlies.aiutami.regions.ToscanaSudEst
@@ -345,13 +347,31 @@ class RegionsTest {
         assertEquals(1, Fatebenefratelli.fetch(both) { q -> if ("napoli" in q.url) throw HttpError(500) else http.send(q) }.size)
     }
 
+    @Test
+    fun teramo() {
+        val all = Teramo.parse(fixture("teramo.html"))
+        assertEquals(listOf("TERAMO", "GIULIANOVA", "ATRI", "SANT'OMERO").map { "teramo:$it" }, all.map { it.facility.key })
+        val r = all[0].reading
+        assertEquals(listOf(0, 5, 9, 3, 1), waiting(r))
+        assertEquals(listOf(1, 12, 9, 2, 0), treated(r))
+        assertEquals(Instant.parse("2026-12-23T18:59:44Z"), r.at)
+    }
+
+    @Test
+    fun siena() {
+        val r = Siena.parse(fixture("siena.html")).single().reading
+        assertEquals(listOf(0, 0, 2, 2, 1), waiting(r))
+        assertEquals(listOf(4, 5, 27, 10, 1), treated(r))
+        assertEquals(Instant.parse("2026-12-23T18:55:00Z"), r.at)
+    }
+
     /** A page that says something else (maintenance, a new layout) is a failure, not an empty region. */
     @Test
     fun unexpectedAnswers() {
         val page = "<html><body>Sito in manutenzione</body></html>"
         for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Lazio::parse, Bologna::parse, Romagna::parse, Ferrara::parse,
             ToscanaCentro::parse, ValleDAosta::parse, PalermoTrapani::parse, { Fatebenefratelli.fetch(listOf(Facility("fatebenefratelli:napoli"))) { page } },
-            { Veneto.fetch(emptyList()) { page } }, { Backup.parse(Lombardia, it) }, ProntoSoccorsi.areas[0]::parse)) {
+            { Veneto.fetch(emptyList()) { page } }, { Backup.parse(Lombardia, it) }, ProntoSoccorsi.areas[0]::parse, Teramo::parse, Siena::parse)) {
             try {
                 parse(page)
             } catch (e: Exception) {

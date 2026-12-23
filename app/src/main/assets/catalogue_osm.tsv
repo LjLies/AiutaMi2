@@ -1,7 +1,6 @@
 osm:n10593466416	Ospedale Michele Chiello	GENERAL	37.39829	14.37766		Piazza Armerina	EN	
 osm:n12222340529	Ospedale di Guardiagrele	GENERAL	42.18696	14.29851		Guardiagrele	CH	
 osm:n12389965346	Ospedale di L'Aquila	GENERAL	42.33222	13.42689		L'Aquila	AQ	
-osm:n12647305382	Ospedale di Teramo	GENERAL	42.62235	13.79700		Teramo	TE	
 osm:n12739286533	Ospedale di Ostuni	GENERAL	40.72571	17.57371	Via Villafranca	Ostuni	BR	
 osm:n12807853659	Arcispedale Santa Maria Nuova	GENERAL	44.68416	10.63077	Viale Risorgimento 80	Reggio nell'Emilia	RE	+39 0522 296111
 osm:n13057170801	Ospedale Renzetti Lanciano Pronto Soccorso	GENERAL	42.22990	14.39674	Via del Mare 1	Lanciano	CH	
@@ -67,7 +66,6 @@ osm:r11092189	Ospedale Civile "Madonna del Soccorso"	GENERAL	42.94807	13.87760		
 osm:r12405737	Ospedale Villamarina	GENERAL	42.93943	10.51051	Via Carlo Forlanini 24	Piombino	LI	+39 0565 67111
 osm:r12933250	Ospedale Civile Santo Spirito	GENERAL	42.46308	14.19636	Via Fonte Romana 8	Pescara	PE	+39 085 4251
 osm:r1906643	IRCCS Saverio De Bellis	GENERAL	40.88377	17.15552		Castellana Grotte	BA	
-osm:r19581797	Ospedale "Maria Santissima dello Splendore"	GENERAL	42.74624	13.96315		Giulianova	TE	+39 085 80201
 osm:r20126738	Ospedali Riuniti di Foggia	GENERAL	41.45715	15.52096		Foggia	FG	
 osm:r2896671	Ospedale San Giuseppe Moscati	GENERAL	40.92559	14.80000	Contrada Amoretta	Avellino	AV	+39 0825 203111
 osm:r3113503	Ospedale San Giovanni di Dio	GENERAL	40.99722	15.64162	Via Foggia 10	Melfi	PZ	
@@ -102,13 +100,11 @@ osm:w1150711957	Ospedale degli Infermi	GENERAL	42.51703	12.52180	Via dei Cappucc
 osm:w1188377095	Ospedale Civile di Chivasso	GENERAL	45.19244	7.89541	Via Paolo Regis 42	Chivasso	TO	
 osm:w1193255695	Presidio Sanitario Gradenigo	GENERAL	45.06968	7.70588	Corso Regina Margherita 8	Torino	TO	+39 011 8151211
 osm:w1196653949	Ospedale Infantile Regina Margherita	PEDIATRIC	45.03448	7.67406		Torino	TO	
-osm:w120171255	Ospedale Civile Giuseppe Mazzini	GENERAL	42.66610	13.71491		Teramo	TE	+39 0861 4291
 osm:w1228419155	Presidio Ospedaliero "Antonio Perrino"	GENERAL	40.62473	17.91551		Brindisi	BR	
 osm:w123272846	Ospedale SS. Annunziata	GENERAL	40.46507	17.24805	Via Francesco Bruno 1	Taranto	TA	
 osm:w1242487071	Ospedale di Maratea	GENERAL	39.99751	15.71902		Maratea	PZ	+39 0971 310111
 osm:w1248260049	Ente Ecclesiastico Ospedale Generale Regionale "Francesco Miulli"	GENERAL	40.86380	16.80271	Strada Provinciale Acquaviva - Santeramo	Acquaviva delle Fonti	BA	+39 080 3054111
 osm:w1250193983	Presidio Ospedaliero Santo Stefano	GENERAL	37.30328	14.20931		Mazzarino	CL	
-osm:w125433560	Ospedale "Val Vibrata"	GENERAL	42.79316	13.80060	Via Alla Salara 56	Sant'Omero	TE	+39 0861 8881
 osm:w125947008	Presidio Ospedaliero Gravina e San Pietro - ospedale Gravina	GENERAL	37.22199	14.51590		Caltagirone	CT	+39 0933 39446
 osm:w127271110	Azienda Ospedaliera di Cosenza "SS. Annunziata"	GENERAL	39.29417	16.24864	Via Felice Migliori	Cosenza	CS	
 osm:w129146370	Ospedale "Immacolata Concezione"	GENERAL	46.17240	12.71340	Via Unità d'Italia 7	Maniago	PN	
@@ -153,7 +149,6 @@ osm:w219533532	Ospedale di Caprino Veronese	GENERAL	45.60883	10.79619		Caprino V
 osm:w222122649	Ospedale San Luca	GENERAL	40.22581	15.26248	Via Francesco Cammarota 1	Vallo della Lucania	SA	+39 0974 7111111
 osm:w223551801	Ospedale "Sacra Famiglia"	GENERAL	43.89072	12.28647		Novafeltria	RN	
 osm:w223659625	Ospedale Franchini di Santarcangelo di Romagna	GENERAL	44.06271	12.44924		Santarcangelo di Romagna	RN	
-osm:w224748948	Ospedale San Liberatore	GENERAL	42.57800	13.98811	Viale del Risorgimento 1158	Atri	TE	+39 085 87071
 osm:w226868987	Ospedale San Giovanni di Dio	GENERAL	40.93157	9.50125		Olbia	OT	
 osm:w228789106	Ospedale San Giuseppe Moscati	GENERAL	40.53964	17.27707	Via per Martina Franca	Statte	TA	+39 099 458 5111
 osm:w231099791	Ospedale San Giuseppe e Melorio	GENERAL	41.07655	14.26268		Santa Maria Capua Vetere	CE	
@@ -229,7 +224,6 @@ osm:w452542556	Azienda ospedaliera Sant'Elia	GENERAL	37.49060	14.03086		Caltanis
 osm:w459071212	Presidio Ospedaliero Ciaccio - De Lellis	GENERAL	38.92374	16.57733		Catanzaro	CZ	
 osm:w46507668	Ospedale Umberto I	GENERAL	41.14667	16.42379		Corato	BA	
 osm:w468454241	Ospedale San Marco	GENERAL	37.48000	15.03835		Catania	CT	
-osm:w47120406	Policlinico Santa Maria alle Scotte	GENERAL	43.34263	11.33114	Viale Mario Bracci 16	Siena	SI	+39 0577 585111
 osm:w474061214	Ospedale Vittorio Emanuele II	GENERAL	41.24235	16.48828		Bisceglie	BT	
 osm:w478256482	Ospedale Santa Croce	GENERAL	44.38596	7.53615	Via Michele Coppino 26	Cuneo	CN	+39 0171 641111
 osm:w480009599	Ospedale Marino Regina Margherita	GENERAL	40.58026	8.31120	Viale Primo Maggio 2	Alghero	SS	

@@ -70,6 +70,8 @@ system's "App languages" page on Android 13 and later.
 | Romagna, province of Ferrara | estimated | waiting, in care |
 | Florence, Empoli, Prato, Pistoia (not Careggi and Meyer) | estimated | waiting, in care, under observation |
 | Provinces of Arezzo, Grosseto and Siena | estimated | total |
+| University hospital of Siena | estimated | waiting, in care |
+| Province of Teramo | estimated | waiting, in care |
 | Trentino | estimated | waiting, in care, under observation |
 | South Tyrol | estimated | total |
 | Aosta Valley | estimated | waiting, in care |
@@ -85,7 +87,8 @@ A build made without them gets the number of people from prontosoccorsi.it and e
 so does any build while the region's service doesn't answer. The index, notices and closures are
 missing then.
 
-The other services have the same backup when they don't answer, except south-east Tuscany's.
+The other services have the same backup when they don't answer, except those of Arezzo, Grosseto,
+Siena and Teramo.
 
 Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made from
 OpenStreetMap.

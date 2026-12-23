@@ -41,8 +41,8 @@ crawlers to stay out of `/api/`, so don't harvest it: the app only asks for the 
   more than an app should fetch (Vercelli). To replace one with a plugin of its own, remove it from
   `ProntoSoccorsi.areas`; bookmarks find their emergency room again by its place;
 - **every other area it has, while its own service doesn't answer** or leaves out a hospital, and Lombardy
-  without credentials. `Backup.kt` has tables from the site's ids to each service's. South-east
-  Tuscany is the only service without a backup. After a failure the service is left alone for five minutes.
+  without credentials. `Backup.kt` has tables from the site's ids to each service's. `ToscanaSudEst`,
+  `Siena` and `Teramo` have no backup. After a failure the service is left alone for five minutes.
 
 The services come first because they are fresher and say more. `LiveTest` prints the two side by side. The site also
 has Catanzaro, but stuck at 16 November 2026.

@@ -55,7 +55,7 @@ interface Region {
 object Regions {
     /** The live services in this build */
     val all: List<Region> = listOf(
-        ValleDAosta, Lombardia, Veneto, Trentino, AltoAdige, Liguria, Bologna, Ferrara, Romagna, ToscanaCentro, ToscanaSudEst, Lazio, Fatebenefratelli, PalermoTrapani,
+        ValleDAosta, Lombardia, Veneto, Trentino, AltoAdige, Liguria, Bologna, Ferrara, Romagna, ToscanaCentro, ToscanaSudEst, Siena, Lazio, Teramo, Fatebenefratelli, PalermoTrapani,
     ) + ProntoSoccorsi.areas
 
     private val byId = all.associateBy { it.id }
