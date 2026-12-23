@@ -89,7 +89,7 @@
     <string name="about_data_title">List of emergency rooms</string>
     <string name="about_data">Kept in the app, from the services above and, elsewhere, from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright). Some may be missing, closed or not have an emergency room at all.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI), and some from prontosoccorsi.it instead of the health service. The navigation app you open gets the emergency room\'s position. If you ask for the medical info on arrival, the app follows your position until you get there, for four hours at most, even while it isn\'t on screen. That info belongs to Android: AiutaMi opens it but can\'t read it, and it shows even with the phone locked.</string>
+    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI), and some from prontosoccorsi.it instead of the health service. The navigation app you open gets the emergency room\'s position. If you ask for the medical info on arrival, the app follows your position until you get there, for four hours at most, even while it isn\'t on screen. Then it checks now and then, without GPS, whether you\'ve left, to remove the notification. That info belongs to Android: AiutaMi opens it but can\'t read it, and it shows even with the phone locked.</string>
     <string name="about_independent_title">Independent project</string>
     <string name="about_independent">AiutaMi isn\'t affiliated with, endorsed by or connected to any region, health service or hospital.</string>
     <string name="about_license_title">Licence</string>
@@ -141,8 +141,6 @@
     <string name="arrived_remove">Remove</string>
     <string name="following_wait">waiting for the position</string>
     <string name="settings_patient">Medical info on arrival</string>
-    <string name="settings_patient_desc">On reaching the emergency room, this phone shows the emergency info kept in Android and says so aloud</string>
-    <string name="patient_ask">Ask each time I set off</string>
     <string name="patient_always">Always: I\'m the patient</string>
     <string name="patient_never">Never</string>
     <string name="settings_fill">Fill in the medical info</string>
@@ -150,6 +148,15 @@
     <string name="settings_arrival_desc">After 10 seconds, the same as on arrival, at full volume. There\'s time to lock the phone, or to open another app.</string>
     <string name="settings_locked">Open it without a tap on a locked phone</string>
     <string name="settings_locked_desc">Now a notification shows, and a tap on it opens the info without unlocking. If you allow full-screen notifications for AiutaMi, the info opens by itself.</string>
+    <string name="arrived_show">Show the medical info</string>
+    <string name="arrived_show_short">Show</string>
+    <string name="arrived_kept">Your medical info is in the notifications</string>
+    <string name="arrival_any">When you get to an emergency room, this phone will show its medical info</string>
+    <string name="following_any">At the emergency room where you stop</string>
+    <string name="patient_text_any">If so, when you get to an emergency room, this phone will show your medical info to the staff and say so aloud. It has to be filled in already, in Android\'s settings.</string>
+    <string name="patient_ask">Ask each time</string>
+    <string name="settings_patient_desc">When you set off to an emergency room, or call 112 from here: on arrival, this phone shows the emergency info kept in Android and says so aloud</string>
+    <string name="settings_locked_on">Allowed: the info opens by itself. Without this permission, a notification shows and a tap on it opens the info, also without unlocking.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>

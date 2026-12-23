@@ -91,6 +91,7 @@ import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Filter
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Sort
+import io.github.ljlies.aiutami.medical.ArrivalService
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -184,6 +185,10 @@ fun ListScreen(
             Modifier.padding(start = padding.calculateStartPadding(direction), top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction))
                 .fillMaxSize().nestedScroll(behavior.nestedScrollConnection),
         ) {
+            val medical = if (state.arrived) R.string.arrived_kept else if (state.destination == ArrivalService.ANYWHERE) R.string.arrival_any else null
+            if (medical != null) Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                MedicalInfoStrip(stringResource(medical), stringResource(if (state.arrived) R.string.arrived_remove else R.string.cancel), actions.onNoArrival)
+            }
             if (!searching) Collapsing(controls) { Controls(state, actions) }
             PullToRefreshBox(state.refreshing, actions.onRefresh, Modifier.weight(1f).fillMaxWidth()) {
                 val ready = isReady(state, hasPermission)

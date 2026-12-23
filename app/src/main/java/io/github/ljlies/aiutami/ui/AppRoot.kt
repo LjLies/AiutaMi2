@@ -80,17 +80,18 @@ fun AppRoot(vm: AppViewModel) {
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { hasPermission = granted() }
 
     val destination by ArrivalService.destination.collectAsStateWithLifecycle()
+    val arrived by ArrivalService.kept.collectAsStateWithLifecycle()
     val medicalInfo = remember { MedicalInfo.screen(context) != null }
-    /** Where one is about to go, while asking who the patient is; then, while asking for permissions, [TRIAL] too */
+    /** Where one is about to go, while asking who the patient is; then, while asking for permissions, [TRIAL] too. [ArrivalService.ANYWHERE] if an ambulance decides. */
     var asking by rememberSaveable { mutableStateOf<String?>(null) }
     var goingTo by rememberSaveable { mutableStateOf<String?>(null) }
     // Arriving has to be told precisely, and shown with a notification
     val askArrival = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         hasPermission = granted()
-        val f = goingTo?.takeIf { it != TRIAL }?.let(Catalogue::parse)
+        val f = goingTo?.takeIf { it != TRIAL && it != ArrivalService.ANYWHERE }?.let(Catalogue::parse)
         if (!ArrivalService.allowed(context)) Toast.makeText(context, R.string.arrival_needs_precise, Toast.LENGTH_LONG).show()
-        else if (f != null) ArrivalService.follow(context, f)
         else if (goingTo == TRIAL) ArrivalService.tryOut(context)
+        else if (goingTo != null) ArrivalService.follow(context, f)
         goingTo = null
         f?.let(context::navigateTo)
     }
@@ -105,8 +106,15 @@ fun AppRoot(vm: AppViewModel) {
         patient == Patient.ALWAYS -> askArrival(Catalogue.format(f))
         else -> asking = Catalogue.format(f)
     }
+    /** Just before a call for an ambulance: the question waits behind the phone app, for when the call is over. */
+    fun ambulance() {
+        if (!medicalInfo || patient == Patient.NEVER || destination != null || arrived) return
+        if (patient == Patient.ALWAYS && ArrivalService.allowed(context)) ArrivalService.follow(context, null)
+        else asking = ArrivalService.ANYWHERE
+    }
     asking?.let { where ->
         PatientDialog(
+            stringResource(if (where == ArrivalService.ANYWHERE) R.string.patient_text_any else R.string.patient_text),
             onYes = {
                 asking = null
                 askArrival(where)
@@ -115,7 +123,7 @@ fun AppRoot(vm: AppViewModel) {
                 asking = null
                 // It was for another emergency room
                 if (destination != null) ArrivalService.stop(context)
-                context.navigateTo(Catalogue.parse(where))
+                if (where != ArrivalService.ANYWHERE) context.navigateTo(Catalogue.parse(where))
             },
             onDismiss = { asking = null },
         )
@@ -129,7 +137,7 @@ fun AppRoot(vm: AppViewModel) {
         onStopOrDispose { vm.stop() }
     }
     val query by vm.query.collectAsStateWithLifecycle()
-    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query, destination = destination)
+    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query, destination = destination, arrived = arrived)
     val heading by remember { Compass.headings(context) }.collectAsStateWithLifecycle(initialValue = null)
     val declination = remember(state.location?.latitude?.roundToInt(), state.location?.longitude?.roundToInt()) {
         state.location?.let(Compass::declination) ?: 0f
@@ -150,7 +158,7 @@ fun AppRoot(vm: AppViewModel) {
                     )
                 },
             )
-            Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN })
+            Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN }, onAmbulance = { ambulance() })
             Screen.SETTINGS -> SettingsScreen(
                 state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT },
                 arrival = if (!medicalInfo) null else ArrivalSettings(patient, onTry = { askArrival(TRIAL) }) {
@@ -165,11 +173,11 @@ fun AppRoot(vm: AppViewModel) {
 
 /** Asked on the way out, when it's of use: only the patient's own phone has the right medical information. */
 @Composable
-internal fun PatientDialog(onYes: () -> Unit, onNo: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+internal fun PatientDialog(text: String, onYes: () -> Unit, onNo: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
     onDismissRequest = onDismiss,
     icon = { Icon(Icons.Outlined.MedicalInformation, null) },
     title = { Text(stringResource(R.string.patient_title)) },
-    text = { Text(stringResource(R.string.patient_text)) },
+    text = { Text(text) },
     confirmButton = { Button(onClick = onYes) { Text(stringResource(R.string.patient_yes)) } },
     dismissButton = { FilledTonalButton(onClick = onNo) { Text(stringResource(R.string.patient_no)) } },
 )

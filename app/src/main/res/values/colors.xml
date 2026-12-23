@@ -3,4 +3,5 @@
     <color name="window">#F7FAFA</color>
     <!-- The icon: a white hospital cross pointing the way, on pale teal -->
     <color name="launcher_background">#B5DCE2</color>
+    <color name="arrived_button">#3D6F78</color>
 </resources>

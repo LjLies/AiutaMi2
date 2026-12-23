@@ -87,7 +87,7 @@
     <string name="about_data_title">Elenco dei pronto soccorso</string>
     <string name="about_data">Contenuto nell\'app, dai servizi qui sopra e, altrove, da OpenStreetMap: © i contributori di OpenStreetMap, con licenza Open Database License (openstreetmap.org/copyright). Alcuni possono mancare, essere chiusi o non avere affatto un pronto soccorso.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI), e alcuni da prontosoccorsi.it anziché dal servizio sanitario. L\'app di navigazione che apri riceve la posizione del pronto soccorso. Se chiedi i dati medici all\'arrivo, l\'app segue la tua posizione finché non arrivi, per quattro ore al massimo, anche quando non è sullo schermo. Quei dati sono di Android: AiutaMi li apre ma non può leggerli, e si vedono anche a telefono bloccato.</string>
+    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI), e alcuni da prontosoccorsi.it anziché dal servizio sanitario. L\'app di navigazione che apri riceve la posizione del pronto soccorso. Se chiedi i dati medici all\'arrivo, l\'app segue la tua posizione finché non arrivi, per quattro ore al massimo, anche quando non è sullo schermo. Poi controlla ogni tanto, senza GPS, se te ne sei andato, per togliere la notifica. Quei dati sono di Android: AiutaMi li apre ma non può leggerli, e si vedono anche a telefono bloccato.</string>
     <string name="about_independent_title">Progetto indipendente</string>
     <string name="about_independent">AiutaMi non è affiliata, approvata o collegata a nessuna regione, azienda sanitaria o ospedale.</string>
     <string name="about_license_title">Licenza</string>
@@ -139,8 +139,6 @@
     <string name="arrived_remove">Togli</string>
     <string name="following_wait">in attesa della posizione</string>
     <string name="settings_patient">Dati medici all\'arrivo</string>
-    <string name="settings_patient_desc">All\'arrivo al pronto soccorso, questo telefono mostra le informazioni di emergenza salvate in Android e lo dice ad alta voce</string>
-    <string name="patient_ask">Chiedi ogni volta che parto</string>
     <string name="patient_always">Sempre: il paziente sono io</string>
     <string name="patient_never">Mai</string>
     <string name="settings_fill">Compila i dati medici</string>
@@ -148,6 +146,15 @@
     <string name="settings_arrival_desc">Dopo 10 secondi fa come all\'arrivo, a tutto volume. C\'è il tempo di bloccare il telefono, o di aprire un\'altra app.</string>
     <string name="settings_locked">Aprili senza toccare, a telefono bloccato</string>
     <string name="settings_locked_desc">Ora compare una notifica, e toccandola i dati si aprono senza sbloccare. Se consenti ad AiutaMi le notifiche a schermo intero, si aprono da soli.</string>
+    <string name="arrived_show">Mostra i dati medici</string>
+    <string name="arrived_show_short">Mostra</string>
+    <string name="arrived_kept">I tuoi dati medici sono nelle notifiche</string>
+    <string name="arrival_any">Quando arrivi a un pronto soccorso, questo telefono mostrerà i dati medici</string>
+    <string name="following_any">Al pronto soccorso in cui ti fermi</string>
+    <string name="patient_text_any">Se sì, quando arrivi a un pronto soccorso questo telefono mostrerà i tuoi dati medici al personale e lo dirà ad alta voce. Devono essere già compilati, nelle impostazioni di Android.</string>
+    <string name="patient_ask">Chiedi ogni volta</string>
+    <string name="settings_patient_desc">Quando parti per un pronto soccorso, o chiami il 112 da qui: all\'arrivo, questo telefono mostra le informazioni di emergenza salvate in Android e lo dice ad alta voce</string>
+    <string name="settings_locked_on">Consentito: i dati si aprono da soli. Senza questo permesso compare una notifica, e toccandola si aprono, anche così senza sbloccare.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d in attesa</item>
         <item quantity="many">%1$d in attesa</item>

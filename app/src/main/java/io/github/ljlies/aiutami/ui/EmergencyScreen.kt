@@ -33,7 +33,7 @@ import io.github.ljlies.aiutami.R
 
 /** Whom to call in Italy, and that they know better than the app. */
 @Composable
-fun EmergencyScreen(onBack: () -> Unit) {
+fun EmergencyScreen(onBack: () -> Unit, onAmbulance: () -> Unit = {}) {
     val context = LocalContext.current
     Scaffold(topBar = { BackTopBar(stringResource(R.string.emergency_title), onBack) }) { padding ->
         Column(
@@ -44,7 +44,10 @@ fun EmergencyScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.emergency_112_title), style = MaterialTheme.typography.titleLarge)
                 Text(stringResource(R.string.emergency_112))
                 Button(
-                    onClick = { context.dial("112") }, modifier = Modifier.fillMaxWidth(),
+                    onClick = {
+                        onAmbulance()
+                        context.dial("112")
+                    }, modifier = Modifier.fillMaxWidth(),
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError),
                 ) {
                     Icon(Icons.Filled.Call, null, Modifier.size(20.dp))
@@ -57,7 +60,7 @@ fun EmergencyScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.emergency_heed))
             }
             Numbers(stringResource(R.string.emergency_116117_title), stringResource(R.string.emergency_116117), listOf("116117"), "https://www.salute.gov.it/new/it/tema/nuova-assistenza-distrettuale/numero-europeo-cure-non-urgenti-116117/")
-            Numbers(stringResource(R.string.emergency_118_title), stringResource(R.string.emergency_118), listOf("118"))
+            Numbers(stringResource(R.string.emergency_118_title), stringResource(R.string.emergency_118), listOf("118"), onCall = onAmbulance)
             Numbers(stringResource(R.string.emergency_poison_title), stringResource(R.string.emergency_poison), listOf("02 66101029", "06 3054343"))
             Numbers(stringResource(R.string.emergency_1522_title), stringResource(R.string.emergency_1522), listOf("1522"), "https://www.1522.eu/")
             Numbers(stringResource(R.string.emergency_114_title), stringResource(R.string.emergency_114), listOf("114"))
@@ -66,12 +69,15 @@ fun EmergencyScreen(onBack: () -> Unit) {
 }
 
 @Composable
-private fun Numbers(title: String, text: String, numbers: List<String>, website: String? = null) = SoftCard {
+private fun Numbers(title: String, text: String, numbers: List<String>, website: String? = null, onCall: () -> Unit = {}) = SoftCard {
     val context = LocalContext.current
     Text(title, style = MaterialTheme.typography.titleMedium)
     Text(text)
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        for (n in numbers) FilledTonalButton(onClick = { context.dial(n) }) {
+        for (n in numbers) FilledTonalButton(onClick = {
+            onCall()
+            context.dial(n)
+        }) {
             Icon(Icons.Filled.Call, null, Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(n)
