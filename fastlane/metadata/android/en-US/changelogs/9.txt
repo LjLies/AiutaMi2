@@ -1,3 +1,2 @@
-On setting off, the app asks if you're the patient, in place of the button in the card
-The medical info also opens when the screen goes off after arriving
-Settings leads to the permission to open it on a locked phone, if it's missing
+On setting off, the app asks if you're the patient: if so, on arrival the phone shows its medical info, even if locked, and announces it aloud
+Settings has a way to try it, and leads to the permission to open it on a locked phone if it's missing

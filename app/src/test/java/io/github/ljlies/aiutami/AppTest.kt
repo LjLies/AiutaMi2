@@ -31,6 +31,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
@@ -165,6 +166,25 @@ class AppTest {
         // And it's still there next time
         assertEquals(1, Settings(kept).bookmarks.size)
     }
+
+    /** Far from here, the service is asked all the same; and if it doesn't answer, the card says that, not that there's none. */
+    @Test
+    fun searchAsksFarServices() {
+        val others = WebHttp.current
+        WebHttp.current = io.github.ljlies.aiutami.er.Http { q -> if ("sardegnasalute" in q.url) recentSardinia() else others.send(q) }
+        run {
+            waitFor("157%")
+            compose.onNodeWithContentDescription("Search emergency rooms").performClick()
+            compose.onNode(hasSetTextAction()).performTextInput("annunziata sassari")
+            waitFor("30 waiting")
+            compose.onNode(hasSetTextAction()).performTextReplacement("cardarelli campobasso")
+            waitFor("No answer")
+            compose.onAllNodesWithText("No live data here").assertCountEquals(0)
+        }
+    }
+
+    private fun recentSardinia() = fixture("sardegna.html").replace(Regex("alle ore [\\d:]+ del [\\d/]+"),
+        LocalDateTime.now(ZoneId.of("Europe/Rome")).format(DateTimeFormatter.ofPattern("'alle ore' HH:mm:ss 'del' dd/MM/yyyy")))
 
     @Test
     fun emergencyNumbers() {

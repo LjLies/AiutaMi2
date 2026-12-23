@@ -32,9 +32,18 @@ def lombardy():
     client = os.environ["LOMBARDY_CLIENT"]
     base = "https://api.servizirl.it"
     token = json.loads(get(base + "/oauth2/token?grant_type=client_credentials&scope=ref_euol%20gp_app", b"", {"Authorization": "Basic " + client}))
+    headers = {"Authorization": "Bearer " + token["access_token"], "Content-Type": "application/json"}
     body = json.dumps({"sigla": "", "lat": "0", "lon": "0", "distance": "false"}).encode()
-    return get(base + "/c/servizi.rl/siss/euol/v2.0.0/v2/lista-pronto-soccorso", body,
-               {"Authorization": "Bearer " + token["access_token"], "Content-Type": "application/json"})
+    rooms = json.loads(get(base + "/c/servizi.rl/siss/euol/v2.0.0/v2/lista-pronto-soccorso", body, headers))
+
+    # Only the details have the phone number, which the app would otherwise lack when the service is out of reach
+    def phone(room):
+        detail = json.loads(get(base + "/c/servizi.rl/siss/euol/v3.0.0/v3/dettaglio-pronto-soccorso", json.dumps({"id": room["id"]}).encode(), headers))
+        room["telefono"] = (detail["output"] or {}).get("telefono")
+
+    with concurrent.futures.ThreadPoolExecutor(4) as pool:
+        list(pool.map(phone, rooms["output"]))
+    return json.dumps(rooms).encode()
 
 
 def veneto():

@@ -135,129 +135,129 @@ liguria:07030104	Ospedale Villa Scassi	GENERAL	44.41262	8.89737	Corso Onofrio Sc
 liguria:07030105	Ospedale Gallino	GENERAL	44.49952	8.89765	Via Ospedale Gallino 5	Genova	GE		
 liguria:07090100	Ospedale Policlinico San Martino	GENERAL	44.40855	8.97479	Via Francesco Saverio Mosso	Genova	GE		
 liguria:07094000	Ospedale Gaslini - Pediatrico	PEDIATRIC	44.39298	8.98786	Via Gerolamo Gaslini 5	Genova	GE		
-lombardia:10176	Ospedale Ca' Granda Niguarda	GENERAL	45.51296	9.18467	Via Ettore Majorana	Milano	MI		
-lombardia:1075821	Policlinico Milano PS Pediatrico - De Marchi	PEDIATRIC	45.45853	9.19897	Via della Commenda, 9	Milano	MI		
-lombardia:11109320	Ospedale Provinciale Saronno	GENERAL	45.62973	9.03981	Piazza Borella, 1	Saronno	VA		
-lombardia:11227870	Ospedale Uboldo Cernusco S.N.	GENERAL	45.52318	9.32814	Via Ambrogio Uboldo, 21	Cernusco sul Naviglio	MI		
-lombardia:11396589	Ospedale Vizzolo Predabissi	GENERAL	45.35877	9.34019	Via Pandina, 1	Vizzolo Predabissi	MI		
-lombardia:11948794	Centro Cardiologico Monzino PS Cardiologico	CARDIAC	45.44432	9.26151	Via Elio Vittorini, 6	Milano	MI		
-lombardia:11957471	IRCCS San Gerardo	GENERAL	45.60217	9.25770	Villa Serena - Via Giambattista Pergolesi, 33	Monza	MB		
-lombardia:12124946	Presidio Ospedaliero Carate	GENERAL	45.67136	9.24780	Via Schweitzer	Carate Brianza	MB		
+lombardia:10176	Ospedale Ca' Granda Niguarda	GENERAL	45.51296	9.18467	Via Ettore Majorana	Milano	MI	026444.1	
+lombardia:1075821	Policlinico Milano PS Pediatrico - De Marchi	PEDIATRIC	45.45853	9.19897	Via della Commenda, 9	Milano	MI	0255032694	
+lombardia:11109320	Ospedale Provinciale Saronno	GENERAL	45.62973	9.03981	Piazza Borella, 1	Saronno	VA	029613493	
+lombardia:11227870	Ospedale Uboldo Cernusco S.N.	GENERAL	45.52318	9.32814	Via Ambrogio Uboldo, 21	Cernusco sul Naviglio	MI	02923601	
+lombardia:11396589	Ospedale Vizzolo Predabissi	GENERAL	45.35877	9.34019	Via Pandina, 1	Vizzolo Predabissi	MI	0298051	
+lombardia:11948794	Centro Cardiologico Monzino PS Cardiologico	CARDIAC	45.44432	9.26151	Via Elio Vittorini, 6	Milano	MI	0258002399	
+lombardia:11957471	IRCCS San Gerardo	GENERAL	45.60217	9.25770	Villa Serena - Via Giambattista Pergolesi, 33	Monza	MB	0392331	
+lombardia:12124946	Presidio Ospedaliero Carate	GENERAL	45.67136	9.24780	Via Schweitzer	Carate Brianza	MB	03629841	
 lombardia:12125014	Presidio Ospedaliero di Desio	GENERAL	45.62766	9.19559	Via Giuseppe Mazzini	Desio	MB		
-lombardia:12131256	Presidio Ospedaliero Vimercate	GENERAL	45.60661	9.35865	Via Santi Cosma E Damiano	Vimercate	MB		
-lombardia:12177021	Ospedale S. Maria d.S. Melzo	GENERAL	45.50776	9.42764	Via Volontari Del Sangue, 5	Melzo	MI		
-lombardia:12328049	Ospedale G. Fornaroli Magenta	GENERAL	45.47112	8.89233	Via Donatori Di Sangue, 50	Magenta	MI		
-lombardia:12329009	Ospedale Cuggiono	GENERAL	45.51033	8.82125	Via G. Badi, 4	Cuggiono	MI		
-lombardia:156301	Policlinico Milano	GENERAL	45.45923	9.19642	Via San Barnaba, 8	Milano	MI		
-lombardia:16060589	Istituto Clinico Città Studi	GENERAL	45.48514	9.22542	Via Niccolo Jommelli, 15	Milano	MI		
-lombardia:16206101	Policlinico Monza	GENERAL	45.58425	9.29709	Via Gallarana 9	Monza	MB		
-lombardia:16294510	IRCCS Policlinico San Donato	GENERAL	45.41111	9.27737	Piazza Edmondo Malan	San Donato Milanese	MI		
-lombardia:16383631	Clin. S.Carlo Paderno Dugnano	GENERAL	45.57235	9.15706	Via Ospedale, 21	Paderno Dugnano	MI		
-lombardia:16430585	IRCCS Galeazzi – Sant’Ambrogio	GENERAL	45.52292	9.09804	Via Cristina Belgioioso, 173	Milano	MI		
-lombardia:16454399	Ospedale S. Giuseppe	GENERAL	45.46292	9.17177	Via San Vittore, 12	Milano	MI		
-lombardia:16759654	Ospedale Valduce	GENERAL	45.81050	9.08907	Via Santo Garovaglio, 14	Como	CO		
-lombardia:16789318	Ist. Clinico Humanitas Rozzano	GENERAL	45.37545	9.16507	Strada Comunale Cascina Perseghetto	Rozzano	MI		
-lombardia:16872652	Ospedale Di Erba	GENERAL	45.81663	9.22554	Via Fatebenefratelli, 20	Erba	CO		
-lombardia:16872669	Ospedale Di Erba PS Ginecologico	OBSTETRIC	45.81663	9.22554	Via Fatebenefratelli, 20	Erba	CO		
-lombardia:16937445	Ospedale S. A. Abate Cantù	GENERAL	45.73914	9.13973	Via Domea, 4	Cantù	CO		
-lombardia:16940347	Ospedale Erba Renaldi Menaggio	GENERAL	46.01798	9.22812	Via V. Casartelli	Menaggio	CO		
-lombardia:17027922	Ospedale Moriggia P. Gravedona	GENERAL	46.14222	9.29919	Via Moriggia Pelascini, 3	Gravedona ed Uniti	CO		
-lombardia:17066223	Ospedale S. Anna Como	GENERAL	45.79218	9.04611	Via Ravona, 20	San Fermo della Battaglia	CO		
-lombardia:17066305	Ospedale S. Anna Como PS Pediatrico	PEDIATRIC	45.79173	9.04691	Viale San Fermo Della Battaglia, 20	Montano Lucino	CO		
-lombardia:17066311	Ospedale S. Anna Como PS Ostetrico-Ginecologico	OBSTETRIC	45.79173	9.04691	Viale San Fermo Della Battaglia, 20	Montano Lucino	CO		
-lombardia:17691455	Ospedale S.L.Mandic Merate	GENERAL	45.69680	9.42704	Via Cerri, 47	Merate	LC		
-lombardia:17983788	Ospedale A. Manzoni Lecco	GENERAL	45.85252	9.41621	Via Della Filanda, 12	Lecco	LC		
-lombardia:2229	IRCCS S. Raffaele	GENERAL	45.50626	9.26760	Via Olgettina, 60	Milano	MI		
+lombardia:12131256	Presidio Ospedaliero Vimercate	GENERAL	45.60661	9.35865	Via Santi Cosma E Damiano	Vimercate	MB	03966541	
+lombardia:12177021	Ospedale S. Maria d.S. Melzo	GENERAL	45.50776	9.42764	Via Volontari Del Sangue, 5	Melzo	MI	02951221	
+lombardia:12328049	Ospedale G. Fornaroli Magenta	GENERAL	45.47112	8.89233	Via Donatori Di Sangue, 50	Magenta	MI	02979631	
+lombardia:12329009	Ospedale Cuggiono	GENERAL	45.51033	8.82125	Via G. Badi, 4	Cuggiono	MI	0297331	
+lombardia:156301	Policlinico Milano	GENERAL	45.45923	9.19642	Via San Barnaba, 8	Milano	MI	0255036686	
+lombardia:16060589	Istituto Clinico Città Studi	GENERAL	45.48514	9.22542	Via Niccolo Jommelli, 15	Milano	MI	0223933030	
+lombardia:16206101	Policlinico Monza	GENERAL	45.58425	9.29709	Via Gallarana 9	Monza	MB	0392810512	
+lombardia:16294510	IRCCS Policlinico San Donato	GENERAL	45.41111	9.27737	Piazza Edmondo Malan	San Donato Milanese	MI	02527741	
+lombardia:16383631	Clin. S.Carlo Paderno Dugnano	GENERAL	45.57235	9.15706	Via Ospedale, 21	Paderno Dugnano	MI	02990381	
+lombardia:16430585	IRCCS Galeazzi – Sant’Ambrogio	GENERAL	45.52292	9.09804	Via Cristina Belgioioso, 173	Milano	MI	0266214725	
+lombardia:16454399	Ospedale S. Giuseppe	GENERAL	45.46292	9.17177	Via San Vittore, 12	Milano	MI	02 85994532	
+lombardia:16759654	Ospedale Valduce	GENERAL	45.81050	9.08907	Via Santo Garovaglio, 14	Como	CO	031324111	
+lombardia:16789318	Ist. Clinico Humanitas Rozzano	GENERAL	45.37545	9.16507	Strada Comunale Cascina Perseghetto	Rozzano	MI	0282248305	
+lombardia:16872652	Ospedale Di Erba	GENERAL	45.81663	9.22554	Via Fatebenefratelli, 20	Erba	CO	031638111	
+lombardia:16872669	Ospedale Di Erba PS Ginecologico	OBSTETRIC	45.81663	9.22554	Via Fatebenefratelli, 20	Erba	CO	031638111	
+lombardia:16937445	Ospedale S. A. Abate Cantù	GENERAL	45.73914	9.13973	Via Domea, 4	Cantù	CO	031799111	
+lombardia:16940347	Ospedale Erba Renaldi Menaggio	GENERAL	46.01798	9.22812	Via V. Casartelli	Menaggio	CO	034433111	
+lombardia:17027922	Ospedale Moriggia P. Gravedona	GENERAL	46.14222	9.29919	Via Moriggia Pelascini, 3	Gravedona ed Uniti	CO	034492111	
+lombardia:17066223	Ospedale S. Anna Como	GENERAL	45.79218	9.04611	Via Ravona, 20	San Fermo della Battaglia	CO	0315851	
+lombardia:17066305	Ospedale S. Anna Como PS Pediatrico	PEDIATRIC	45.79173	9.04691	Viale San Fermo Della Battaglia, 20	Montano Lucino	CO	0315851	
+lombardia:17066311	Ospedale S. Anna Como PS Ostetrico-Ginecologico	OBSTETRIC	45.79173	9.04691	Viale San Fermo Della Battaglia, 20	Montano Lucino	CO	0315851	
+lombardia:17691455	Ospedale S.L.Mandic Merate	GENERAL	45.69680	9.42704	Via Cerri, 47	Merate	LC	848884422	
+lombardia:17983788	Ospedale A. Manzoni Lecco	GENERAL	45.85252	9.41621	Via Della Filanda, 12	Lecco	LC	848884422	
+lombardia:2229	IRCCS S. Raffaele	GENERAL	45.50626	9.26760	Via Olgettina, 60	Milano	MI	0226432436	
 lombardia:2505067838	Ospedale Papa Giovanni XXIII PS Ostetrico Ginecologico	OBSTETRIC	45.68434	9.63996		Bergamo	BG		
-lombardia:29576434	Ospedale S. A. Abate Gallarate	GENERAL	45.65579	8.79219	Via Eusebio Pastori, 4	Gallarate	VA		
-lombardia:29576546	Ospedale C. Ondoli Angera	GENERAL	45.77560	8.57833	Via Bordini, 9	Angera	VA		
-lombardia:29699199	Ospedale Circolo Busto Arsizio	GENERAL	45.62322	8.84709	Via Arnaldo Da Brescia, 1	Busto Arsizio	VA		
-lombardia:29714041	Ospedale Galmarini Tradate	GENERAL	45.72290	8.90085	Via Angelo Zanaboni	Tradate	VA		
-lombardia:2977693286	IRCCS San Gerardo PS Ostetrico	OBSTETRIC	45.60049	9.25822	Via Pergolesi, 33	Monza	MB		
-lombardia:29814041	Ospedale Circolo Macchi Varese	GENERAL	45.80746	8.84111	Via Francesco Guicciardini	Varese	VA		
+lombardia:29576434	Ospedale S. A. Abate Gallarate	GENERAL	45.65579	8.79219	Via Eusebio Pastori, 4	Gallarate	VA	0331751368	
+lombardia:29576546	Ospedale C. Ondoli Angera	GENERAL	45.77560	8.57833	Via Bordini, 9	Angera	VA	0331961249	
+lombardia:29699199	Ospedale Circolo Busto Arsizio	GENERAL	45.62322	8.84709	Via Arnaldo Da Brescia, 1	Busto Arsizio	VA	0331699605	
+lombardia:29714041	Ospedale Galmarini Tradate	GENERAL	45.72290	8.90085	Via Angelo Zanaboni	Tradate	VA	0331817334	
+lombardia:2977693286	IRCCS San Gerardo PS Ostetrico	OBSTETRIC	45.60049	9.25822	Via Pergolesi, 33	Monza	MB	0392332164	
+lombardia:29814041	Ospedale Circolo Macchi Varese	GENERAL	45.80746	8.84111	Via Francesco Guicciardini	Varese	VA	0332278111	
 lombardia:29814247	Presidio Ospedaliero Verbano	GENERAL	45.89476	8.66733	Ospedale Causa Pia Luvini Di Cittiglio	Cittiglio	VA		
-lombardia:29814381	Ospedale L. Confalonieri Luino	GENERAL	45.99644	8.74546	Via Forlanini, 6	Luino	VA		
-lombardia:29819445	Ospedale Civile Legnano	GENERAL	45.58169	8.88842	Via Papa Giovanni Paolo II	Legnano	MI		
-lombardia:29832461	Casa Cura Mater D. Castellanza	GENERAL	45.60900	8.90686	Via Giacomo Bettinelli, 3	Castellanza	VA		
-lombardia:29833565	Ospedale Del Ponte PS Pediatrico	PEDIATRIC	45.81519	8.83464	Via Del Ponte, 19	Varese	VA		
-lombardia:3059	Ospedale S. Paolo	GENERAL	45.43329	9.16187	Via A. Di Rudini, 8	Milano	MI		
-lombardia:3229	Ospedale L. Sacco	GENERAL	45.51753	9.12017	Via Giovanni Battista Grassi, 74	Milano	MI		
-lombardia:33695892	Presidio Ospedaliero di Chiari	GENERAL	45.53711	9.93417	Via Della Battaglia, 29	Chiari	BS		
-lombardia:33696137	Presidio Ospedaliero di Iseo	GENERAL	45.66335	10.05168	Via Giardini Garibaldi	Iseo	BS		
-lombardia:33696356	Ospedale Montecchi	GENERAL	44.98683	10.75651	Via Enrico Mattei	Suzzara	MN		
-lombardia:33696624	Ospedale di Broni e Stradella	GENERAL	45.07760	9.28548	Via Carlo Achilli	Stradella	PV		
-lombardia:33696802	Ospedale Maggiore Crema	GENERAL	45.35453	9.68108	Via Macalle, 12	Crema	CR		
-lombardia:33696961	Istituto Clinico S.Rocco Ome	GENERAL	45.61531	10.11219	Via Dei Sabbioni, 24	Ome	BS		
-lombardia:33697226	Ist. Clinico Città di Brescia	GENERAL	45.55380	10.22777	Via Bartolomeo Gualla, 15	Brescia	BS		
-lombardia:33697437	Ist. Clinico S. Anna Brescia	GENERAL	45.55389	10.18022	Via Del Franzone, 31	Brescia	BS		osm:n6089499834
-lombardia:33697583	Policlinico Ponte San Pietro	GENERAL	45.69804	9.57525	Via Carlo Forlanini, 15	Ponte San Pietro	BG		
-lombardia:33699841	Ospedale Maggiore Lodi	GENERAL	45.31543	9.51004	Viale Savoia, 1	Lodi	LO		
-lombardia:33700075	Ospedale Civico Codogno	GENERAL	45.15975	9.71168	Viale Guglielmo Marconi, 1	Codogno	LO		
-lombardia:33700204	Policlinico S.Marco Osio Sotto	GENERAL	45.60311	9.59182	Corso Europa, 7	Osio Sotto	BG		
-lombardia:33700337	Ospedale C. Poma Mantova	GENERAL	45.14472	10.77400	Strada Lago Paiolo, 10	Mantova	MN		
-lombardia:33700501	Ospedale Pieve Di Coriano	GENERAL	45.03523	11.11697	Via Bugatte, 1	Borgo Mantovano	MN		
-lombardia:33700670	Presidio Ospedaliero Asola	GENERAL	45.22372	10.41209	Piazza Ottantesimo Fanteria, 1	Asola	MN		
-lombardia:33700804	Osp S. Pellegrino Castiglione	GENERAL	45.38872	10.49391	Via Garibaldi, 81	Castiglione delle Stiviere	MN		
-lombardia:33701024	Ospedale Bolognini Seriate	GENERAL	45.68317	9.71681	Via Paderno, 21	Seriate	BG		
-lombardia:33701190	Ospedale P. Fenaroli Alzano L.	GENERAL	45.73095	9.72605	Via Giuseppe Mazzini, 88	Alzano Lombardo	BG		
-lombardia:33701305	Osp SS Capitanio Gerosa Lovere	GENERAL	45.81887	10.07507	Via Cavaliere Filippo Martinoli, 9	Lovere	BG		
-lombardia:33701460	Ospedale M.O. Locatelli Piario	GENERAL	45.88855	9.92011	Via Groppino, 22	Piario	BG		
-lombardia:33701580	Ospedale Treviglio Caravaggio	GENERAL	45.51144	9.61090	Treviglio - Ospedale Piazzale	Treviglio	BG		
-lombardia:33701714	Ospedale SS Trinità Romano L.	GENERAL	45.51958	9.75174	Via S. Francesco DAssisi, 12	Romano di Lombardia	BG		
-lombardia:33702067	Ospedale S. Giovanni Bianco	GENERAL	45.87126	9.65472	Via Castelli, 5	San Giovanni Bianco	BG		
-lombardia:33702199	Ospedale Valcamonica Esine	GENERAL	45.92787	10.24715	Via Manzoni, 142	Esine	BS		
-lombardia:33702303	Ospedale Valcamonica Edolo	GENERAL	46.17914	10.33182	Piazza Donatori Di Sangue	Edolo	BS		
-lombardia:33702910	Presidio Ospedaliero Cremona	GENERAL	45.12846	10.05276	Largo Priori, 1	Cremona	CR		
-lombardia:33703043	Presidio Ospedaliero Oglio Po	GENERAL	44.97416	10.46718	Via Staffolo 51- Vicomoscano	Casalmaggiore	CR		
-lombardia:33703129	Ospedale Desenzano	GENERAL	45.47067	10.52053	Via Monte Croce, 1	Desenzano del Garda	BS		
-lombardia:33703255	Ospedale Manerbio	GENERAL	45.35823	10.14728	Via Lungomella Francesco Valsecchi	Manerbio	BS		
-lombardia:33703346	Ospedale La Memoria Gavardo	GENERAL	45.58808	10.44069	Via Santa Maria, 1	Gavardo	BS		
-lombardia:33703487	Fondazione Poliambulanza BS	GENERAL	45.52209	10.23572	Via Don Pinzoni, 1	Brescia	BS		
+lombardia:29814381	Ospedale L. Confalonieri Luino	GENERAL	45.99644	8.74546	Via Forlanini, 6	Luino	VA	0332539111	
+lombardia:29819445	Ospedale Civile Legnano	GENERAL	45.58169	8.88842	Via Papa Giovanni Paolo II	Legnano	MI	0331449111	
+lombardia:29832461	Casa Cura Mater D. Castellanza	GENERAL	45.60900	8.90686	Via Giacomo Bettinelli, 3	Castellanza	VA	0331476111	
+lombardia:29833565	Ospedale Del Ponte PS Pediatrico	PEDIATRIC	45.81519	8.83464	Via Del Ponte, 19	Varese	VA	0332299111	
+lombardia:3059	Ospedale S. Paolo	GENERAL	45.43329	9.16187	Via A. Di Rudini, 8	Milano	MI	0281841	
+lombardia:3229	Ospedale L. Sacco	GENERAL	45.51753	9.12017	Via Giovanni Battista Grassi, 74	Milano	MI	0239041	
+lombardia:33695892	Presidio Ospedaliero di Chiari	GENERAL	45.53711	9.93417	Via Della Battaglia, 29	Chiari	BS	030/71021	
+lombardia:33696137	Presidio Ospedaliero di Iseo	GENERAL	45.66335	10.05168	Via Giardini Garibaldi	Iseo	BS	030/71021	
+lombardia:33696356	Ospedale Montecchi	GENERAL	44.98683	10.75651	Via Enrico Mattei	Suzzara	MN	0376517410	
+lombardia:33696624	Ospedale di Broni e Stradella	GENERAL	45.07760	9.28548	Via Carlo Achilli	Stradella	PV	0385582190	
+lombardia:33696802	Ospedale Maggiore Crema	GENERAL	45.35453	9.68108	Via Macalle, 12	Crema	CR	03732801	
+lombardia:33696961	Istituto Clinico S.Rocco Ome	GENERAL	45.61531	10.11219	Via Dei Sabbioni, 24	Ome	BS	0306859312	
+lombardia:33697226	Ist. Clinico Città di Brescia	GENERAL	45.55380	10.22777	Via Bartolomeo Gualla, 15	Brescia	BS	0303710455	
+lombardia:33697437	Ist. Clinico S. Anna Brescia	GENERAL	45.55389	10.18022	Via Del Franzone, 31	Brescia	BS	0303197190	osm:n6089499834
+lombardia:33697583	Policlinico Ponte San Pietro	GENERAL	45.69804	9.57525	Via Carlo Forlanini, 15	Ponte San Pietro	BG	035604111	
+lombardia:33699841	Ospedale Maggiore Lodi	GENERAL	45.31543	9.51004	Viale Savoia, 1	Lodi	LO	03713712257	
+lombardia:33700075	Ospedale Civico Codogno	GENERAL	45.15975	9.71168	Viale Guglielmo Marconi, 1	Codogno	LO	03774651	
+lombardia:33700204	Policlinico S.Marco Osio Sotto	GENERAL	45.60311	9.59182	Corso Europa, 7	Osio Sotto	BG	035886111	
+lombardia:33700337	Ospedale C. Poma Mantova	GENERAL	45.14472	10.77400	Strada Lago Paiolo, 10	Mantova	MN	03762011	
+lombardia:33700501	Ospedale Pieve Di Coriano	GENERAL	45.03523	11.11697	Via Bugatte, 1	Borgo Mantovano	MN	0386717111	
+lombardia:33700670	Presidio Ospedaliero Asola	GENERAL	45.22372	10.41209	Piazza Ottantesimo Fanteria, 1	Asola	MN	03767211	
+lombardia:33700804	Osp S. Pellegrino Castiglione	GENERAL	45.38872	10.49391	Via Garibaldi, 81	Castiglione delle Stiviere	MN	0376635519	
+lombardia:33701024	Ospedale Bolognini Seriate	GENERAL	45.68317	9.71681	Via Paderno, 21	Seriate	BG	0353063111	
+lombardia:33701190	Ospedale P. Fenaroli Alzano L.	GENERAL	45.73095	9.72605	Via Giuseppe Mazzini, 88	Alzano Lombardo	BG	0353064111	
+lombardia:33701305	Osp SS Capitanio Gerosa Lovere	GENERAL	45.81887	10.07507	Via Cavaliere Filippo Martinoli, 9	Lovere	BG	0353067111	
+lombardia:33701460	Ospedale M.O. Locatelli Piario	GENERAL	45.88855	9.92011	Via Groppino, 22	Piario	BG	0353066211	
+lombardia:33701580	Ospedale Treviglio Caravaggio	GENERAL	45.51144	9.61090	Treviglio - Ospedale Piazzale	Treviglio	BG	03634241	
+lombardia:33701714	Ospedale SS Trinità Romano L.	GENERAL	45.51958	9.75174	Via S. Francesco DAssisi, 12	Romano di Lombardia	BG	03639901	
+lombardia:33702067	Ospedale S. Giovanni Bianco	GENERAL	45.87126	9.65472	Via Castelli, 5	San Giovanni Bianco	BG	034527111	
+lombardia:33702199	Ospedale Valcamonica Esine	GENERAL	45.92787	10.24715	Via Manzoni, 142	Esine	BS	03643691	
+lombardia:33702303	Ospedale Valcamonica Edolo	GENERAL	46.17914	10.33182	Piazza Donatori Di Sangue	Edolo	BS	036472742	
+lombardia:33702910	Presidio Ospedaliero Cremona	GENERAL	45.12846	10.05276	Largo Priori, 1	Cremona	CR	03724051	
+lombardia:33703043	Presidio Ospedaliero Oglio Po	GENERAL	44.97416	10.46718	Via Staffolo 51- Vicomoscano	Casalmaggiore	CR	03752811	
+lombardia:33703129	Ospedale Desenzano	GENERAL	45.47067	10.52053	Via Monte Croce, 1	Desenzano del Garda	BS	03091451	
+lombardia:33703255	Ospedale Manerbio	GENERAL	45.35823	10.14728	Via Lungomella Francesco Valsecchi	Manerbio	BS	03099291	
+lombardia:33703346	Ospedale La Memoria Gavardo	GENERAL	45.58808	10.44069	Via Santa Maria, 1	Gavardo	BS	03653781	
+lombardia:33703487	Fondazione Poliambulanza BS	GENERAL	45.52209	10.23572	Via Don Pinzoni, 1	Brescia	BS	03035151	
 lombardia:33703589	Ospedale A. Manzoni Lecco PS Ostetrico	OBSTETRIC	45.85251	9.41618	Via Della Filanda, 4	Lecco	LC		
-lombardia:33716680	Ospedale Civile Vigevano	GENERAL	45.31942	8.86466	Viale Leonardo Da Vinci, 17	Vigevano	PV		
-lombardia:33716774	Ospedale Civile Voghera	GENERAL	44.99556	9.01714	Via Carlo Emanuele III	Voghera	PV		
-lombardia:33717036	Ospedale SS. Annunziata Varzi	GENERAL	44.82515	9.19158	Via F. Repetti, 2	Varzi	PV		
+lombardia:33716680	Ospedale Civile Vigevano	GENERAL	45.31942	8.86466	Viale Leonardo Da Vinci, 17	Vigevano	PV	03813331	
+lombardia:33716774	Ospedale Civile Voghera	GENERAL	44.99556	9.01714	Via Carlo Emanuele III	Voghera	PV	03836951	
+lombardia:33717036	Ospedale SS. Annunziata Varzi	GENERAL	44.82515	9.19158	Via F. Repetti, 2	Varzi	PV	03835471	
 lombardia:33717327	Ospedale Sondrio	GENERAL	46.17131	9.87899	Via Brennero, 1	Sondrio	SO		
-lombardia:33717544	Ospedale Morelli Sondalo	GENERAL	46.33273	10.33374	Via Zubiani, 33	Sondalo	SO		
-lombardia:33717662	Ospedale Morbegno Punto di Primo Intervento	FIRST_AID	46.13384	9.57401	Via Morelli Eugenio, 1	Morbegno	SO		
-lombardia:33717925	Ospedale Chiavenna	GENERAL	46.32167	9.39903	Via Della Cereria, 4	Chiavenna	SO		
-lombardia:33718062	Ospedale Papa Giovanni XXIII	GENERAL	45.68780	9.63489	Via Brambilla Emanuela Per Via Carducci	Bergamo	BG		
-lombardia:33718229	Presidio Ospedaliero Gardone	GENERAL	45.67682	10.18406	Via Giovanni XXIII, 4	Gardone Val Trompia	BS		
-lombardia:33718334	Presidio Ospedaliero Civili BS	GENERAL	45.55929	10.23016	Via Valsabbina	Brescia	BS		
-lombardia:33718384	Presidio Ospedaliero Civili BS PS Ostetrico - Ginecologico	OBSTETRIC	45.55553	10.23236	Via Valsabbina	Brescia	BS		
-lombardia:33718497	Ospedale Dei Bambini BS PS Pediatrico	PEDIATRIC	45.55526	10.23013	Piazzale Spedali Civili, 1	Brescia	BS		
-lombardia:33718606	Pres Ospedaliero Montichiari	GENERAL	45.41078	10.40665	Via Giuseppe Ciotti, 154	Montichiari	BS		
-lombardia:33718774	Cliniche Gavazzeni Humanitas	GENERAL	45.68804	9.68204	Via Europa, 25	Bergamo	BG		
-lombardia:33719863	Policlinico S. Matteo Pavia	GENERAL	45.20068	9.14638	Ingresso Strada Privata Campeggi	Pavia	PV		
+lombardia:33717544	Ospedale Morelli Sondalo	GENERAL	46.33273	10.33374	Via Zubiani, 33	Sondalo	SO	0342521111	
+lombardia:33717662	Ospedale Morbegno Punto di Primo Intervento	FIRST_AID	46.13384	9.57401	Via Morelli Eugenio, 1	Morbegno	SO	0342607111	
+lombardia:33717925	Ospedale Chiavenna	GENERAL	46.32167	9.39903	Via Della Cereria, 4	Chiavenna	SO	034367111	
+lombardia:33718062	Ospedale Papa Giovanni XXIII	GENERAL	45.68780	9.63489	Via Brambilla Emanuela Per Via Carducci	Bergamo	BG	035267111	
+lombardia:33718229	Presidio Ospedaliero Gardone	GENERAL	45.67682	10.18406	Via Giovanni XXIII, 4	Gardone Val Trompia	BS	03089331	
+lombardia:33718334	Presidio Ospedaliero Civili BS	GENERAL	45.55929	10.23016	Via Valsabbina	Brescia	BS	03039951	
+lombardia:33718384	Presidio Ospedaliero Civili BS PS Ostetrico - Ginecologico	OBSTETRIC	45.55553	10.23236	Via Valsabbina	Brescia	BS	03039951	
+lombardia:33718497	Ospedale Dei Bambini BS PS Pediatrico	PEDIATRIC	45.55526	10.23013	Piazzale Spedali Civili, 1	Brescia	BS	03039951	
+lombardia:33718606	Pres Ospedaliero Montichiari	GENERAL	45.41078	10.40665	Via Giuseppe Ciotti, 154	Montichiari	BS	03099631	
+lombardia:33718774	Cliniche Gavazzeni Humanitas	GENERAL	45.68804	9.68204	Via Europa, 25	Bergamo	BG	0354204111	
+lombardia:33719863	Policlinico S. Matteo Pavia	GENERAL	45.20068	9.14638	Ingresso Strada Privata Campeggi	Pavia	PV	03825011	
 lombardia:33719871	Policlinico S. Matteo Pavia PS Ostetrico	OBSTETRIC	45.20094	9.14733	Ingresso Strada Privata Campeggi	Pavia	PV		
 lombardia:33719882	Policlinico S. Matteo Pavia PS Oculistico	EYE	45.19602	9.14633	Ingresso Strada Privata Campeggi	Pavia	PV		
 lombardia:33719894	Policlinico S. Matteo Pavia PS Pediatrico	PEDIATRIC	45.20014	9.14834	Ingresso Strada Privata Campeggi	Pavia	PV		
-lombardia:33720437	Istituto Clinico Beato Matteo	GENERAL	45.30749	8.87023	Corso Pavia, 84	Vigevano	PV		
+lombardia:33720437	Istituto Clinico Beato Matteo	GENERAL	45.30749	8.87023	Corso Pavia, 84	Vigevano	PV	03813011	
 lombardia:33722698	Livigno Punto di Primo Intervento	FIRST_AID	46.51797	10.12461	VIA FREITA 1521/B	Livigno	SO		
-lombardia:33811441	Ospedale Fatebenefratelli PS Oftalmico	EYE	45.47954	9.19170	via Castelfidardo-angolo P.za Principessa Clotilde	Milano	MI		
-lombardia:34057012	Ospedale C. Poma Mantova PS Pediatrico	PEDIATRIC	45.14484	10.77430	Strada Lago Paiolo, 10	Mantova	MN		
-lombardia:34439327	Ospedale Di Erba PS Pediatrico	PEDIATRIC	45.81676	9.22572	Via Fatebenefratelli, 20	Erba	CO		
-lombardia:3562	Ist. Ortopedico Gaetano Pini PS Traumatologico	TRAUMA	45.45416	9.19386	Via Gaetano Pini, 3	Milano	MI		
+lombardia:33811441	Ospedale Fatebenefratelli PS Oftalmico	EYE	45.47954	9.19170	via Castelfidardo-angolo P.za Principessa Clotilde	Milano	MI	0263631	
+lombardia:34057012	Ospedale C. Poma Mantova PS Pediatrico	PEDIATRIC	45.14484	10.77430	Strada Lago Paiolo, 10	Mantova	MN	03762011	
+lombardia:34439327	Ospedale Di Erba PS Pediatrico	PEDIATRIC	45.81676	9.22572	Via Fatebenefratelli, 20	Erba	CO	031638111	
+lombardia:3562	Ist. Ortopedico Gaetano Pini PS Traumatologico	TRAUMA	45.45416	9.19386	Via Gaetano Pini, 3	Milano	MI	0258296465	
 lombardia:4283681478	IRCCS S. Raffaele PS Ostetrico	OBSTETRIC	45.50403	9.26575	Via Vigorelli 3	Segrate	MI		
-lombardia:4979	Ospedale Fatebenefratelli	GENERAL	45.47895	9.19044	Via Castelfidardo, 14	Milano	MI		
-lombardia:5662954	Policlinico Milano PS Ostetrico Ginecologico	OBSTETRIC	45.45848	9.19704	Via Della Commenda, 12	Milano	MI		
-lombardia:6202724	Istituto Auxologico San Luca PS Cardiologico	CARDIAC	45.47195	9.14557	Piazzale Brescia, 20	Milano	MI		
+lombardia:4979	Ospedale Fatebenefratelli	GENERAL	45.47895	9.19044	Via Castelfidardo, 14	Milano	MI	0263631	
+lombardia:5662954	Policlinico Milano PS Ostetrico Ginecologico	OBSTETRIC	45.45848	9.19704	Via Della Commenda, 12	Milano	MI	0255032256	
+lombardia:6202724	Istituto Auxologico San Luca PS Cardiologico	CARDIAC	45.47195	9.14557	Piazzale Brescia, 20	Milano	MI	02 61911	
 lombardia:6309491972	Presidio Ospedaliero Buzzi PS Ostetrico	OBSTETRIC	45.48641	9.16699	Via Lodovico Castelvetro,32	Milano	MI		
-lombardia:6354	Ospedale S. Carlo Borromeo	GENERAL	45.46936	9.11392	Via Pio II, 3	Milano	MI		
+lombardia:6354	Ospedale S. Carlo Borromeo	GENERAL	45.46936	9.11392	Via Pio II, 3	Milano	MI	0240221	
 lombardia:6506226927	Ospedale S. Paolo PS Ginecologico	OBSTETRIC	45.43351	9.16148		Milano	MI		
 lombardia:6506298137	Ospedale S. Paolo PS Odontoiatrico	DENTAL	45.43678	9.16187		Milano	MI		
-lombardia:6613973	IRCCS Multimedica Sesto	GENERAL	45.53662	9.21830	Via Milanese,300	Sesto San Giovanni	MI		
+lombardia:6613973	IRCCS Multimedica Sesto	GENERAL	45.53662	9.21830	Via Milanese,300	Sesto San Giovanni	MI	0224209268	
 lombardia:6662471407	Ospedale Vizzolo Predabissi PS Ostetrico	OBSTETRIC	45.35877	9.34019	Via Pandina, 1	Vizzolo Predabissi	MI		
 lombardia:6662480582	Ospedale S. Maria d.S. Melzo PS Ostetrico	OBSTETRIC	45.50776	9.42764	Via Volontari del Sangue, 5	Melzo	MI		
 lombardia:6810156572	Ospedale Del Ponte PPI Ostetrico Ginecologico	OBSTETRIC,FIRST_AID	45.81561	8.83458	Via Filippo del Ponte, 19	Varese	VA		
-lombardia:70135	Presidio Ospedaliero Buzzi PS Pediatrico	PEDIATRIC	45.48624	9.16794	Via Lodovico Castelvetro, 32	Milano	MI		
-lombardia:70421	CTO Traumatologico Ortopedico PS Ortopedico/Traumatologico	TRAUMA	45.52579	9.21399	Via Emilio Bignami, 1	Milano	MI		
+lombardia:70135	Presidio Ospedaliero Buzzi PS Pediatrico	PEDIATRIC	45.48624	9.16794	Via Lodovico Castelvetro, 32	Milano	MI	0263635363	
+lombardia:70421	CTO Traumatologico Ortopedico PS Ortopedico/Traumatologico	TRAUMA	45.52579	9.21399	Via Emilio Bignami, 1	Milano	MI	0257991	
 lombardia:7941145587	Ospedale Ca' Granda Niguarda PS Ostetrico	OBSTETRIC	45.51140	9.18784	Via Ettore Majorana	Milano	MI		
-lombardia:8032493	Ospedale Bassini Cinisello	GENERAL	45.54810	9.21419	Via Padre David Maria Turoldo	Cinisello Balsamo	MI		
-lombardia:9428399	Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatrico	PEDIATRIC,OBSTETRIC	45.46668	9.21949	Via Macedonio Melloni, 52	Milano	MI		
-lombardia:9428651	Ospedale Salvini Garbagnate	GENERAL	45.58313	9.09266	Viale Carlo Forlanini, 95	Garbagnate Milanese	MI		
-lombardia:9429231	Ospedale Di Circolo Rho	GENERAL	45.53443	9.03333	Via Generale Luigi Cadorna, 4	Rho	MI		
-lombardia:9429921	Pres. Ospedaliero Città Sesto	GENERAL	45.53497	9.22430	Viale Giacomo Matteotti, 13	Sesto San Giovanni	MI		
+lombardia:8032493	Ospedale Bassini Cinisello	GENERAL	45.54810	9.21419	Via Padre David Maria Turoldo	Cinisello Balsamo	MI	0257998026	
+lombardia:9428399	Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatrico	PEDIATRIC,OBSTETRIC	45.46668	9.21949	Via Macedonio Melloni, 52	Milano	MI	0263633228	
+lombardia:9428651	Ospedale Salvini Garbagnate	GENERAL	45.58313	9.09266	Viale Carlo Forlanini, 95	Garbagnate Milanese	MI	02994302244	
+lombardia:9429231	Ospedale Di Circolo Rho	GENERAL	45.53443	9.03333	Via Generale Luigi Cadorna, 4	Rho	MI	02994303200	
+lombardia:9429921	Pres. Ospedaliero Città Sesto	GENERAL	45.53497	9.22430	Viale Giacomo Matteotti, 13	Sesto San Giovanni	MI	0257999231	
 messina:190323	Ospedale Cutroni Zodda	GENERAL	38.15210	15.22131		Barcellona Pozzo di Gotto	ME	+39 090 9751714	osm:w140380133
 messina:190324	Ospedale di Lipari	GENERAL	38.46247	14.95411		Lipari	ME		osm:n5279064527
 messina:190325	Ospedale Giuseppe Fogliani	GENERAL	38.18868	15.25245		Milazzo	ME	+39 090 9290111	osm:w137226121
