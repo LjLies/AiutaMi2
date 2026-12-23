@@ -41,6 +41,8 @@ data class Facility(
     val municipality: String = "",
     val province: String = "",
     val phone: String = "",
+    /** The hospital's own */
+    val website: String = "",
 ) {
     val source get() = key.substringBefore(':')
     val general get() = Kind.GENERAL in kinds
@@ -52,6 +54,7 @@ data class Facility(
         if (live.placed) live.lat else lat, if (live.placed) live.lon else lon,
         live.address.ifBlank { address }, live.municipality.ifBlank { municipality },
         live.province.ifBlank { province }, live.phone.ifBlank { phone },
+        live.website.ifBlank { website },
     )
 }
 

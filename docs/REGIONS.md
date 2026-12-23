@@ -98,3 +98,9 @@ python3 tools/catalogue/build.py /tmp/catalogue app/src/main/assets
 
 It prints what it left out and what it couldn't place. At run time live data always wins over it, and
 an emergency room that only the live service knows is added.
+
+Phone numbers and hospitals' websites come from `tools/catalogue/contacts.tsv` first, then from the live
+services' lists, then from OpenStreetMap. That file is kept by hand: add a line with the emergency room's key
+(first column of the catalogue), the number, the hospital's page if it has one, and where you found the
+number, then run `build.py` again. Prefer the hospital's switchboard, from its own or its agency's site.
+Street addresses missing elsewhere come from the Ministry of Health's list, in towns with one public hospital.

@@ -71,6 +71,11 @@ class Grid:
         return sorted((x for x in out if x[0] <= metres), key=lambda x: x[0])
 
 
+def website(tags):
+    url = (tags.get("website") or tags.get("contact:website") or tags.get("url") or "").split(";")[0].strip()
+    return url if not url or "://" in url else "https://" + url
+
+
 def element(e):
     c = e.get("center", e)
     t = e["tags"]
@@ -79,6 +84,7 @@ def element(e):
         "key": "osm:" + e["type"][0] + str(e["id"]), "name": (t.get("name:it") or t.get("name") or "").strip(),
         "pos": (c["lat"], c["lon"]), "address": street, "city": t.get("addr:city", ""), "tags": t,
         "phone": (t.get("phone") or t.get("contact:phone") or "").split(";")[0].strip(),
+        "website": website(t),
     }
 
 

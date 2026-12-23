@@ -25,7 +25,7 @@ SPDX-License-Identifier = "GPL-3.0-or-later"
 
 # The offline catalogue, derived from OpenStreetMap (see NOTICE.md)
 [[annotations]]
-path = "app/src/main/assets/*.tsv"
+path = ["app/src/main/assets/*.tsv", "tools/catalogue/contacts.tsv"]
 precedence = "override"
 SPDX-FileCopyrightText = ["OpenStreetMap contributors", "2026 LjL"]
 SPDX-License-Identifier = "ODbL-1.0"

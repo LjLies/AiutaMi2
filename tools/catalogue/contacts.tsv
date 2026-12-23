@@ -1,0 +1,232 @@
+# Phone numbers looked up by hand, mostly on the hospitals' and health agencies' own sites, in December 2026.
+# The website is there where it has a page of its own; the source is where the number was found.
+key	phone	website	source
+altoadige:041001	0471 438111		https://www.asdaa.it/it/ospedali
+altoadige:041002	0473 263333		https://www.asdaa.it/it/ospedali
+altoadige:041004	0472 812111		https://www.asdaa.it/it/ospedali
+altoadige:041005	0474 581111		https://www.asdaa.it/it/ospedali
+altoadige:041006	0472 774111		https://www.asdaa.it/it/ospedali
+altoadige:041007	0474 917111		https://www.asdaa.it/it/ospedali
+altoadige:041011	0473 738111		https://www.asdaa.it/it/ospedali
+bologna:1	051 2143430		https://www.aosp.bo.it/contatti
+bologna:19	051 2141111		https://www.aosp.bo.it/contatti
+bologna:20	051 2143648		https://www.aosp.bo.it/contatti
+bologna:24	051 2143510		https://www.aosp.bo.it/contatti
+bologna:26	051 6366111	https://www.ior.it/sedi/bologna-ospedale-rizzoli	https://www.ior.it/sedi/bologna-ospedale-rizzoli
+bologna:6	051 6644111	https://www.ior.it/index.php/sedi/bentivoglio-ospedale	https://www.ior.it/index.php/sedi/bentivoglio-ospedale
+caserta:ospedale	0823 232111		OpenStreetMap
+chieti:130026-PS	0871 3571	https://www.asl2abruzzo.it/strutture/ospedali/policlinico-ss-annunziata-di-chieti/	https://www.asl2abruzzo.it/strutture/ospedali/policlinico-ss-annunziata-di-chieti/
+chieti:130028-PS	0872 7061	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-renzetti-lanciano/	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-renzetti-lanciano/
+chieti:130029-PS	0873 3081	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-pio-vasto/	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-pio-vasto/
+chieti:130030-PS	0872 8641	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-camillo-de-lellis-atessa/	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-camillo-de-lellis-atessa/
+chieti:130031-PS	0871 8991		OpenStreetMap
+fatebenefratelli:benevento	0824 771111		Wikidata
+ferrara:argenta	0532 317611		https://www.ausl.fe.it/partecipazione/ufficio-relazioni-con-il-pubblico
+ferrara:cona	0532 236111	https://www.ospfe.it	https://www.ospfe.it
+friuli:38341	0431 529111		OpenStreetMap
+friuli:63576	040 3785111		https://www.burlo.trieste.it/content/comunicazioni/contatti
+laquila:130001-PED	0862 3681		Wikidata
+laquila:130001-PS	0862 3681		Wikidata
+lazio:00200	0763 735244		https://www.asl.vt.it/pronto-soccorso-acquapendente
+lazio:00300	0761 592224		https://www.asl.vt.it/pronto-soccorso-civita-castellana
+lazio:01901	0746 2781		OpenStreetMap
+lazio:02601	06 60103241		https://www.aslroma1.it/presidi-ospedalieri/reparti/pronto-soccorso-santo-spirito
+lazio:03000	06 60104633	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-oftalmico	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-oftalmico
+lazio:04500	0766 5911	https://www.aslroma4.it/strutture-sanitarie/ospedale-san-paolo-civitavecchia	https://www.aslroma4.it/strutture-sanitarie/ospedale-san-paolo-civitavecchia
+lazio:04600	06 97221	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-colleferro/	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-colleferro/
+lazio:04900	06 90075881	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-monterotondo/	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-monterotondo/
+lazio:05100	06 95322220	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-palestrina/	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-palestrina/
+lazio:05200	0774 8115222	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-subiaco/	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-subiaco/
+lazio:05300	0774 3164430	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-tivoli/	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-tivoli/
+lazio:05900	06 998901	https://www.aslroma4.it/strutture-sanitarie/ospedale-padre-pio-di-bracciano	https://www.aslroma4.it/strutture-sanitarie/ospedale-padre-pio-di-bracciano
+lazio:06100	06 56481	https://www.aslroma3.it/ospedale-g-b-grassi/	https://www.aslroma3.it/ospedale-g-b-grassi/
+lazio:06601	06 51001		https://www.salutelazio.it/documents/10182/21729251/per_nascere_nel_lazio_AR.pdf
+lazio:06602	06 51001		https://www.salutelazio.it/documents/10182/21729251/per_nascere_nel_lazio_AR.pdf
+lazio:07100	06 33581		OpenStreetMap
+lazio:07400	06 612451	https://www.ospedalecristore.it	https://www.ospedalecristore.it
+lazio:07600	06 24291255		OpenStreetMap
+lazio:20000	0773 6551		OpenStreetMap
+lazio:21200	0773 6511		https://www.icotlatina.it/contatti/
+lazio:21500	06 9271825	https://www.ospedalediaprilia.it/	https://www.ospedalediaprilia.it/
+lazio:21601	0775 8821		https://www.asl.fr.it
+lazio:22800	0776 39291		https://www.asl.fr.it
+lazio:26700	06 41431		OpenStreetMap
+lazio:28501	06 60101	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-san-filippo-neri	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-san-filippo-neri
+lazio:29200	06 93278888		OpenStreetMap
+lazio:30500	06 68371	https://www.ospedaleisolatiberina.it/	https://www.ospedaleisolatiberina.it/
+lazio:30700	06 664921	https://www.ghcspa.com/aureliahospital/	https://www.ghcspa.com/aureliahospital/
+lazio:30800	06 231881	https://www.policlinicocasilino.it	https://www.policlinicocasilino.it
+lazio:90100	06 58701		https://italy.embassy.gov.au/rome/Englishspeakingdoctors.html
+lazio:90200	06 77051		https://italy.embassy.gov.au/rome/Englishspeakingdoctors.html
+lazio:90401	06 68591		OpenStreetMap
+lazio:90402	06 68591		OpenStreetMap
+lazio:90501	06 30151	https://www.policlinicogemelli.it	https://www.policlinicogemelli.it
+lazio:90600	06 49971		https://italy.embassy.gov.au/rome/Englishspeakingdoctors.html
+lazio:91500	06 225411		https://www.policlinicocampusbiomedico.it/pronto-soccorso
+lazio:92400	06 20901	https://www.ptvonline.it	https://www.ptvonline.it
+liguria:07000101	0184 5361		https://www.asl1.liguria.it
+liguria:07000102	0184 5361		https://www.asl1.liguria.it
+liguria:07000103	0184 5361		https://www.asl1.liguria.it
+liguria:07002500	010 56321	https://www.galliera.it	https://www.galliera.it
+liguria:07003901	0185 329111		https://www.asl4.liguria.it/pronto-soccorso-obi-lavagna/
+liguria:07005801	0187 5331		https://www.asl5.liguria.it/Home/Contatti.aspx
+liguria:07005803	0187 5331		https://www.asl5.liguria.it/PerilCittadino/Ospedale.aspx
+liguria:07005804	0187 5331		https://www.asl5.liguria.it/PerilCittadino/Ospedale.aspx
+liguria:07021101	0182 5461	https://www.asl2.liguria.it/ospedali/ospedale-albenga.html	https://www.asl2.liguria.it/ospedali/ospedale-albenga.html
+liguria:07021102	019 62301	https://www.asl2.liguria.it/ospedali/ospedale-pietra-ligure.html	https://www.asl2.liguria.it/ospedali/ospedale-pietra-ligure.html
+liguria:07021203	019 84041	https://www.asl2.liguria.it/ospedali/ospedale-cairo-montenotte.html	https://www.asl2.liguria.it/ospedali/ospedale-cairo-montenotte.html
+liguria:07021204	019 84041		https://www.asl2.liguria.it
+liguria:07030103	010 84911		https://www.asl3.liguria.it
+liguria:07030104	010 84911		https://www.asl3.liguria.it
+liguria:07030105	010 84911		https://www.asl3.liguria.it
+liguria:07090100	010 5551	https://www.ospedalesanmartino.it/it/	https://www.ospedalesanmartino.it/it/
+liguria:07094000	010 56361	https://www.gaslini.org	https://www.gaslini.org
+lombardia:12125014	0362 3831		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:2505067838	035 267111		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:29814247	0332 607111		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:33703589	0341 489111		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:33717327	0342 521111		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:33719871	0382 5011		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:33719882	0382 5011		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:33719894	0382 5011		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:4283681478	02 26431		OpenStreetMap
+lombardia:6309491972	02 57995359		OpenStreetMap
+lombardia:6506226927	02 81841		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:6506298137	02 81841		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:6662471407	02 98051		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:6662480582	02 951221		https://www.dati.lombardia.it/resource/bxt2-8ckt.json
+lombardia:6810156572	0332 299111		https://api.servizirl.it
+lombardia:7941145587	02 64441	https://www.ospedaleniguarda.it/	https://www.ospedaleniguarda.it/
+messina:190324	090 9885929		OpenStreetMap
+messina:190327	0921 389111		OpenStreetMap
+osm:n10593466416	0935 98172		OpenStreetMap
+osm:n13393705989	081 2205111	https://www.santobonopausilipon.it	https://www.santobonopausilipon.it
+osm:n2163556775	0547 674811	https://www.auslromagna.it/luoghi/ospedali/ospedale-marconi-cesenatico	https://www.auslromagna.it/luoghi/ospedali/ospedale-marconi-cesenatico
+osm:n3538127652	011 6331633		https://www.cittadellasalute.to.it
+osm:n3538149953	011 6331633		https://www.cittadellasalute.to.it
+osm:n3538149956	011 5081111		https://www.mauriziano.it/contatti/numeri-e-servizi-utili
+osm:n5166541635	0121 2331		OpenStreetMap
+osm:n5228993661	0429 808111		OpenStreetMap
+osm:n5233224011	045 6999311		https://www.aulss9.veneto.it/centralini
+osm:n5233321410	0442 622111		https://www.aulss9.veneto.it/centralini
+osm:n5233343732	045 6338011		https://www.aulss9.veneto.it/centralini
+osm:n5498192457	0321 3731	https://www.maggioreosp.novara.it	https://www.maggioreosp.novara.it
+osm:n6724727069	0174 677111	https://www.aslcn1.it/ospedali/ospedale-regina-montis-regalis-mondovi	https://www.aslcn1.it/ospedali/ospedale-regina-montis-regalis-mondovi
+osm:n7545268065	050 992111	https://www.ao-pisa.toscana.it	https://www.ao-pisa.toscana.it
+osm:r10931776	0172 1401111		https://www.aslcn2.it
+osm:r11037843	0721 7321		Wikidata
+osm:w1011047717	081 18432094		https://www.aslnapoli3sud.it
+osm:w107278669	011 4393111		https://www.aslcittaditorino.it
+osm:w111604771	011 2401111	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-giovanni-bosco/	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-giovanni-bosco/
+osm:w114683172	0523 301111		https://www.ausl.pc.it/it/strutture-e-territorio/dove-siamo/ospedali
+osm:w1196653949	011 6331633		https://www.cittadellasalute.to.it
+osm:w1248260049	080 3054111		https://www.miulli.it/numeri-utili/
+osm:w130386501	0172 719111	https://www.aslcn1.it/ospedali/ospedale-ss-annunziata-savigliano	https://www.aslcn1.it/ospedali/ospedale-ss-annunziata-savigliano
+osm:w146981197	0974 827511		https://www.aslsalerno.it/archivio2_come-fare-per_0_138.html
+osm:w150078142	0973 609111		https://www.aslsalerno.it/archivio2_come-fare-per_0_138.html
+osm:w150351059	081 18431111		https://www.aslnapoli3sud.it
+osm:w19787133	0587 273111		Wikidata
+osm:w219533532	045 6207111		https://www.aulss9.veneto.it/centralini
+osm:w223551801	0541 919311	https://www.auslromagna.it/luoghi/ospedali/ospedale-sacra-famiglia-novafeltria	https://www.auslromagna.it/luoghi/ospedali/ospedale-sacra-famiglia-novafeltria
+osm:w223659625	0541 326511	https://www.auslromagna.it/luoghi/ospedali/ospedale-franchini-santarcangelo-di-romagna	https://www.auslromagna.it/luoghi/ospedali/ospedale-franchini-santarcangelo-di-romagna
+osm:w233911861	0324 4911		https://www.aslvco.it/contatti/
+osm:w236550864	0444 708111		https://www.aulss8.veneto.it/centralini
+osm:w248839647	081 9684111		https://www.aslsalerno.it/archivio2_come-fare-per_0_138.html
+osm:w249163396	0922 442111		https://www.aspag.it/ospedali/
+osm:w25246038	055 794111		OpenStreetMap
+osm:w265932710	0962 924111		https://www.asp.crotone.it
+osm:w268069626	0542 662111		https://www.ausl.imola.bo.it/contatti
+osm:w29863179	081 9213111		https://www.aslsalerno.it/archivio2_come-fare-per_0_138.html
+osm:w305681074	011 6331633		https://www.cittadellasalute.to.it
+osm:w307562015	0321 3731	https://www.maggioreosp.novara.it	https://www.maggioreosp.novara.it
+osm:w34332345	095 7261111	https://www.ospedale-cannizzaro.it	https://www.ospedale-cannizzaro.it
+osm:w384777033	0175 215111	https://www.aslcn1.it/ospedali/ospedale-civile-saluzzo	https://www.aslcn1.it/ospedali/ospedale-civile-saluzzo
+osm:w449416709	081 18431111		https://www.aslnapoli3sud.it
+osm:w468454241	095 4794111	https://www.policlinicorodolicosanmarco.it	https://www.policlinicorodolicosanmarco.it
+osm:w521821122	011 7095111	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-martini/	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-martini/
+osm:w537450843	059 3961111	https://www.aou.mo.it/Ospedale_Civile	https://www.aou.mo.it/Ospedale_Civile
+osm:w556617122	0143 332111		https://www.aslal.it/Sezione.jsp?idSezione=138
+osm:w569111300	0536 29111	https://www.ausl.mo.it/strutture/ospedali/ospedale-di-pavullo-nel-frignano	https://www.ausl.mo.it/strutture/ospedali/ospedale-di-pavullo-nel-frignano
+osm:w671458543	0925 962111		https://www.aspag.it/ospedali/
+osm:w71055587	0142 434111		https://www.aslal.it/Sezione.jsp?idSezione=10354
+osm:w72603824	0922 733111		https://www.aspag.it/ospedali/
+osm:w79232907	0323 5411		https://www.aslvco.it/contatti/
+osm:w797077574	0174 7231	https://www.aslcn1.it/ospedali/ospedale-poveri-infermi-ceva	https://www.aslcn1.it/ospedali/ospedale-poveri-infermi-ceva
+osm:w87050186	0131 206111		https://www.ospedale.al.it/it/scheda-informativa/contatti-numeri-utili
+osm:w87050189	0131 206111		https://www.ospedale.al.it/it/scheda-informativa/contatti-numeri-utili
+palermotrapani:alcamo	0924 599111		https://www.asptrapani.it
+palermotrapani:buccheri	091 479111		https://www.ospedalebuccherilaferla.it/contatti/
+palermotrapani:corleone	091 7039911		https://www.asppalermo.org
+palermotrapani:giglio	0921 920111	https://www.ospedalegiglio.it	https://www.ospedalegiglio.it
+palermotrapani:ingrassia	091 7031111		https://www.asppalermo.org
+pescara:Penne	085 82761		https://www.asl.pe.it/DettaglioSede.jsp?id=29&idSezione=32
+pescara:Pescara	085 4251		https://www.asl.pe.it
+puglia:Pronto Soccorso C/o Ospedale "Mons. A. R. Dimiccoli" - Barletta	0883 577111		OpenStreetMap
+romagna:114-CE	0547 352111	https://www.auslromagna.it/luoghi/ospedali/ospedale-bufalini-cesena	https://www.auslromagna.it/luoghi/ospedali/ospedale-bufalini-cesena
+romagna:114-FA	0546 601111	https://www.auslromagna.it/luoghi/ospedali/ospedale-degli-infermi-faenza	https://www.auslromagna.it/luoghi/ospedali/ospedale-degli-infermi-faenza
+romagna:114-FO	0543 731111	https://www.auslromagna.it/luoghi/ospedali/ospedale-morgagni-pierantoni-forli	https://www.auslromagna.it/luoghi/ospedali/ospedale-morgagni-pierantoni-forli
+romagna:114-LU	0545 214111	https://www.auslromagna.it/luoghi/ospedali/ospedale-umberto-i-lugo	https://www.auslromagna.it/luoghi/ospedali/ospedale-umberto-i-lugo
+romagna:114-RA	0544 285111	https://www.auslromagna.it/luoghi/ospedali/ospedale-santa-maria-delle-croci-ravenna	https://www.auslromagna.it/luoghi/ospedali/ospedale-santa-maria-delle-croci-ravenna
+romagna:114-RC	0541 608511	https://www.auslromagna.it/luoghi/ospedali/ospedale-ceccarini-riccione	https://www.auslromagna.it/luoghi/ospedali/ospedale-ceccarini-riccione
+romagna:114-RN	0541 705111	https://www.auslromagna.it/luoghi/ospedali/ospedale-infermi-di-rimini	https://www.auslromagna.it/luoghi/ospedali/ospedale-infermi-di-rimini
+sardegna:134	0782 490211		https://www.asl4ogliastra.it
+sardegna:14462	079 2646212		https://www.aousassari.it/servizio/pronto-soccorso/
+sardegna:200	070 539828		https://www.arnasbrotzu.it/servizio/pronto-soccorso-adulti-e-pediatrico/
+sardegna:201	070 539828		https://www.arnasbrotzu.it/servizio/pronto-soccorso-adulti-e-pediatrico/
+sardegna:222	0783 3171		https://www.asl5oristano.it
+sardegna:226	0783 3171		https://www.asl5oristano.it
+sardegna:2684	079 2644268		https://www.aousassari.it/servizio/pronto-soccorso-ostetrico-ginecologico-e-obi/
+sardegna:464	0783 3171		https://www.asl5oristano.it
+sardegna:495	070 6091	https://www.asl8cagliari.it/strutture/p-o-santissima-trinita-cagliari/	https://www.asl8cagliari.it/strutture/p-o-santissima-trinita-cagliari/
+sardegna:497	070 6091	https://www.asl8cagliari.it/strutture/p-o-san-giuseppe-di-calasanzio-isili/	https://www.asl8cagliari.it/strutture/p-o-san-giuseppe-di-calasanzio-isili/
+teramo:ATRI	085 87071		https://www.aslteramo.it
+teramo:GIULIANOVA	085 80201		https://www.aslteramo.it
+toscanasudest:Abbadia San Salvatore	0577 7821	https://www.uslsudest.toscana.it/ospedali/amiata-abbadia-san-salvatore	https://www.uslsudest.toscana.it/ospedali/amiata-abbadia-san-salvatore
+toscanasudest:Campostaggia	0577 994111	https://www.uslsudest.toscana.it/ospedali/valdelsa-campostaggia	https://www.uslsudest.toscana.it/ospedali/valdelsa-campostaggia
+toscanasudest:Casentino Bibbiena	0575 5681	https://www.uslsudest.toscana.it/ospedali/casentino-bibbiena	https://www.uslsudest.toscana.it/ospedali/casentino-bibbiena
+toscanasudest:Castel del Piano	0564 914111	https://www.uslsudest.toscana.it/ospedali/amiata-castel-del-piano	https://www.uslsudest.toscana.it/ospedali/amiata-castel-del-piano
+toscanasudest:F. Petruccioli Pitigliano	0564 618111	https://www.uslsudest.toscana.it/ospedali/ospedale-di-pitigliano	https://www.uslsudest.toscana.it/ospedali/ospedale-di-pitigliano
+toscanasudest:La Fratta Cortona	0575 6391	https://www.uslsudest.toscana.it/ospedali/valdichiana-la-fratta	https://www.uslsudest.toscana.it/ospedali/valdichiana-la-fratta
+toscanasudest:La Gruccia Montevarchi	055 91061	https://www.uslsudest.toscana.it/ospedali/valdarno-la-gruccia	https://www.uslsudest.toscana.it/ospedali/valdarno-la-gruccia
+toscanasudest:Misericordia Grosseto	0564 485111	https://www.uslsudest.toscana.it/ospedali/grosseto-misericordia	https://www.uslsudest.toscana.it/ospedali/grosseto-misericordia
+toscanasudest:Nottola	0578 713111	https://www.uslsudest.toscana.it/ospedali/valdichiana-nottola	https://www.uslsudest.toscana.it/ospedali/valdichiana-nottola
+toscanasudest:S. Andrea Massa Marittima	0566 909111	https://www.uslsudest.toscana.it/ospedali/ospedale-di-massa-marittima	https://www.uslsudest.toscana.it/ospedali/ospedale-di-massa-marittima
+toscanasudest:S. Giovanni di Dio Orbetello	0564 869111	https://www.uslsudest.toscana.it/ospedali/ospedale-di-orbetello	https://www.uslsudest.toscana.it/ospedali/ospedale-di-orbetello
+toscanasudest:San Donato Arezzo	0575 2551	https://www.uslsudest.toscana.it/ospedali/arezzo-san-donato	https://www.uslsudest.toscana.it/ospedali/arezzo-san-donato
+valledaosta:parini	0165 5431		https://www.ausl.vda.it
+veneto:Pronto Soccorso AOUI Verona Osp. B.Roma	045 8121111		https://www.aovr.veneto.it/centralini
+veneto:Pronto Soccorso Agordo	0437 645111	https://www.aulss1.veneto.it/ospedale-di-agordo	https://www.aulss1.veneto.it/ospedale-di-agordo
+veneto:Pronto Soccorso Asiago	0424 604111		https://www.aulss7.veneto.it/centralini
+veneto:Pronto Soccorso Azienda Ospedaliera di Padova	049 8211111		https://www.aopd.veneto.it/centralini
+veneto:Pronto Soccorso Bassano del Grappa	0424 888111		https://www.aulss7.veneto.it/centralini
+veneto:Pronto Soccorso Belluno	0437 516111		https://www.aulss1.veneto.it/centralini
+veneto:Pronto Soccorso Bussolengo	045 6712111		https://www.aulss9.veneto.it/centralini
+veneto:Pronto Soccorso Casa di Cura Dott. Pederzoli	045 6449111		https://www.ospedalepederzoli.it/contatti/
+veneto:Pronto Soccorso Conegliano	0438 663111		OpenStreetMap
+veneto:Pronto Soccorso Dolo	041 5133111		Wikidata
+veneto:Pronto Soccorso Feltre	0439 8831		https://www.aulss1.veneto.it/centralini
+veneto:Pronto Soccorso Jesolo	0421 388411		OpenStreetMap
+veneto:Pronto Soccorso Noventa Vicentina	0444 755611		https://www.aulss8.veneto.it/centralini
+veneto:Pronto Soccorso Ospedale Classificato Sacro Cuore Don G. Calabria	045 6013111		https://www.sacrocuore.it/urp-telefoni/numeri-utili/
+veneto:Pronto Soccorso Ospedale Sant'Antonio	049 8211111		https://www.aopd.veneto.it/centralini
+veneto:Pronto Soccorso Ostetrico-Ginecologico AOUI Verona Osp. B.Trento	045 8121111		https://www.aovr.veneto.it/centralini
+veneto:Pronto Soccorso P.O. di Adria	0426 940111		https://www.aulss5.veneto.it/centralini
+veneto:Pronto Soccorso P.O. di Rovigo	0425 3931		https://www.aulss5.veneto.it/centralini
+veneto:Pronto Soccorso Pediatrico AOUI Verona Osp. B.Trento	045 8121111		https://www.aovr.veneto.it/centralini
+veneto:Pronto Soccorso Pediatrico Azienda Ospedaliera di Padova	049 8211111		https://www.aopd.veneto.it/centralini
+veneto:Pronto Soccorso Pieve di Cadore	0435 3411	https://www.aulss1.veneto.it/ospedale-di-pieve-di-cadore	https://www.aulss1.veneto.it/ospedale-di-pieve-di-cadore
+veneto:Pronto Soccorso Portogruaro	0421 7641		OpenStreetMap
+veneto:Pronto Soccorso San Bonifacio	045 6138111	https://www.aulss9.veneto.it/ospedale-mater-salutis-di-legnago	https://www.aulss9.veneto.it/ospedale-mater-salutis-di-legnago
+veneto:Pronto Soccorso Santorso	0445 571111		https://www.aulss7.veneto.it/centralini
+veneto:Pronto Soccorso Santorso Ginecologico	0445 571111		https://www.aulss7.veneto.it/centralini
+veneto:Pronto Soccorso Santorso Pediatrico	0445 571111		https://www.aulss7.veneto.it/centralini
+veneto:Pronto Soccorso Sottomarina-Chioggia	041 5534111		Wikidata
+veneto:Pronto Soccorso Vicenza	0444 753111		https://www.aulss8.veneto.it/centralini
+veneto:Pronto Soccorso Villafranca di Verona	045 6338111	https://www.aulss9.veneto.it/ospedale-magalini-di-villafranca	https://www.aulss9.veneto.it/ospedale-magalini-di-villafranca
+veneto:Pronto Soccorso Vittorio Veneto	0438 665111		OpenStreetMap
+veneto:Pronto Soccorso e Trauma Center AOUI Verona Osp. B.Trento	045 8121111		https://www.aovr.veneto.it/centralini
+veneto:Pronto soccorso Arzignano	0444 479111		https://www.aulss8.veneto.it/centralini
+veneto:Pronto soccorso Valdagno	0445 484111		https://www.aulss8.veneto.it/centralini
+veneto:Punto Primo Intervento Auronzo	0435 402211	https://www.aulss1.veneto.it/ospedale-di-comunit-auronzo-di-cadore	https://www.aulss1.veneto.it/ospedale-di-comunit-auronzo-di-cadore
+veneto:Punto Primo Intervento Lonigo	0444 431111		https://www.aulss8.veneto.it/centralini
+veneto:Punto Primo Intervento Malcesine	045 6589311		https://www.aulss9.veneto.it/centralini

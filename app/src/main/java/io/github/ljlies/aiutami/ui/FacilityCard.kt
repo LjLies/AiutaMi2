@@ -342,6 +342,7 @@ private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArri
                 Spacer(Modifier.width(8.dp))
                 Text(f.phone.substringBefore(';'))
             }
+            if (f.website.isNotEmpty()) TextButton(onClick = { context.browse(f.website) }) { Text(stringResource(R.string.hospital_website)) }
             e.website?.let { url -> TextButton(onClick = { context.browse(url) }) { Text(stringResource(R.string.open_website)) } }
         }
     }

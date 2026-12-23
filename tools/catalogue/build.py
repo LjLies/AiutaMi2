@@ -7,15 +7,20 @@
 
 Writes catalogue_osm.tsv (from OpenStreetMap, ODbL) and catalogue_live.tsv (the emergency rooms
 that the live services list). Columns: key, name, kinds, lat, lon, address, municipality, province,
-phone. A live service's emergency room is left out of the OpenStreetMap file. Where a service gives
-no coordinates, they are OpenStreetMap's, and catalogue_live.tsv says so in a last column.
+phone, website. A live service's emergency room is left out of the OpenStreetMap file. Where a service
+gives no coordinates, they are OpenStreetMap's, and catalogue_live.tsv says so in a last column.
+
+Phone numbers come from contacts.tsv first, which says where each was found, then from the live
+service, then from OpenStreetMap. Addresses still missing come from the Ministry of Health.
 """
 
+import csv
 import html
 import json
 import os
 import re
 import sys
+import unicodedata
 
 import osm
 
@@ -262,6 +267,72 @@ def tidy(name):
     return re.sub(r"\s+", " ", html.unescape(name)).strip(" -")
 
 
+# Area codes of two and three digits; the others have four
+SHORT_CODES = re.compile(r"0[26]|0(?:1[0159]|3[0159]|4[0159]|5[0159]|7[0159]|8[0159]|9[0159])")
+
+
+def phone(text):
+    """The first number in a text, as "0331 476111"."""
+    digits = re.sub(r"\D", "", re.split(r"[;,]|\s/\s", text or "")[0])
+    digits = re.sub(r"^(00)?39", "", digits) if re.match(r"\s*(\+|00)", text or "") else re.sub(r"^39(?=[0378].{7})", "", digits)
+    if not digits:
+        return ""
+    code = SHORT_CODES.match(digits).group() if SHORT_CODES.match(digits) else digits[:4] if digits[0] == "0" else digits[:3]
+    return code + " " + digits[len(code):]
+
+
+def contacts():
+    """What contacts.tsv has, by key: phone, website, where they were found."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "contacts.tsv")
+    with open(path, encoding="utf-8") as f:
+        return {r["key"]: r for r in csv.DictReader((line for line in f if not line.startswith("#")), delimiter="\t", quoting=csv.QUOTE_NONE)}
+
+
+# Where the ministry gives the address of the company's head office, or of another hospital
+WRONG_ADDRESS = {
+    "sardegna:14462", "sardegna:2683", "cosenza:142", "romagna:114-RC", "osm:w231820378", "osm:w265964568", "osm:w672670967", "osm:w98066993",
+}
+
+# OpenStreetMap's links to sites that are gone or no longer open to the public
+DEAD_SITES = ("www.uslumbria1.gov.it", "www.aslto3.piemonte.it/info/", "www.aslnuoro.it/index.php", "www.info.asl2abruzzo.it")
+
+
+class Ministry:
+    """The addresses of public hospitals, for towns with just one."""
+
+    def __init__(self, path):
+        towns = {}
+        with open(path, encoding="latin-1") as f:
+            rows = list(csv.DictReader(f, delimiter=";"))
+        latest = max(r["anno"] for r in rows)
+        for r in rows:
+            if r["anno"] == latest:
+                towns.setdefault(self.plain(r["comune"]), {})[r["codice_struttura"]] = r["indirizzo"]
+        self.addresses = {town: self.street(next(iter(found.values()))) for town, found in towns.items() if len(found) == 1}
+
+    @staticmethod
+    def plain(town):
+        return re.sub(r"[^a-z]+", " ", unicodedata.normalize("NFD", town).encode("ascii", "ignore").decode().lower()).strip()
+
+    @staticmethod
+    def street(text):
+        text = text.replace("`", "'").strip()
+        text = re.sub(r"(?i)\bn[.\u00b0\u00ba]+\s*|,?\s*\bsnc\b", " ", text)
+        text = re.sub(r"(?i)\b(v\.?le|p\.?zza|c\.?/?da|loc)\b\.?", lambda m: {"v": "viale", "p": "piazza", "c": "contrada", "l": "localit\u00e0"}[m.group()[0].lower()], text)
+        text = re.sub(r"(?i)\bprov\.le\b", "provinciale", re.sub(r"(?i)\bl\.go\b", "largo", re.sub(r"(?i)\bc\.? da\b", "contrada", text)))
+        text = re.sub(r"(?i)localita['\u2019]", "localit\u00e0", re.sub(r"([.,])(?=[^\W\d]{3})", r"\1 ", text))
+        # First names after surnames, and the rest of what the column was too narrow for
+        text = re.sub(r"(?i)\b(mazzini) (giuseppe)\b|\b(abbiate) (mario)\b", lambda m: "%s %s" % ((m[2], m[1]) if m[1] else (m[4], m[3])), text)
+        text = re.sub(r"(?i)organizzazione mondiale della san$", "organizzazione mondiale della sanit\u00e0", re.sub(r"\s+C/VETRANO$| S\.( C)?$", "", text))
+        text = re.sub(r"\s+", " ", text).strip(" ,-")
+        small = re.compile(r"(?i)d(i|ei|el|ella|elle|egli|a)|in|e")
+        words = [w if re.fullmatch("[IVX]{2,}", w) else w.lower() if i and small.fullmatch(w) else re.sub(r"[^\W\d]+", lambda m: m.group().capitalize(), w) for i, w in enumerate(text.split())]
+        return re.sub(r",?\s*(?<=\D)(\d+(?:/\w+)?)$", r" \1", " ".join(words)).replace("D'I", "d'I")
+
+    def address(self, r):
+        return "" if r["key"] in WRONG_ADDRESS else self.addresses.get(self.plain(r["place"]["name"].split("/")[0]), "")
+
+
 def live_rooms(folder):
     """key, name, kinds, position (or None), address, city, phone."""
 
@@ -331,7 +402,7 @@ def main(folder, out):
                 print("NOT IN OSM", r["key"], element)
                 continue
             r["pos"], r["from_osm"] = found["pos"], "osm:" + element
-            r["address"], r["phone"] = r.get("address") or found["address"], r.get("phone") or found["phone"]
+            r["address"], r["phone"], r["website"] = r.get("address") or found["address"], r.get("phone") or found["phone"], found.get("website", "")
         if not r.get("pos"):
             fits = lambda h: h["place"] and h["place"]["name"].split("/")[0] == r["city"] and (not r.get("match") or re.search(r["match"], h["name"], re.I))
             found = [h for h in rooms if fits(h)] or [h for h in hospitals if fits(h) and h["name"]]
@@ -343,7 +414,7 @@ def main(folder, out):
             if len(found) > 1:
                 print("placed", r["key"], "at", best["name"], "among", [h["name"] for h in found])
             r["pos"], r["name"], r["from_osm"] = best["pos"], r["name"] or best["name"] or "Ospedale di " + r["city"], best["key"]
-            r["address"], r["phone"] = best["address"], best["phone"]
+            r["address"], r["phone"], r["website"] = best["address"], best["phone"], best["website"]
         if r.get("near"):
             named = sorted((osm.distance(h["pos"], r["pos"]), h not in rooms, h["key"]) for h in rooms + hospitals if re.search(r["near"], h["name"], re.I) and osm.distance(h["pos"], r["pos"]) < 2500)
             if named:
@@ -386,14 +457,25 @@ def main(folder, out):
             r["name"] = (r["name"] or "Ospedale") + " di " + place["name"].split("/")[0]
         kept.append(r)
 
+    known, ministry = contacts(), Ministry(os.path.join(folder, "hospitals.csv"))
+    for r in live + kept:
+        found = known.pop(r["key"], {})
+        r["phone"] = phone(found.get("phone") or r.get("phone"))
+        r["website"] = found.get("website") or r.get("website", "")
+        if any(dead in r["website"] for dead in DEAD_SITES):
+            r["website"] = ""
+        r["address"] = r.get("address") or ministry.address(r)
+    for key in known:
+        print("in contacts.tsv, not in the catalogue:", key)
+
     def write(name, items, extra):
         with open(os.path.join(out, name), "w", encoding="utf-8") as f:
             for r in sorted(items, key=lambda r: r["key"]):
                 p = r["place"]
                 row = [r["key"], tidy(r["name"]), ",".join(r["kinds"]), "%.5f" % r["pos"][0], "%.5f" % r["pos"][1], r.get("address", ""),
-                       p["name"].split("/")[0], p["prov_acr"], r.get("phone", "")] + ([r["from_osm"]] if extra else [])
+                       p["name"].split("/")[0], p["prov_acr"], r["phone"], r["website"]] + ([r["from_osm"]] if extra else [])
                 f.write("\t".join(re.sub(r"\s+", " ", c) for c in row) + "\n")
-        print(name, len(items))
+        print(name, len(items), *("%s: %d" % (c, sum(bool(r[c]) for r in items)) for c in ("phone", "website", "address")))
 
     write("catalogue_osm.tsv", kept, False)
     write("catalogue_live.tsv", live, True)

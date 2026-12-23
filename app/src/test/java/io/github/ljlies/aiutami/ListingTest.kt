@@ -56,8 +56,13 @@ class ListingTest {
         for (f in all) {
             assertTrue(f.key, f.placed && f.lat!! in 35.4..47.1 && f.lon!! in 6.6..18.6)
             assertTrue(f.key, f.name.isNotBlank())
+            assertTrue("${f.key} ${f.phone}", f.phone.isEmpty() || f.phone.matches(Regex("(0\\d{1,3}|3\\d\\d|8\\d\\d|1\\d+) \\d{4,9}|1\\d{2,4}")))
+            assertTrue("${f.key} ${f.website}", f.website.isEmpty() || f.website.matches(Regex("https?://\\S+")))
             assertEquals(f, Catalogue.parse(Catalogue.format(f)))
         }
+        // Most can be called, and found, without a network
+        assertTrue(all.count { it.phone.isNotEmpty() } > 400)
+        assertTrue(all.count { it.address.isNotEmpty() } > 500)
         // Every live service has its facilities in the catalogue
         for (r in Regions.all) assertTrue(r.id, all.any { it.source == r.id })
     }
@@ -71,6 +76,12 @@ class ListingTest {
         val merged = Catalogue.merge(listOf(old, same, osm, eye), listOf(Facility("veneto:New name", "New name", general, 45.0, 9.0), Facility("veneto:B", "Better", lat = 45.6, lon = 9.6)))
         assertEquals(listOf("veneto:B", "osm:n2", "veneto:New name"), merged.map { it.key })
         assertEquals(Facility("veneto:B", "Better", general, 45.6, 9.6, "Via Roma", "Padova", "PD"), merged[0])
+        // What the service doesn't say is kept, also from one that it replaces
+        val phoned = same.copy(phone = "049 1", website = "https://b.example")
+        assertEquals("049 1" to "https://b.example", Catalogue.merge(listOf(phoned), listOf(Facility("veneto:B", "B")))[0].let { it.phone to it.website })
+        assertEquals("049 2", Catalogue.merge(listOf(phoned), listOf(Facility("veneto:B", "B", phone = "049 2")))[0].phone)
+        val replaced = Catalogue.merge(listOf(osm.copy(phone = "041 1", address = "Via Po")), listOf(Facility("veneto:C", "C", general, 45.0, 9.0, "Via Adda")))
+        assertEquals(listOf(Facility("veneto:C", "C", general, 45.0, 9.0, "Via Adda", phone = "041 1")), replaced)
         // One that the catalogue doesn't know and the service gives no position for
         val lost = Catalogue.merge(listOf(osm), listOf(Facility("toscanasudest:Sansepolcro")))[1]
         assertEquals("Sansepolcro", lost.name)
@@ -79,6 +90,8 @@ class ListingTest {
 
     @Test
     fun bookmarksOutliveKeys() {
+        val old = Catalogue.parse("osm:n1\tFrom the map\tGENERAL\t45.0\t9.0\t\tMilano\tMI\t02 1")
+        assertEquals("02 1" to "", old.phone to old.website)
         val saved = Facility("osm:n1", "From the map", general, 45.0, 9.0)
         val now = Facility("puglia:7", "Live", general, 45.001, 9.001)
         assertEquals(now, Catalogue.resolve(saved, mapOf(now.key to now)))

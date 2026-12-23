@@ -18,13 +18,20 @@ from:
 - **OpenStreetMap**, © OpenStreetMap contributors, under the
   [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/)
   ([openstreetmap.org/copyright](https://www.openstreetmap.org/copyright)): all of the first file,
-  and in the second the positions, addresses and phone numbers of the rows that name an
+  and in the second the positions, addresses, phone numbers and websites of the rows that name an
   OpenStreetMap object in their last column;
 - the lists of emergency rooms published by the live services in `app/src/main/java/…/regions`;
+- `tools/catalogue/contacts.tsv`, phone numbers and websites looked up by hand on the sites of hospitals
+  and health agencies, in Lombardy's
+  [list of hospitals](https://www.dati.lombardia.it/resource/bxt2-8ckt.json) (CC0), in Wikidata (CC0) and,
+  where it says so, in OpenStreetMap;
+- the addresses in the Ministry of Health's
+  [open data on hospital wards](https://www.dati.salute.gov.it/), under the
+  [Italian Open Data License 2.0](https://www.dati.gov.it/iodl/2.0/), tidied up;
 - the municipality boundaries of [openpolis/geojson-italy](https://github.com/openpolis/geojson-italy),
   derived from ISTAT's (CC BY), to tell which municipality each one is in.
 
-Both files are shared under the Open Database License.
+These files are shared under the Open Database License.
 
 ## Other files
 

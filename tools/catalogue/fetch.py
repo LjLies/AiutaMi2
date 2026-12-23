@@ -16,6 +16,11 @@ import osm
 
 OVERPASS = "https://overpass.private.coffee/api/interpreter"
 MUNICIPALITIES = "https://raw.githubusercontent.com/openpolis/geojson-italy/master/geojson/limits_IT_municipalities.geojson"
+# "Dati di struttura e di attività dei reparti presenti in ciascuna struttura di ricovero pubblica ed equiparata" (IODL 2.0)
+HOSPITALS = (
+    "https://www.dati.salute.gov.it/sites/default/files/2024-05/"
+    "Dati_di_anagrafe_e_di_attivit%C3%A0_delle_Strutture_di_Ricovero_Pubbliche_ed_equiparate.csv"
+)
 VENETO = (
     "https://salute.regione.veneto.it/servizi/situazione-nei-pronto-soccorso?p_p_id=PRONTOSOCCORSO_WAR_portalprontosoccorso_INSTANCE_o0QZ"
     "&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1"
@@ -95,6 +100,7 @@ def lazio():
 JOBS = {
     "osm.json": lambda: get(OVERPASS, urllib.parse.urlencode({"data": osm.QUERY}).encode()),
     "municipalities.geojson": lambda: get(MUNICIPALITIES),
+    "hospitals.csv": lambda: get(HOSPITALS),
     "lombardia.json": lombardy,
     "veneto.json": veneto,
     "liguria.json": lambda: get("https://pslive.regione.liguria.it/api/prontosoccorso/all"),
