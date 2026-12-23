@@ -137,6 +137,9 @@ class ScreenshotTest {
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
+    /** Two websites on a narrow phone */
+    @Test @Config(qualifiers = "it-rIT-w360dp-h1000dp-xhdpi")
+    fun trentoItalianSmall() = shoot("trento-open-it-small") { List(trento(0)) }
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
     @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
