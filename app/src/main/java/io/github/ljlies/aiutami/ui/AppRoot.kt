@@ -24,6 +24,13 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.MedicalInformation
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -33,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,6 +66,7 @@ enum class Screen {
     val parent get() = when (this) { MAIN, EMERGENCY, SETTINGS -> MAIN; ABOUT -> SETTINGS }
 }
 
+private const val TRIAL = "trial"
 private val LOCATION = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 
 @Composable
@@ -68,21 +77,42 @@ fun AppRoot(vm: AppViewModel) {
     var hasPermission by remember { mutableStateOf(granted()) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { hasPermission = granted() }
 
-    // Arriving has to be told precisely, and shown with a notification if the app isn't on screen
-    var goingTo by rememberSaveable { mutableStateOf<String?>(null) }
-    val askArrival = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-        hasPermission = granted()
-        val f = goingTo?.let(Catalogue::parse)
-        goingTo = null
-        if (f != null && ArrivalService.allowed(context)) ArrivalService.follow(context, f)
-        else if (f != null) Toast.makeText(context, R.string.arrival_needs_precise, Toast.LENGTH_LONG).show()
-    }
     val destination by ArrivalService.destination.collectAsStateWithLifecycle()
     val medicalInfo = remember { MedicalInfo.screen(context) != null }
-    fun arrival(f: Facility) {
-        if (f.key == ArrivalService.destination.value) return ArrivalService.stop(context)
-        goingTo = Catalogue.format(f)
+    /** Where one is about to go, while asking who the patient is; then, while asking for permissions, [TRIAL] too */
+    var asking by rememberSaveable { mutableStateOf<String?>(null) }
+    var goingTo by rememberSaveable { mutableStateOf<String?>(null) }
+    // Arriving has to be told precisely, and shown with a notification
+    val askArrival = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        hasPermission = granted()
+        val f = goingTo?.takeIf { it != TRIAL }?.let(Catalogue::parse)
+        if (!ArrivalService.allowed(context)) Toast.makeText(context, R.string.arrival_needs_precise, Toast.LENGTH_LONG).show()
+        else if (f != null) ArrivalService.follow(context, f)
+        else if (goingTo == TRIAL) ArrivalService.tryOut(context)
+        goingTo = null
+        f?.let(context::navigateTo)
+    }
+    fun askArrival(where: String) {
+        goingTo = where
         askArrival.launch(if (Build.VERSION.SDK_INT >= 33) LOCATION + Manifest.permission.POST_NOTIFICATIONS else LOCATION)
+    }
+    fun navigate(f: Facility) {
+        if (medicalInfo && f.placed && f.key != destination) asking = Catalogue.format(f) else context.navigateTo(f)
+    }
+    asking?.let { where ->
+        PatientDialog(
+            onYes = {
+                asking = null
+                askArrival(where)
+            },
+            onNo = {
+                asking = null
+                // It was for another emergency room
+                if (destination != null) ArrivalService.stop(context)
+                context.navigateTo(Catalogue.parse(where))
+            },
+            onDismiss = { asking = null },
+        )
     }
 
     // Position, live data and compass only while the app is actually seen
@@ -93,7 +123,7 @@ fun AppRoot(vm: AppViewModel) {
         onStopOrDispose { vm.stop() }
     }
     val query by vm.query.collectAsStateWithLifecycle()
-    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query, medicalInfo = medicalInfo, destination = destination)
+    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query, destination = destination)
     val heading by remember { Compass.headings(context) }.collectAsStateWithLifecycle(initialValue = null)
     val declination = remember(state.location?.latitude?.roundToInt(), state.location?.longitude?.roundToInt()) {
         state.location?.let(Compass::declination) ?: 0f
@@ -105,24 +135,35 @@ fun AppRoot(vm: AppViewModel) {
         when (s) {
             Screen.MAIN -> ListScreen(
                 state, hasPermission, heading?.let { it + declination }, list,
-                remember(vm) {
+                remember(vm, destination) {
                     ListActions(
                         onEmergency = { screen = Screen.EMERGENCY }, onSettings = { screen = Screen.SETTINGS }, onAskPermission = { ask.launch(LOCATION) },
                         onSort = vm::setSort, onFilter = vm::setFilter, onSaved = vm::setSaved, onQuery = vm::search,
                         onToggle = vm::toggle, onOpen = vm::open, onBookmark = vm::bookmark, onRefresh = vm::refresh, onFurther = vm::setFurther,
-                        onArrival = { arrival(it.facility) },
+                        onNavigate = { navigate(it.facility) }, onNoArrival = { ArrivalService.stop(context) },
                     )
                 },
             )
             Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN })
             Screen.SETTINGS -> SettingsScreen(
                 state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT },
-                onTryArrival = if (medicalInfo) ({ ArrivalService.tryOut(context) }) else null,
+                onTryArrival = if (medicalInfo) ({ askArrival(TRIAL) }) else null,
             )
             Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
         }
     }
 }
+
+/** Asked on the way out, when it's of use: only the patient's own phone has the right medical information. */
+@Composable
+internal fun PatientDialog(onYes: () -> Unit, onNo: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    icon = { Icon(Icons.Outlined.MedicalInformation, null) },
+    title = { Text(stringResource(R.string.patient_title)) },
+    text = { Text(stringResource(R.string.patient_text)) },
+    confirmButton = { Button(onClick = onYes) { Text(stringResource(R.string.patient_yes)) } },
+    dismissButton = { FilledTonalButton(onClick = onNo) { Text(stringResource(R.string.patient_no)) } },
+)
 
 /** Tells the model which cards are on screen, and when to keep still. */
 @OptIn(FlowPreview::class)

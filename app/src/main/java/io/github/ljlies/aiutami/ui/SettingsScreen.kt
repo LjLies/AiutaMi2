@@ -3,6 +3,7 @@
 
 package io.github.ljlies.aiutami.ui
 
+import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -28,20 +29,29 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import io.github.ljlies.aiutami.R
 import io.github.ljlies.aiutami.er.Balance
+import io.github.ljlies.aiutami.medical.ArrivalService
 
 @Composable
 fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, onTryArrival: (() -> Unit)? = null) {
+    val context = LocalContext.current
     var dialog by remember { mutableStateOf<String?>(null) }
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             Row2(stringResource(R.string.settings_worth), worthText(worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
-            onTryArrival?.let { Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it) }
+            onTryArrival?.let {
+                Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it)
+                if (Build.VERSION.SDK_INT >= 34 && !opensWhenLocked()) Row2(stringResource(R.string.settings_locked), stringResource(R.string.settings_locked_desc)) {
+                    context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none)
+                }
+            }
             Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
         }
@@ -56,6 +66,18 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
             AppCompatDelegate.setApplicationLocales(if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it))
         }
     }
+}
+
+/** Looked at again on coming back from the system's settings */
+@Composable
+private fun opensWhenLocked(): Boolean {
+    val context = LocalContext.current
+    var opens by remember { mutableStateOf(ArrivalService.opensWhenLocked(context)) }
+    LifecycleResumeEffect(Unit) {
+        opens = ArrivalService.opensWhenLocked(context)
+        onPauseOrDispose {}
+    }
+    return opens
 }
 
 @Composable

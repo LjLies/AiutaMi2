@@ -20,6 +20,7 @@ import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
+import io.github.ljlies.aiutami.medical.ArrivalActivity
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.channels.Channel
@@ -125,12 +126,24 @@ class ArrivalTest {
         arrive()
         val n: Notification = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
         assertNotNull(n.fullScreenIntent)
-        assertEquals("com.android.emergency", shadowOf(n.fullScreenIntent).savedIntent.component!!.packageName)
+        assertEquals(ArrivalActivity::class.java.name, shadowOf(n.fullScreenIntent).savedIntent.component!!.className)
         // Loud while speaking, then as it was
         assertEquals(audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), audio.getStreamVolume(AudioManager.STREAM_ALARM))
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
         assertEquals(1, audio.getStreamVolume(AudioManager.STREAM_ALARM))
         assertNull(ArrivalService.destination.value)
+
+        // Nobody tapped it: when the screen goes off there's a new one, which can open by itself
+        assertFalse(shadowOf(service.get()).isStoppedBySelf)
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.AGAIN_ID))
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertNotNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
+        assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
+
+        Robolectric.buildActivity(ArrivalActivity::class.java).setup()
+        assertEquals("com.android.emergency", shadowOf(app).nextStartedActivity.component!!.packageName)
+        shadowOf(Looper.getMainLooper()).idle()
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
     }
 
@@ -143,6 +156,17 @@ class ArrivalTest {
         service.destroy()
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(1, audio.getStreamVolume(AudioManager.STREAM_ALARM))
+    }
+
+    @Test
+    fun trial() {
+        installMedicalInfo()
+        val service = Robolectric.buildService(ArrivalService::class.java).create()
+        ArrivalService.tryOut(app)
+        service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
+        service.destroy()
     }
 
     @Test

@@ -33,6 +33,7 @@ import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
+import io.github.ljlies.aiutami.ui.ArrivalScreen
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
 import io.github.ljlies.aiutami.ui.SettingsScreen
@@ -112,9 +113,8 @@ class ScreenshotTest {
     fun nearbyItalianSmall() = shoot("nearby-it-small") { List(milan()) }
     @Test fun balance() = shoot("balance") { List(milan(Sort.BALANCE), heading = null) }
     @Test fun pediatric() = shoot("pediatric") { List(milan(filter = Filter(general = false, kinds = setOf(Kind.PEDIATRIC)))) }
-    @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
-    fun medicalInfo() = shoot("medical-info-it") { List(rome(0).copy(medicalInfo = true)) }
-    @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(medicalInfo = true, destination = it.entries[0].key) }) }
+    @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(destination = it.entries[0].key) }) }
+    @Test fun arrived() = shoot("arrived") { ArrivalScreen(RuntimeEnvironment.getApplication().resources, {}, {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }

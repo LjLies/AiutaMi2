@@ -46,6 +46,7 @@ import io.github.ljlies.aiutami.regions.Lombardia
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -193,16 +194,22 @@ class AppTest {
         run {
             waitFor("157%")
             compose.onNodeWithText("Policlinico Milano").performClick()
-            waitFor("Medical info on arrival")
-            compose.onNodeWithText("Medical info on arrival").performClick()
+            val go = compose.onNodeWithContentDescription("Navigate to Policlinico Milano")
+            go.performClick()
+            compose.onNodeWithText("No").performClick()
+            assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
+            assertNull(shadowOf(app).nextStartedService)
+
+            go.performClick()
+            compose.onNodeWithText("Yes, it's me").performClick()
             compose.waitForIdle()
             assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
+            assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
 
             compose.onNodeWithContentDescription("Settings").performClick()
             waitFor("Try the medical info on arrival")
             compose.onNodeWithText("Try the medical info on arrival").performClick()
             compose.waitForIdle()
-            assertEquals(name, shadowOf(app).nextStartedActivity.component)
             assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
         }
     }

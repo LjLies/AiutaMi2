@@ -11,7 +11,7 @@ import android.widget.Toast
 import io.github.ljlies.aiutami.R
 import io.github.ljlies.aiutami.er.Facility
 
-private fun Context.open(intent: Intent, otherwise: Int) = try {
+internal fun Context.open(intent: Intent, otherwise: Int) = try {
     startActivity(intent)
 } catch (e: ActivityNotFoundException) {
     Toast.makeText(this, otherwise, Toast.LENGTH_LONG).show()

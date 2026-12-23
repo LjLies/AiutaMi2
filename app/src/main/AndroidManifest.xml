@@ -53,6 +53,14 @@
             </intent-filter>
         </activity>
 
+        <!-- In a task of its own: it shows over the lock screen, and the rest of the app doesn't -->
+        <activity
+            android:name=".medical.ArrivalActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="" />
+
         <service
             android:name=".medical.ArrivalService"
             android:exported="false"

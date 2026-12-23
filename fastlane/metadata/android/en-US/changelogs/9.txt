@@ -1,0 +1,3 @@
+On setting off, the app asks if you're the patient, in place of the button in the card
+The medical info also opens when the screen goes off after arriving
+Settings leads to the permission to open it on a locked phone, if it's missing

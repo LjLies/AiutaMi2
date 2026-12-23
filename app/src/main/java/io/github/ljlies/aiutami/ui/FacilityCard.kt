@@ -94,9 +94,10 @@ fun FacilityCard(
     modifier: Modifier = Modifier,
     /** For a moment, to show that this is the one */
     highlighted: Boolean = false,
-    /** Whether the medical information will be shown on arrival here; null if this phone can't */
-    arrival: Boolean? = null,
-    onArrival: () -> Unit = {},
+    onNavigate: () -> Unit = {},
+    /** Whether the medical information will be shown on arrival here */
+    arrival: Boolean = false,
+    onNoArrival: () -> Unit = {},
     now: Instant = Instant.now(),
 ) {
     val colors = MaterialTheme.colorScheme
@@ -129,7 +130,7 @@ fun FacilityCard(
                         tint = if (e.bookmarked) colors.tertiary else colors.outline,
                     )
                 }
-                Arrow(e, heading, quiet)
+                Arrow(e, heading, quiet, onNavigate)
             }
             Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.aged(now)) }
@@ -141,19 +142,18 @@ fun FacilityCard(
                 if (!quiet) e.reading?.notices?.takeIf { !expanded }?.firstOrNull()?.let { Notice(it, maxLines = 1) }
             }
             if (!quiet) e.suggestion?.let { SuggestionRow(it) { onSuggestion(it.key) } }
-            AnimatedVisibility(expanded) { Details(e, arrival, onArrival, now) }
+            AnimatedVisibility(expanded) { Details(e, onNavigate, arrival, onNoArrival, now) }
         }
     }
 }
 
 /** Points at the place, turning with the phone, and opens a navigation app to go there. */
 @Composable
-private fun Arrow(e: Entry, heading: Float?, quiet: Boolean) {
-    val context = LocalContext.current
+private fun Arrow(e: Entry, heading: Float?, quiet: Boolean, onNavigate: () -> Unit) {
     val container = if (quiet) Color.Transparent else MaterialTheme.colorScheme.primaryContainer
     val content = if (quiet) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onPrimaryContainer
     FilledTonalIconButton(
-        onClick = { context.navigateTo(e.facility) }, modifier = Modifier.size(48.dp),
+        onClick = onNavigate, modifier = Modifier.size(48.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(container, content),
     ) {
         val description = stringResource(R.string.navigate_to, e.facility.name)
@@ -305,7 +305,7 @@ private fun Notice(text: String, maxLines: Int = Int.MAX_VALUE) {
 }
 
 @Composable
-private fun Details(e: Entry, arrival: Boolean?, onArrival: () -> Unit, now: Instant) {
+private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArrival: () -> Unit, now: Instant) {
     val context = LocalContext.current
     val r = e.reading
     val small = MaterialTheme.typography.bodySmall
@@ -326,7 +326,7 @@ private fun Details(e: Entry, arrival: Boolean?, onArrival: () -> Unit, now: Ins
         val f = e.facility
         val address = listOf(f.address, f.municipality).filter { it.isNotEmpty() }.joinToString(", ") + if (f.province.length == 2) " (${f.province})" else ""
         if (address.isNotBlank()) Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.navigate_to, f.name)) { context.navigateTo(f) }
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.navigate_to, f.name)) { onNavigate() }
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -334,7 +334,7 @@ private fun Details(e: Entry, arrival: Boolean?, onArrival: () -> Unit, now: Ins
             Spacer(Modifier.width(10.dp))
             Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
-        arrival?.let { MedicalInfoOnArrival(it, onArrival) }
+        if (arrival) MedicalInfoOnArrival(onNoArrival)
         Text(source(e, r, now), style = small, color = dim)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (f.phone.isNotEmpty()) FilledTonalButton(onClick = { context.dial(f.phone.substringBefore(';')) }) {
@@ -347,26 +347,17 @@ private fun Details(e: Entry, arrival: Boolean?, onArrival: () -> Unit, now: Ins
     }
 }
 
-/** For the patient, on their own phone: what it will do on getting there, and how to call it off. */
+/** What this phone will do on getting there, and how to call it off. */
 @Composable
-private fun MedicalInfoOnArrival(on: Boolean, onChange: () -> Unit) {
-    if (on) Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val colour = MaterialTheme.colorScheme.onSecondaryContainer
-        Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
-        Spacer(Modifier.width(10.dp))
-        Text(stringResource(R.string.arrival_on), Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
-        TextButton(onClick = onChange) { Text(stringResource(R.string.cancel)) }
-    } else Column {
-        FilledTonalButton(onClick = onChange) {
-            Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(18.dp))
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.arrival_off))
-        }
-        Text(stringResource(R.string.arrival_desc), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    }
+private fun MedicalInfoOnArrival(onCancel: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    val colour = MaterialTheme.colorScheme.onSecondaryContainer
+    Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
+    Spacer(Modifier.width(10.dp))
+    Text(stringResource(R.string.arrival_on), Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
+    TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
 }
 
 @Composable

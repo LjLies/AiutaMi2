@@ -111,8 +111,9 @@ class ListActions(
     val onRefresh: () -> Unit = {},
     /** Show further ones, or only the nearby ones again */
     val onFurther: (Boolean) -> Unit = {},
-    /** Show the medical information on arrival there, or no longer */
-    val onArrival: (Entry) -> Unit = {},
+    val onNavigate: (Entry) -> Unit = {},
+    /** No longer show the medical information on arrival */
+    val onNoArrival: () -> Unit = {},
 )
 
 private const val UNFOLDING_MS = 450L
@@ -219,7 +220,7 @@ fun ListScreen(
                         FacilityCard(
                             e, heading, e.key in state.expanded,
                             onToggle = { actions.onToggle(e.key) }, onBookmark = { actions.onBookmark(e) },
-                            arrival = if (state.medicalInfo && e.facility.placed) e.key == state.destination else null, onArrival = { actions.onArrival(e) },
+                            onNavigate = { actions.onNavigate(e) }, arrival = e.key == state.destination, onNoArrival = actions.onNoArrival,
                             onSuggestion = { key ->
                                 place(key)?.let { item ->
                                     cameFrom = e.key
