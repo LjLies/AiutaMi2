@@ -1,0 +1,3 @@
+On setting off, or calling 112 from the app, it asks if you're the patient (Settings can make it always or never): if so, at the emergency room a notification opens the phone's medical info, even if locked, and a voice says so
+The notification stays until you leave the hospital
+Settings has a way to fill in the info and to try it

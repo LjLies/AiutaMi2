@@ -1,3 +1,0 @@
-On setting off, the app asks if you're the patient (Settings can make it always or never): if so, on arrival a notification opens the phone's medical info, even if locked, and a voice says so
-It also works at another emergency room, if you end up there
-Settings has a way to fill in the info and to try it

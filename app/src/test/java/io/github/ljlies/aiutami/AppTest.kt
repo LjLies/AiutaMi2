@@ -226,6 +226,19 @@ class AppTest {
             assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
             assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
 
+            // An ambulance may go anywhere
+            compose.onNodeWithText("112 Emergency").performClick()
+            waitFor("Call 112")
+            compose.onNodeWithText("Call 112").performClick()
+            assertEquals(Intent.ACTION_DIAL, shadowOf(app).nextStartedActivity.action)
+            assertNull(shadowOf(app).nextStartedService)
+            compose.onNodeWithText("Yes, it's me").performClick()
+            compose.waitForIdle()
+            assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
+            assertNull(shadowOf(app).nextStartedActivity)
+            back()
+            waitFor(hasContentDescription("Settings"))
+
             compose.onNodeWithContentDescription("Settings").performClick()
             waitFor("Try the medical info on arrival")
             compose.onNodeWithText("Try the medical info on arrival").performClick()

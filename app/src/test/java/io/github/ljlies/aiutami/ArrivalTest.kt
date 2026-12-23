@@ -83,11 +83,11 @@ class ArrivalTest {
     }
 
     /** Metres north of the hospital, by seconds; true if it was reached within a second of the last one. */
-    private fun arrives(vararg way: Pair<Int, Double>, provider: String = LocationManager.GPS_PROVIDER, accuracy: Float = 10f): Boolean = runBlocking {
+    private fun arrives(vararg way: Pair<Int, Double>, to: Facility? = hospital, provider: String = LocationManager.GPS_PROVIDER, accuracy: Float = 10f): Boolean = runBlocking {
         val positions = Channel<Location>(Channel.UNLIMITED)
         val last = way.last().first
         for ((second, metres) in way) positions.send(at(metres, accuracy, age = (last - second) * 1000L).also { it.provider = provider })
-        withTimeoutOrNull(1_000) { Arrival(hospital, listOf(hospital, other), stay = 100, stand = 60_000).await(positions.receiveAsFlow()) } != null
+        withTimeoutOrNull(1_000) { Arrival(to, listOf(hospital, other), stay = if (way.size > 2 || to == null) 60_000 else 100).await(positions.receiveAsFlow()) } != null
     }
 
     @Test
@@ -101,9 +101,29 @@ class ArrivalTest {
 
     @Test
     fun anotherOne() {
-        assertTrue("standing still", arrives(0 to 5_010.0, 35 to 5_000.0, 60 to 5_005.0))
-        assertFalse("a single position", arrives(0 to 5_000.0))
-        assertFalse("in a queue of cars", arrives(0 to 4_850.0, 30 to 4_950.0, 60 to 5_050.0))
+        assertTrue("standing still", arrives(0 to 2_000.0, 10 to 5_010.0, 45 to 5_000.0, 70 to 5_005.0))
+        assertFalse("where one started from", arrives(0 to 5_010.0, 35 to 5_000.0, 60 to 5_005.0))
+        assertFalse("a single position", arrives(0 to 2_000.0, 5 to 2_100.0, 10 to 5_000.0))
+        assertFalse("in a queue of cars", arrives(0 to 2_000.0, 10 to 4_850.0, 40 to 4_950.0, 70 to 5_050.0))
+    }
+
+    /** After calling 112, with none chosen */
+    @Test
+    fun anyOfThem() {
+        assertTrue(arrives(0 to 2_000.0, 10 to 20.0, 45 to 30.0, 70 to 20.0, to = null))
+        assertFalse("next door to where one called", arrives(0 to 20.0, 35 to 30.0, 70 to 20.0, to = null))
+    }
+
+    @Test
+    fun leaving() {
+        fun leaves(vararg way: Pair<Double, Float>) = runBlocking {
+            val positions = Channel<Location>(Channel.UNLIMITED)
+            way.forEachIndexed { i, (metres, accuracy) -> positions.send(at(metres, accuracy, age = (way.size - i) * 900_000L)) }
+            withTimeoutOrNull(200) { Arrival.left(positions.receiveAsFlow(), hospital, from = 0) } != null
+        }
+        assertTrue(leaves(300.0 to 500f, 5_000.0 to 1_500f, 5_200.0 to 800f))
+        assertFalse("only once", leaves(300.0 to 500f, 5_000.0 to 1_500f, 200.0 to 50f, 5_000.0 to 500f))
+        assertFalse("too vague to tell", leaves(2_500.0 to 2_000f, 2_500.0 to 2_000f, 2_500.0 to 2_000f))
     }
 
     /** With GPS, a network position elsewhere doesn't call off an arrival. */
@@ -164,6 +184,7 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
         assertEquals(1, audio.getStreamVolume(AudioManager.STREAM_ALARM))
         assertNull(ArrivalService.destination.value)
+        assertTrue(ArrivalService.kept.value)
 
         // Nobody tapped it: when the screen goes off there's a new one, which can open by itself
         assertFalse(shadowOf(service.get()).isStoppedBySelf)
@@ -173,6 +194,14 @@ class ArrivalTest {
         assertNotNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
+        // Swiped away, it's back, but doesn't open by itself again
+        shadowOf(n.deleteIntent).savedIntent.let { service.get().onStartCommand(it, 0, 2) }
+        assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
+        assertNotNull(shadowOf(service.get()).lastForegroundNotification.contentIntent)
+        // Until it's removed from the app
+        ArrivalService.stop(app)
+        service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
+        assertFalse(ArrivalService.kept.value)
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
     }
 
@@ -183,7 +212,7 @@ class ArrivalTest {
         val service = follow()
         arrive()
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
-        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+        assertFalse(shadowOf(service.get()).isStoppedBySelf)
         val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
         assertEquals("com.android.emergency", shadowOf(n.contentIntent).savedIntent.component!!.packageName)
     }
@@ -197,7 +226,7 @@ class ArrivalTest {
         assertNotNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID).fullScreenIntent)
         // Shown already: nothing more when the screen goes off
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
-        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertNotNull("stays", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
     }
 
@@ -220,6 +249,7 @@ class ArrivalTest {
         service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
+        assertFalse("not at a hospital", ArrivalService.kept.value)
         service.destroy()
     }
 

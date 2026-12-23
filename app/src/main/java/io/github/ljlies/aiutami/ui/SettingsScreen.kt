@@ -63,7 +63,9 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
                     Row2(stringResource(R.string.settings_fill), stringResource(R.string.settings_fill_desc)) { context.open(editor, R.string.settings_locked_none) }
                 }
                 Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it.onTry)
-                if (Build.VERSION.SDK_INT >= 34 && !opensWhenLocked()) Row2(stringResource(R.string.settings_locked), stringResource(R.string.settings_locked_desc)) {
+                if (Build.VERSION.SDK_INT >= 34) Row2(
+                    stringResource(R.string.settings_locked), stringResource(if (opensWhenLocked()) R.string.settings_locked_on else R.string.settings_locked_desc),
+                ) {
                     context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none)
                 }
             }

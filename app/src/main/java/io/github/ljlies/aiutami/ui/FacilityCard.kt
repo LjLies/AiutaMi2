@@ -334,7 +334,7 @@ private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArri
             Spacer(Modifier.width(10.dp))
             Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
-        if (arrival) MedicalInfoOnArrival(onNoArrival)
+        if (arrival) MedicalInfoStrip(stringResource(R.string.arrival_on), stringResource(R.string.cancel), onNoArrival)
         Text(source(e, r, now), style = small, color = dim)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (f.phone.isNotEmpty()) FilledTonalButton(onClick = { context.dial(f.phone.substringBefore(';')) }) {
@@ -347,17 +347,17 @@ private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArri
     }
 }
 
-/** What this phone will do on getting there, and how to call it off. */
+/** What this phone does, or will do on arrival, and how to call it off. */
 @Composable
-private fun MedicalInfoOnArrival(onCancel: () -> Unit) = Row(
+internal fun MedicalInfoStrip(text: String, cancel: String, onCancel: () -> Unit) = Row(
     Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
     verticalAlignment = Alignment.CenterVertically,
 ) {
     val colour = MaterialTheme.colorScheme.onSecondaryContainer
     Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
     Spacer(Modifier.width(10.dp))
-    Text(stringResource(R.string.arrival_on), Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
-    TextButton(onClick = onCancel) { Text(stringResource(R.string.cancel)) }
+    Text(text, Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
+    TextButton(onClick = onCancel) { Text(cancel) }
 }
 
 @Composable
