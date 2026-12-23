@@ -96,7 +96,21 @@ class ArrivalTest {
         assertFalse("driving past", arrives(0 to 2_000.0, 10 to 100.0, 30 to 900.0))
         assertFalse(arrives(0 to 2_000.0))
         assertFalse("vague", arrives(0 to 0.0, accuracy = 800f))
-        assertFalse("old", arrives(0 to 100.0, 600 to 250.0))
+        assertFalse("old", arrives(0 to 100.0, 900 to 250.0))
+        assertTrue("already there", arrives(0 to 100.0, 500 to 250.0))
+    }
+
+    /** Already there, with a last position of some time ago */
+    @Test
+    fun networkAfterGps() = runBlocking {
+        fun arrives(age: Long) = runBlocking {
+            val positions = Channel<Location>(Channel.UNLIMITED)
+            positions.send(at(50.0, age = age))
+            positions.send(at(3_000.0).also { it.provider = LocationManager.NETWORK_PROVIDER })
+            withTimeoutOrNull(1_000) { Arrival(hospital, emptyList(), stay = 100).await(positions.receiveAsFlow()) } != null
+        }
+        assertTrue(arrives(110_000))
+        assertFalse("elsewhere by now", arrives(500_000))
     }
 
     @Test
@@ -194,6 +208,12 @@ class ArrivalTest {
         assertNotNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
+        // Later on it's only updated, or Android may hide it from the lock screen once seen
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+        assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
+        assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
+
         // Swiped away, it's back, but doesn't open by itself again
         shadowOf(n.deleteIntent).savedIntent.let { service.get().onStartCommand(it, 0, 2) }
         assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
@@ -205,7 +225,7 @@ class ArrivalTest {
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
     }
 
-    /** Without that permission, there's still the notification to tap, and nothing to wait for. */
+    /** Without that permission, there's still the notification to tap, posted again when the screen goes off. */
     @Test
     fun arrivalWithoutFullScreen() {
         installMedicalInfo()
@@ -215,6 +235,12 @@ class ArrivalTest {
         assertFalse(shadowOf(service.get()).isStoppedBySelf)
         val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
         assertEquals("com.android.emergency", shadowOf(n.contentIntent).savedIntent.component!!.packageName)
+        repeat(2) {
+            notifications.cancel(ArrivalService.ARRIVED_ID)
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+            assertNotNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        }
     }
 
     @Test
@@ -250,6 +276,9 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertFalse("not at a hospital", ArrivalService.kept.value)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(4))
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
         service.destroy()
     }
 

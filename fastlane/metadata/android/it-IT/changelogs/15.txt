@@ -1,0 +1,3 @@
+Al pronto soccorso, i dati medici restano sulla schermata di blocco anche dopo aver aperto le notifiche
+L'arrivo funziona anche se scegli l'ospedale quando sei già lì
+I due pulsanti dei siti di un ospedale sono sulla stessa riga

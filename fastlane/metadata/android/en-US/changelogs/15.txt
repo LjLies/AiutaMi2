@@ -1,0 +1,3 @@
+At the emergency room, the medical info stays on the lock screen also after the notifications have been opened
+Arrival also works if you choose the hospital when already there
+A hospital's two website buttons are on one line
