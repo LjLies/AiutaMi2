@@ -100,15 +100,26 @@ data class Reading(
     val leaving: Int? = null,
     /** When this was received, for the services that give no time */
     val received: Instant? = null,
+    /** How many are usually waiting there at this time of the week, if the service says so */
+    val usual: Int? = null,
+    /** Who passed the service's data on, if it didn't come from there directly */
+    val via: String? = null,
+    /** [Region.aging][io.github.ljlies.aiutami.regions.Region.aging] */
+    val aging: Long = AGING,
 ) {
     val waiting: Int? get() = counts.mapNotNull { it.waiting }.takeIf { it.isNotEmpty() }?.sum()
     val total: Int? get() = counts.mapNotNull { it.total }.takeIf { it.isNotEmpty() }?.sum()?.plus(leaving ?: 0)
 
     fun age(now: Instant): Duration? = (at ?: received)?.let { Duration.between(it, now) }
 
-    /** Old enough to say so: some services only update every hour. */
-    fun aged(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofMinutes(90) }
+    /** Old enough to say so. */
+    fun aged(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofMinutes(aging) }
 
     /** Too old to compare with others: the hospital has stopped sending its data. */
-    fun stale(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofHours(3) }
+    fun stale(now: Instant = Instant.now()) = age(now).let { it != null && it > Duration.ofMinutes(2 * aging) }
+
+    companion object {
+        /** Some services only update every hour */
+        const val AGING = 90L
+    }
 }

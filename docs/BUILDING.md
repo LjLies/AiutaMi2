@@ -10,7 +10,7 @@ The build requires JDK 17+ and the Android SDK with platform 37.2 (`platforms;an
 ./gradlew testDebugUnitTest
 ```
 
-For live data in Lombardy the build needs credentials: see [REGIONS.md](REGIONS.md).
+For Lombardy's own crowding index the build needs credentials: see [REGIONS.md](REGIONS.md).
 
 Render the screens to PNG files:
 

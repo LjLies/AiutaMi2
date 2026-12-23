@@ -1,0 +1,69 @@
+{
+ "regione": "campania-caserta",
+ "rilevato_il": "2026-12-22T23:50:00Z",
+ "kpi": {
+  "presidi": 1,
+  "con_attesa": 0,
+  "attesa_totale": 0,
+  "attesa_bassa": 0,
+  "in_visita_totale": 65,
+  "per_codice": {
+   "rosso": 0,
+   "arancione": 0,
+   "giallo": 0,
+   "verde": 0,
+   "bianco": 0
+  },
+  "stale": 0
+ },
+ "presidi": [
+  {
+   "id": 343,
+   "slug": "343-pronto-soccorso-di-caserta",
+   "nome": "Pronto Soccorso di Caserta",
+   "nome_breve": "Caserta",
+   "indirizzo": null,
+   "comune": "Caserta",
+   "provincia": "CE",
+   "azienda": "Azienda Ospedaliera Sant'Anna e San Sebastiano",
+   "azienda_codice": null,
+   "lat": null,
+   "lng": null,
+   "servizi": {},
+   "attesa": {
+    "rosso": null,
+    "arancione": null,
+    "giallo": null,
+    "verde": null,
+    "bianco": null
+   },
+   "in_visita": {
+    "rosso": 4,
+    "arancione": 12,
+    "giallo": 26,
+    "verde": 16,
+    "bianco": 7
+   },
+   "attesa_totale": null,
+   "attesa_bassa": null,
+   "in_visita_totale": 65,
+   "attesa_minuti": null,
+   "osservazione_totale": null,
+   "presenti_totali": null,
+   "in_attesa_ricovero": null,
+   "rilevato_il": "2026-12-22T23:50:00Z",
+   "aggiornato_fonte": "2026-12-22T23:54:08Z",
+   "stale": false,
+   "ha_dati": true,
+   "tipico_ora_tutti": null,
+   "tipico_ora_bassa": null,
+   "attesa_media_24h": {
+    "rosso": null,
+    "arancione": null,
+    "giallo": null,
+    "verde": null,
+    "bianco": null
+   }
+  }
+ ]
+}

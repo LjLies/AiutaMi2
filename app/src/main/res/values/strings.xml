@@ -68,6 +68,7 @@
     <string name="crowding_estimated">Crowding estimated by the app from the number of people, without knowing how many staff and beds there are.</string>
     <string name="source_live">Source: %1$s, %2$s</string>
     <string name="source_service">Source: %1$s</string>
+    <string name="source_via">%1$s, through %2$s</string>
     <string name="source_osm">From OpenStreetMap: call to check that the emergency room is open.</string>
     <string name="open_website">Service\'s website</string>
     <string name="settings_worth">How far to go for less crowding</string>
@@ -80,13 +81,13 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_summary">The emergency rooms around you, how crowded they are and which way to go.</string>
     <string name="about_crowding_title">Crowding</string>
-    <string name="about_crowding" formatted="false">The percentage goes with the bar: 100% is an overcrowded emergency room, and there can be more. Regions measure crowding in different ways, or only publish how many people there are. The app puts them on one scale, that of the NEDOCS index, where 200 is 100%. Up to 25% is not crowded, up to 70% crowded, up to 100% very crowded, then extremely crowded. (Lombardy\'s own app says extremely crowded from 70%.) An open card also has the service\'s own figure. Where there\'s no index, the app estimates it from the number of people and marks it with ≈: compared with Lombardy\'s index, the estimate gives the right level 7 times in 10.</string>
+    <string name="about_crowding" formatted="false">The percentage goes with the bar: 100% is an overcrowded emergency room, and there can be more. Regions measure crowding in different ways, or only publish how many people there are. The app puts them on one scale, that of the NEDOCS index, where 200 is 100%. Up to 25% is not crowded, up to 70% crowded, up to 100% very crowded, then extremely crowded. (Lombardy\'s own app says extremely crowded from 70%.) An open card also has the service\'s own figure. Where there\'s no index, the app estimates it from the number of people and marks it with ≈: compared with Lombardy\'s index, the estimate gives the right level 6 or 7 times in 10.</string>
     <string name="about_live_title">Live data</string>
-    <string name="about_live">Published by the services below, on websites and systems that aren\'t always meant for other apps: they can be late, wrong, or stop working.</string>
+    <string name="about_live">Published by the services below, on websites and systems that aren\'t always meant for other apps: they can be late, wrong, or stop working. Some come through prontosoccorsi.it, an independent site that collects them; so do Lombardy\'s when the region\'s own service doesn\'t answer.</string>
     <string name="about_data_title">List of emergency rooms</string>
     <string name="about_data">Kept in the app, from the services above and, elsewhere, from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright). Some may be missing, closed or not have an emergency room at all.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI). The navigation app you open gets the emergency room\'s position.</string>
+    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI), and some from prontosoccorsi.it instead of the health service. The navigation app you open gets the emergency room\'s position.</string>
     <string name="about_independent_title">Independent project</string>
     <string name="about_independent">AiutaMi isn\'t affiliated with, endorsed by or connected to any region, health service or hospital.</string>
     <string name="about_license_title">Licence</string>
@@ -123,6 +124,10 @@
     <plurals name="people">
         <item quantity="one">%1$d there</item>
         <item quantity="other">%1$d there</item>
+    </plurals>
+    <plurals name="usual">
+        <item quantity="one">Usually at this time: %1$d waiting</item>
+        <item quantity="other">Usually at this time: %1$d waiting</item>
     </plurals>
     <plurals name="leaving">
         <item quantity="one">%1$d more person seen, waiting for a bed or a transfer</item>

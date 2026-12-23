@@ -20,6 +20,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.ljlies.aiutami.BuildConfig
 import io.github.ljlies.aiutami.R
+import io.github.ljlies.aiutami.regions.ProntoSoccorsi
 import io.github.ljlies.aiutami.regions.Regions
 
 @Composable
@@ -36,7 +37,7 @@ fun AboutScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.about_summary))
             }
             Section(stringResource(R.string.about_crowding_title), stringResource(R.string.about_crowding))
-            Section(stringResource(R.string.about_live_title), stringResource(R.string.about_live) + "\n" + Regions.all.joinToString("\n") { "• " + it.publisher })
+            Section(stringResource(R.string.about_live_title), stringResource(R.string.about_live) + "\n" + Regions.all.joinToString("\n") { "• " + it.publisher + if (it is ProntoSoccorsi.Area) " (${ProntoSoccorsi.NAME})" else "" })
             Section(stringResource(R.string.about_data_title), stringResource(R.string.about_data))
             Section(stringResource(R.string.about_privacy_title), stringResource(R.string.about_privacy))
             Section(stringResource(R.string.about_independent_title), stringResource(R.string.about_independent))

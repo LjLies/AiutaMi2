@@ -10,10 +10,10 @@
 <li>Bookmarks, and a search over all of Italy by hospital or town.</li>
 </ul>
 
-<b>Live data</b> covers Lombardy, Lazio, Veneto, Liguria, Trentino, South Tyrol, Aosta Valley, the provinces of Bologna and Ferrara, Romagna, most of Tuscany (not Careggi and Meyer in Florence, nor the north-west), the provinces of Palermo and Trapani, and the Fatebenefratelli hospitals of Naples and Benevento. Elsewhere the app only shows where emergency rooms are, from OpenStreetMap; that list works offline, and may have mistakes.
+<b>Live data</b> covers Lombardy, Lazio, Veneto, Friuli Venezia Giulia, Liguria, Trentino, South Tyrol, Aosta Valley, Vercelli and Borgosesia, the provinces of Bologna and Ferrara, Romagna, most of Tuscany (not Careggi and Meyer in Florence, nor the north-west), the provinces of Palermo and Trapani, the hospital of Caserta and the Fatebenefratelli ones of Naples and Benevento, and some hospitals in the province of Cosenza. Elsewhere the app only shows where emergency rooms are, from OpenStreetMap; that list works offline, and may have mistakes.
 
 Crowding is a rough guide: regions measure it differently, and where they only publish the number of people the app estimates it, and says so. Patients are seen by urgency, so it doesn't tell how long you would wait. The data comes from the health services' websites and systems, which aren't all meant for other apps, so it can be late or stop working.
 
-Your location stays on the phone. The live services are asked for a whole region or province, and in Lombardy also for each emergency room you see in the list. Lazio's data comes from Microsoft's servers (Power BI).
+Your location stays on the phone. The live services are asked for a whole region or province, and in Lombardy also for each emergency room you see in the list. Lazio's data comes from Microsoft's servers (Power BI). For some areas, and for Lombardy when its service can't be used, the app asks prontosoccorsi.it, an independent site that collects the health services' figures.
 
 AiutaMi isn't affiliated with any region, health service or hospital.

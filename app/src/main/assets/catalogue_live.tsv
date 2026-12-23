@@ -21,12 +21,37 @@ bologna:6	Ospedale di Bentivoglio	GENERAL	44.63425	11.41509	Via Marconi, 35	Bent
 bologna:7	Ospedale Maggiore, pronto soccorso ostetrico	OBSTETRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO		
 bologna:8	Ospedale di San Giovanni in Persiceto	GENERAL	44.63242	11.19499	Via Enzo Palma, 1	San Giovanni in Persiceto	BO		
 bologna:9	Ospedale di Loiano	GENERAL	44.26708	11.32512	Via Roma, 8	Loiano	BO		
+caserta:343	Ospedale Sant'Anna e San Sebastiano	GENERAL	41.08623	14.33502		Caserta	CE		osm:n5254646845
+cosenza:138	Ospedale Beato Angelo	GENERAL	39.49152	16.38935		Acri	CS		osm:w265588643
+cosenza:139	Ospedale di Cariati	GENERAL	39.48974	16.95835		Cariati	CS		osm:w783629413
+cosenza:140	Ospedale Ferrari	GENERAL	39.81798	16.21137		Castrovillari	CS		osm:w783649912
+cosenza:141	Ospedale Giovanni Iannelli	GENERAL	39.53110	15.91759		Cetraro	CS		osm:n12006361239
+cosenza:142	Ospedale Guido Compagna	GENERAL	39.59105	16.52085		Corigliano-Rossano	CS		osm:w824232032
+cosenza:143	Ospedale San Francesco di Paola	GENERAL	39.35410	16.04043		Paola	CS		osm:w301389106
+cosenza:145	Ospedale Nicola Giannettasio	GENERAL	39.59679	16.63799	Via Ippocrate	Corigliano-Rossano	CS		osm:w295138561
+cosenza:146	Ospedale di San Giovanni in Fiore	GENERAL	39.25084	16.69747		San Giovanni in Fiore	CS		osm:w175797545
+cosenza:147	Ospedale di Trebisacce	GENERAL	39.87364	16.53574		Trebisacce	CS		osm:w278018645
 fatebenefratelli:benevento	Ospedale Sacro Cuore di Gesù Fatebenefratelli	GENERAL	41.13608	14.77361	Viale Principe di Napoli 14a	Benevento	BN		osm:w272307466
 fatebenefratelli:napoli	Ospedale Buon Consiglio Fatebenefratelli	GENERAL	40.81541	14.19956	Via Alessandro Manzoni 220	Napoli	NA	+39 081 598 18 09	osm:w421648129
 ferrara:argenta	Ospedale Civile Mazzolani-Vandini	GENERAL	44.61218	11.83538		Argenta	FE		osm:w1203782129
 ferrara:cento	Santissima Annunziata	GENERAL	44.72386	11.29005	Via Giovanni Vicini 2	Cento	FE	+39 051 6838111	osm:w176487926
 ferrara:cona	Ospedale di Cona (Arcispedale Sant'Anna)	GENERAL	44.80018	11.69849		Ferrara	FE		osm:w363791164
 ferrara:delta	Ospedale del Delta	GENERAL	44.77490	12.12243		Lagosanto	FE	+39 0533 723111	osm:w1265932858
+friuli:114	Istituto Burlo Garofolo	PEDIATRIC	45.63576	13.78499		Trieste	TS		osm:n9767109865
+friuli:115	Ospedale di Cattinara	GENERAL	45.63344	13.82596	Strada di Fiume 447	Trieste	TS		osm:w732678830
+friuli:116	Ospedale San Giovanni di Dio	GENERAL	45.93573	13.60493	Via Fatebenefratelli 34	Gorizia	GO		osm:w133278661
+friuli:117	Ospedale di Latisana	GENERAL	45.76960	13.00180	Via Sabbionera 45	Latisana	UD		osm:n5016251727
+friuli:118	Ospedale Maggiore	GENERAL	45.64950	13.78207	Piazza dell'Ospitale 1	Trieste	TS		osm:w629275393
+friuli:119	Ospedale San Polo	GENERAL	45.81550	13.51982	Via Luigi Galvani 1	Monfalcone	GO		osm:n2929114188
+friuli:120	Ospedale di Palmanova	GENERAL	45.90834	13.33659		Palmanova	UD		osm:w907493048
+friuli:121	Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico	PEDIATRIC	45.96819	12.65392	Via Montereale 24	Pordenone	PN		osm:n5016319930
+friuli:122	Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico	PEDIATRIC	46.07874	13.22809		Udine	UD		osm:w110525946
+friuli:123	Ospedale Santa Maria degli Angeli	GENERAL	45.97088	12.65249	Via Montereale 24	Pordenone	PN		osm:n5016315991
+friuli:124	Ospedale di San Daniele	GENERAL	46.15481	13.00895	Viale Trento Trieste 33	San Daniele del Friuli	UD		osm:n5016295390
+friuli:125	Ospedale Santa Maria dei Battuti	GENERAL	45.91159	12.85557	Via Savorgnano 2	San Vito al Tagliamento	PN		osm:w192212386
+friuli:126	Ospedale San Giovanni dei Battuti	GENERAL	46.11181	12.89055	Via Raffaello Sanzio 1	Spilimbergo	PN	+390427595595	osm:w374962267
+friuli:127	Ospedale Sant'Antonio Abate	GENERAL	46.40590	13.00610		Tolmezzo	UD		osm:w837936481
+friuli:128	Ospedale Santa Maria della Misericordia	GENERAL	46.07729	13.22893	Piazzale Santa Maria della Misericordia 1	Udine	UD		osm:n4558831428
 lazio:00200	Ospedale Civile di Acquapendente	GENERAL	42.74593	11.86487	Via Cesare Battisti 68a	Acquapendente	VT		osm:n5220500591
 lazio:00300	Ospedale Andosilla	GENERAL	42.28955	12.41813	Via Vincenzo Ferretti 169	Civita Castellana	VT		
 lazio:00700	Ospedale Civile di Tarquinia	GENERAL	42.25037	11.75922	Viale Igea 68	Tarquinia	VT		
@@ -149,7 +174,7 @@ lombardia:33696624	Ospedale di Broni e Stradella	GENERAL	45.07760	9.28548	Via Ca
 lombardia:33696802	Ospedale Maggiore Crema	GENERAL	45.35453	9.68108	Via Macalle, 12	Crema	CR		
 lombardia:33696961	Istituto Clinico S.Rocco Ome	GENERAL	45.61531	10.11219	Via Dei Sabbioni, 24	Ome	BS		
 lombardia:33697226	Ist. Clinico Città di Brescia	GENERAL	45.55380	10.22777	Via Bartolomeo Gualla, 15	Brescia	BS		
-lombardia:33697437	Ist. Clinico S. Anna Brescia	GENERAL	45.55383	10.22774	Via Del Franzone, 31	Brescia	BS		
+lombardia:33697437	Ist. Clinico S. Anna Brescia	GENERAL	45.55389	10.18022	Via Del Franzone, 31	Brescia	BS		osm:n6089499834
 lombardia:33697583	Policlinico Ponte San Pietro	GENERAL	45.69804	9.57525	Via Carlo Forlanini, 15	Ponte San Pietro	BG		
 lombardia:33699841	Ospedale Maggiore Lodi	GENERAL	45.31543	9.51004	Viale Savoia, 1	Lodi	LO		
 lombardia:33700075	Ospedale Civico Codogno	GENERAL	45.15975	9.71168	Viale Guglielmo Marconi, 1	Codogno	LO		
@@ -330,3 +355,5 @@ veneto:Punto Primo Intervento Caorle	Punto Primo Intervento Caorle	FIRST_AID	45.
 veneto:Punto Primo Intervento Cavallino	Punto Primo Intervento Cavallino	FIRST_AID	45.45391	12.45276	Via Concordia, 33	Cavallino-Treporti	VE		
 veneto:Punto Primo Intervento Lonigo	Punto Primo Intervento Lonigo	FIRST_AID	45.38430	11.39282	Via Sisana	Lonigo	VI		
 veneto:Punto Primo Intervento Malcesine	Punto Primo Intervento Malcesine	FIRST_AID	45.75078	10.79848	Via Gardesana, 37	Malcesine	VR		
+vercelli:346	Ospedale Santi Pietro e Paolo	GENERAL	45.71241	8.26110		Borgosesia	VC	+39 0163 426111	osm:r14568054
+vercelli:347	Ospedale Sant'Andrea	GENERAL	45.31779	8.41494		Vercelli	VC		osm:w85774753

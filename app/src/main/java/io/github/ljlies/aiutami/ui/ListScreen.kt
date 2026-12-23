@@ -63,6 +63,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -130,6 +131,21 @@ fun ListScreen(
     val scope = rememberCoroutineScope()
     var jump by remember { mutableStateOf<Job?>(null) }
     var pointedOut by remember { mutableStateOf<String?>(null) }
+    /** The card whose suggestion was followed: going back leads there */
+    var cameFrom by rememberSaveable(state.saved, searching, state.sort, state.filter) { mutableStateOf<String?>(null) }
+    val warned = isReady(state, hasPermission) && state.silent.isNotEmpty()
+    fun place(key: String?) = state.entries.indexOfFirst { it.key == key }.takeIf { it >= 0 }?.plus(if (warned) 1 else 0)
+    BackHandler(place(cameFrom) != null) {
+        val origin = cameFrom
+        cameFrom = null
+        jump?.cancel()
+        jump = scope.launch {
+            pointedOut = origin
+            place(origin)?.let { listState.animateScrollToItem(it) }
+            delay(POINTED_OUT_MS)
+            pointedOut = null
+        }
+    }
     val controls = rememberTopAppBarState()
     val behavior = TopAppBarDefaults.enterAlwaysScrollBehavior(controls, canScroll = {
         controls.heightOffset < 0 || listState.canScrollForward || listState.canScrollBackward
@@ -150,8 +166,7 @@ fun ListScreen(
         ) {
             if (!searching) Collapsing(controls) { Controls(state, actions) }
             PullToRefreshBox(state.refreshing, actions.onRefresh, Modifier.weight(1f).fillMaxWidth()) {
-                val ready = state.ready && (state.saved || searching || hasPermission && state.location != null)
-                val warned = ready && state.silent.isNotEmpty()
+                val ready = isReady(state, hasPermission)
                 LazyColumn(
                     Modifier.fillMaxSize(), state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp + padding.calculateBottomPadding()),
@@ -186,9 +201,8 @@ fun ListScreen(
                             e, heading, e.key in state.expanded,
                             onToggle = { actions.onToggle(e.key) }, onBookmark = { actions.onBookmark(e) },
                             onSuggestion = { key ->
-                                val i = state.entries.indexOfFirst { it.key == key }
-                                if (i >= 0) {
-                                    val item = i + if (warned) 1 else 0
+                                place(key)?.let { item ->
+                                    cameFrom = e.key
                                     actions.onOpen(key)
                                     jump?.cancel()
                                     jump = scope.launch {
@@ -220,6 +234,9 @@ fun ListScreen(
         }
     }
 }
+
+/** Whether there's what it takes to show a list. */
+private fun isReady(s: ListState, hasPermission: Boolean) = s.ready && (s.saved || s.query != null || hasPermission && s.location != null)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

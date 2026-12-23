@@ -12,20 +12,25 @@ import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Liguria
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lombardia
+import io.github.ljlies.aiutami.regions.LombardiaBackup
 import io.github.ljlies.aiutami.regions.Bologna
 import io.github.ljlies.aiutami.regions.Fatebenefratelli
 import io.github.ljlies.aiutami.regions.Ferrara
 import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.PalermoTrapani
+import io.github.ljlies.aiutami.regions.ProntoSoccorsi
 import io.github.ljlies.aiutami.regions.Romagna
 import io.github.ljlies.aiutami.regions.ToscanaCentro
 import io.github.ljlies.aiutami.regions.ValleDAosta
 import io.github.ljlies.aiutami.regions.ToscanaSudEst
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.regions.Veneto
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -38,6 +43,12 @@ fun fixture(name: String): String = object {}.javaClass.classLoader!!.getResourc
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RegionsTest {
+    @Before
+    fun setUp() { Lombardia.client = "test" }
+
+    @After
+    fun tearDown() { Lombardia.client = BuildConfig.LOMBARDY_CLIENT }
+
     private fun List<Live>.at(key: String) = first { it.facility.key == key }
     private fun waiting(r: Reading) = r.counts.map { it.waiting }
     private fun treated(r: Reading) = r.counts.map { it.treated }
@@ -88,6 +99,72 @@ class RegionsTest {
         assertEquals(6, Lombardia.fetch(emptyList(), http).size)
         // (The first may have been obtained by another test)
         assertEquals(listOf("lista-pronto-soccorso", "token", "lista-pronto-soccorso"), asked.takeLast(3))
+    }
+
+    /** Another site's figures, while the region's own service is down. */
+    @Test
+    fun lombardyFallsBack() {
+        Lombardia.pausedUntil = 0
+        val asked = mutableListOf<String>()
+        var backup = fixture("prontosoccorsi_lombardia.json")
+        val http = Http { q ->
+            asked += q.url
+            if ("prontosoccorsi.it" in q.url) backup else throw HttpError(503)
+        }
+        try {
+            val all = Lombardia.fetch(emptyList(), http)
+            // The same key as from the region, so the same card and bookmark
+            val policlinico = all.at("lombardia:156301").reading
+            assertEquals("prontosoccorsi.it", policlinico.via)
+            assertTrue(policlinico.crowding!!.estimated)
+            assertEquals(listOf("red", "orange", "azure", "green", "white"), policlinico.counts.map { it.code.id })
+            assertNull(all.at("lombardia:33697437").facility.lat)
+            // The region's isn't waited for again at once
+            asked.clear()
+            Lombardia.fetch(emptyList(), http)
+            assertEquals(1, asked.size)
+            // Nor ever, by a build without its credentials
+            Lombardia.pausedUntil = 0
+            Lombardia.client = ""
+            asked.clear()
+            Lombardia.fetch(emptyList(), http)
+            assertEquals(1, asked.size)
+            Lombardia.client = "test"
+            // Without a backup either, it's a failure, and the region's is tried the next time
+            Lombardia.pausedUntil = 0
+            backup = "{}"
+            assertThrows(HttpError::class.java) { Lombardia.fetch(emptyList(), http) }
+            assertEquals(0, Lombardia.pausedUntil)
+        } finally {
+            Lombardia.pausedUntil = 0
+        }
+    }
+
+    /** The region's service has this one where another hospital is. */
+    @Test
+    fun lombardyMisplaced() {
+        val json = """{"output":[{"id":"33697437","nome":"Ist. Clinico S. Anna Brescia PS Generale","lat":"45.55383","lon":"10.22774","indAff":"90"}]}"""
+        assertNull(Lombardia.parseList(json).single().facility.lat)
+    }
+
+    @Test
+    fun prontoSoccorsi() {
+        val friuli = ProntoSoccorsi.areas.first { it.id == "friuli" }
+        val all = friuli.parse(fixture("prontosoccorsi_friuli-venezia-giulia.json"))
+        assertEquals(15, all.size)
+        val cattinara = all.at("friuli:115").reading
+        assertEquals(listOf(0, 6, 18, 4, 0), waiting(cattinara))
+        assertEquals(listOf(0, 28, 26, 1, 0), treated(cattinara))
+        assertEquals(20, cattinara.usual)
+        assertEquals(Instant.parse("2026-12-22T23:50:20Z"), cattinara.at)
+        assertTrue(cattinara.crowding!!.estimated)
+        // Specialised, though its name doesn't say it: no estimate
+        assertNull(all.at("friuli:114").reading.crowding)
+        // Only those in care are known
+        val caserta = ProntoSoccorsi.areas.first { it.id == "caserta" }.parse(fixture("prontosoccorsi_campania-caserta.json")).single().reading
+        assertNull(caserta.waiting)
+        assertEquals(65, caserta.total)
+        assertNull(caserta.usual)
     }
 
     @Test
@@ -254,7 +331,7 @@ class RegionsTest {
         val page = "<html><body>Sito in manutenzione</body></html>"
         for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Lazio::parse, Bologna::parse, Romagna::parse, Ferrara::parse,
             ToscanaCentro::parse, ValleDAosta::parse, PalermoTrapani::parse, { Fatebenefratelli.fetch(listOf(Facility("fatebenefratelli:napoli"))) { page } },
-            { Veneto.fetch(emptyList()) { page } })) {
+            { Veneto.fetch(emptyList()) { page } }, LombardiaBackup::parse, ProntoSoccorsi.areas[0]::parse)) {
             try {
                 parse(page)
             } catch (e: Exception) {

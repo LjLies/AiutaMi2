@@ -26,6 +26,7 @@ import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
+import io.github.ljlies.aiutami.regions.ProntoSoccorsi
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
@@ -119,6 +120,10 @@ class ScreenshotTest {
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun romeItalian() = shoot("rome-it") { List(rome()) }
+    /** Through another site: Udine */
+    @Test fun friuliOpen() = shoot("friuli-open") {
+        List(state(46.0637, 13.2360, ProntoSoccorsi.areas.first { it.id == "friuli" }.parse(fixture("prontosoccorsi_friuli-venezia-giulia.json")), expanded = 0))
+    }
     @Test fun outdated() = shoot("outdated") { List(old(milan())) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h1500dp-xhdpi")
     fun emergencyItalian() = shoot("emergency-it") { EmergencyScreen {} }

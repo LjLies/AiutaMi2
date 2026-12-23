@@ -22,6 +22,7 @@ object Liguria : Region {
     override val id = "liguria"
     override val publisher = "Regione Liguria"
     override val website = "https://pslive.regione.liguria.it/"
+    override val aging = 45L
 
     private val CODES = mapOf("Ros" to NationalTriage.RED, "Ara" to NationalTriage.ORANGE, "Azz" to NationalTriage.AZURE,
         "Ver" to NationalTriage.GREEN, "Bia" to NationalTriage.WHITE)

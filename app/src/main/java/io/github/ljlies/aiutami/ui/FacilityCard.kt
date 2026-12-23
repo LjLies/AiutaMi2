@@ -309,6 +309,7 @@ private fun Details(e: Entry, now: Instant) {
         if (r != null && r.counts.isNotEmpty()) CountTable(r.counts)
         else if (r != null && e.service == Service.LOADING) Text(stringResource(R.string.live_loading), style = small, color = dim)
         r?.leaving?.takeIf { it > 0 }?.let { Text(pluralStringResource(R.plurals.leaving, it, it), style = small, color = dim) }
+        r?.usual?.takeIf { !r.stale(now) }?.let { Text(pluralStringResource(R.plurals.usual, it, it), style = small, color = dim) }
         r?.crowding?.let { c ->
             Text(
                 if (c.estimated) stringResource(R.string.crowding_estimated) else stringResource(R.string.crowding_reported, c.reported!!, e.publisher.orEmpty()),
@@ -341,8 +342,10 @@ private fun Details(e: Entry, now: Instant) {
 @Composable
 private fun source(e: Entry, r: Reading?, now: Instant): String = when {
     e.publisher == null -> stringResource(R.string.source_osm)
-    r?.at != null -> stringResource(R.string.source_live, e.publisher, agoText(r.at, now))
-    else -> stringResource(R.string.source_service, e.publisher)
+    else -> {
+        val publisher = r?.via?.let { stringResource(R.string.source_via, e.publisher, it) } ?: e.publisher
+        if (r?.at != null) stringResource(R.string.source_live, publisher, agoText(r.at, now)) else stringResource(R.string.source_service, publisher)
+    }
 }
 
 /** People by triage code, in the columns that the service tells apart; the ones waiting, which matter most, stand out. */

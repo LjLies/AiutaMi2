@@ -20,6 +20,7 @@ measure crowding.
    - **Crowding:** turn the service's own index into the app's scale (0 empty, 50 crowded, 140 very
      crowded, 200 extremely crowded), with the index as published in `reported`. If it has none, use
      `Estimate.of`.
+   - **Age:** if the service updates every few minutes, lower `aging`, so that data left behind is marked sooner.
    - **Beds:** `leaving` is for people who have been seen and wait for a bed or a transfer.
    - If the answer isn't what you expect, throw (`Read.unexpected`), so the app says that live data
      is unavailable instead of showing wrong figures.
@@ -28,6 +29,22 @@ measure crowding.
 4. Keep an answer of the service in `app/src/test/resources/live/` and test the parser in
    `RegionsTest`. `./gradlew testDebugUnitTest --tests '*LiveTest*' -Plive` asks the real services.
 5. Add it to the table in the README and to the store texts.
+
+## Through prontosoccorsi.it
+
+[prontosoccorsi.it](https://prontosoccorsi.it/) is an independent site that collects what
+18 areas publish and offers it as a [public JSON API](https://prontosoccorsi.it/llms.txt). Its `robots.txt` asks
+crawlers to stay out of `/api/`, so don't harvest it: the app only asks for the area being looked at.
+`ProntoSoccorsi.kt` uses it for:
+
+- **areas whose own service didn't answer from here** (Friuli Venezia Giulia, Cosenza, Caserta) or gives
+  more than an app should fetch (Vercelli). To replace one with a plugin of its own, remove it from
+  `ProntoSoccorsi.areas`; bookmarks find their emergency room again by its place;
+- **Lombardy**, without credentials or while the region's service doesn't answer. `LombardiaBackup` has a table from its
+  ids to the region's.
+
+It isn't used for the other areas it has: their own services answer, are fresher and say more. It also
+has Catanzaro, but stuck at 16 November 2026.
 
 Services that were tried and didn't answer from outside Italy, so may be worth another look from there:
 Friuli Venezia Giulia (servizionline.sanita.fvg.it/psonline), Puglia (sanita.puglia.it), Sardinia
@@ -40,6 +57,7 @@ Left out on purpose:
 
 - Vercelli and Borgosesia (psmonitor-verc.hitech-sanita.it): it answers with one record per patient,
   with the time of arrival and what was done to them, which is more than an app should go and fetch.
+  The app gets the totals from prontosoccorsi.it.
 - The hospitals of Turin (listeps.cittadellasalute.to.it): the page is there, with no figures in it.
 - Lazio's data set on dati.lazio.it: it stopped in July 2021. `Lazio.kt` uses the region's Power BI report.
 
@@ -53,7 +71,7 @@ region, so they aren't in this repository. The build takes them, as the base64 t
 - from `lombardyClient=…` in `~/.gradle/gradle.properties`, or
 - from the environment variable `LOMBARDY_CLIENT`; on GitHub, from the Actions secret of that name.
 
-Without them the app builds and works, with no live data for Lombardy.
+Without them the app builds and works, with estimates from prontosoccorsi.it for Lombardy.
 
 ## The catalogue
 

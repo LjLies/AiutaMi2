@@ -1,0 +1,165 @@
+{
+ "regione": "lombardia",
+ "rilevato_il": "2026-12-22T23:50:00Z",
+ "kpi": {
+  "presidi": 123,
+  "con_attesa": 82,
+  "attesa_totale": 608,
+  "attesa_bassa": 383,
+  "in_visita_totale": 1976,
+  "per_codice": {
+   "rosso": 4,
+   "arancione": 20,
+   "giallo": 201,
+   "verde": 331,
+   "bianco": 52
+  },
+  "stale": 0
+ },
+ "presidi": [
+  {
+   "id": 246,
+   "slug": "246-policlinico-milano-ps-generale",
+   "nome": "Policlinico Milano PS Generale",
+   "nome_breve": "Policlinico Milano PS Generale",
+   "indirizzo": "Via San Barnaba, 8",
+   "comune": "Milano",
+   "provincia": "MI",
+   "azienda": null,
+   "azienda_codice": null,
+   "lat": 45.459225,
+   "lng": 9.196419,
+   "servizi": {},
+   "attesa": {
+    "rosso": 0,
+    "arancione": 3,
+    "giallo": 5,
+    "verde": 7,
+    "bianco": 2
+   },
+   "in_visita": {
+    "rosso": 5,
+    "arancione": 16,
+    "giallo": 9,
+    "verde": 11,
+    "bianco": 0
+   },
+   "attesa_totale": 17,
+   "attesa_bassa": 9,
+   "in_visita_totale": 41,
+   "attesa_minuti": null,
+   "osservazione_totale": null,
+   "presenti_totali": null,
+   "in_attesa_ricovero": null,
+   "rilevato_il": "2026-12-22T23:50:00Z",
+   "aggiornato_fonte": "2026-12-22T23:51:05Z",
+   "stale": false,
+   "ha_dati": true,
+   "tipico_ora_tutti": 12.5,
+   "tipico_ora_bassa": 8.0,
+   "attesa_media_24h": {
+    "rosso": null,
+    "arancione": null,
+    "giallo": null,
+    "verde": null,
+    "bianco": null
+   }
+  },
+  {
+   "id": 207,
+   "slug": "207-ospedale-macedonio-melloni-ps-ostetrico-ginecologico-pediatr",
+   "nome": "Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatrico",
+   "nome_breve": "Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatrico",
+   "indirizzo": "Via Macedonio Melloni, 52",
+   "comune": "Milano",
+   "provincia": "MI",
+   "azienda": null,
+   "azienda_codice": null,
+   "lat": 45.466677,
+   "lng": 9.219487,
+   "servizi": {},
+   "attesa": {
+    "rosso": 0,
+    "arancione": 0,
+    "giallo": 0,
+    "verde": 1,
+    "bianco": 0
+   },
+   "in_visita": {
+    "rosso": 0,
+    "arancione": 2,
+    "giallo": 0,
+    "verde": 0,
+    "bianco": 0
+   },
+   "attesa_totale": 1,
+   "attesa_bassa": 1,
+   "in_visita_totale": 2,
+   "attesa_minuti": null,
+   "osservazione_totale": null,
+   "presenti_totali": null,
+   "in_attesa_ricovero": null,
+   "rilevato_il": "2026-12-22T23:50:00Z",
+   "aggiornato_fonte": "2026-12-22T23:51:25Z",
+   "stale": false,
+   "ha_dati": true,
+   "tipico_ora_tutti": 0.0,
+   "tipico_ora_bassa": 0.0,
+   "attesa_media_24h": {
+    "rosso": null,
+    "arancione": null,
+    "giallo": null,
+    "verde": null,
+    "bianco": null
+   }
+  },
+  {
+   "id": 162,
+   "slug": "162-ist-clinico-s-anna-brescia-ps-generale",
+   "nome": "Ist. Clinico  S. Anna Brescia PS Generale",
+   "nome_breve": "Ist. Clinico  S. Anna Brescia PS Generale",
+   "indirizzo": "Via Del Franzone, 31",
+   "comune": "Brescia",
+   "provincia": "BS",
+   "azienda": null,
+   "azienda_codice": null,
+   "lat": 45.55383,
+   "lng": 10.22774,
+   "servizi": {},
+   "attesa": {
+    "rosso": 0,
+    "arancione": 0,
+    "giallo": 0,
+    "verde": 0,
+    "bianco": 0
+   },
+   "in_visita": {
+    "rosso": 0,
+    "arancione": 0,
+    "giallo": 0,
+    "verde": 4,
+    "bianco": 0
+   },
+   "attesa_totale": 0,
+   "attesa_bassa": 0,
+   "in_visita_totale": 4,
+   "attesa_minuti": null,
+   "osservazione_totale": null,
+   "presenti_totali": null,
+   "in_attesa_ricovero": null,
+   "rilevato_il": "2026-12-22T23:50:00Z",
+   "aggiornato_fonte": "2026-12-22T23:51:04Z",
+   "stale": false,
+   "ha_dati": true,
+   "tipico_ora_tutti": 0.0,
+   "tipico_ora_bassa": 0.0,
+   "attesa_media_24h": {
+    "rosso": null,
+    "arancione": null,
+    "giallo": null,
+    "verde": null,
+    "bianco": null
+   }
+  }
+ ]
+}

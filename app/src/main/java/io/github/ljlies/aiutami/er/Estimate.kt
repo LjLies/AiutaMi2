@@ -11,8 +11,9 @@ import kotlin.math.sqrt
  *
  * NEDOCS weighs patients against beds and staff, which nobody publishes, so this can only be rough.
  * 27·√(people present) is the best fit on the 90 general emergency rooms of Lombardy, where both
- * are known: the rank correlation is 0.68, and 7 in 10 fall on the right one of Lombardy's three
- * levels. It wasn't tried on specialised ones, so those get no estimate.
+ * are known: in an afternoon the rank correlation was 0.68, and 7 in 10 fell on the right one of
+ * Lombardy's three levels; around midnight 0.84, and 6 in 10. (Setting the people against each hospital's
+ * own usual peak instead did no better: 0.80, and 6 in 10.) It wasn't tried on specialised ones, so those get no estimate.
  */
 object Estimate {
     /** [others] are people who are there too, but aren't in [counts]. */

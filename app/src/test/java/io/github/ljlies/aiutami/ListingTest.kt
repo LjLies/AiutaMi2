@@ -97,6 +97,16 @@ class ListingTest {
         assertNull(list[3].suggestion)
     }
 
+    /** An estimate is too rough to make much of a small difference from a published index. */
+    @Test
+    fun suggestsAcrossMeasures() {
+        fun suggested(load: Int) = Listing.arrange(listOf(
+            entry("index", 1.0, 200), entry("estimate", 3.0, null).copy(reading = Reading(now, Crowding(load, null))),
+        ), Sort.CLOSEST, 20, now)[0].suggestion?.key
+        assertNull(suggested(130))
+        assertEquals("estimate", suggested(110))
+    }
+
     @Test
     fun suggestsLikeForLike() {
         val eyes = setOf(Kind.EYE)
@@ -141,6 +151,9 @@ class ListingTest {
         fun reading(minutes: Long) = Reading(null, received = now.minusSeconds(minutes * 60))
         assertEquals(listOf(false, true, true), listOf(80L, 100L, 200L).map { reading(it).aged(now) })
         assertEquals(listOf(false, false, true), listOf(80L, 100L, 200L).map { reading(it).stale(now) })
+        // Sooner for the services that update every few minutes
+        assertTrue(reading(50).copy(aging = 45).aged(now))
+        assertTrue(reading(100).copy(aging = 45).stale(now))
         // What the service says goes before when it was received
         assertTrue(Reading(now.minusSeconds(5 * 3600), received = now).stale(now))
         assertFalse(Reading(null).stale(now))

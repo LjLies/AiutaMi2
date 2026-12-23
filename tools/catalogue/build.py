@@ -79,6 +79,40 @@ OTHERS = [
     ("palermotrapani:alcamo", "Ospedale San Vito e Santo Spirito", "Alcamo", "", "GENERAL"),
     ("palermotrapani:pantelleria", "Ospedale Bernardo Nagar", "Pantelleria", "", "GENERAL"),
 ]
+# Those that prontosoccorsi.it has, with the OpenStreetMap object each one is: key, name, kinds, object
+PRONTOSOCCORSI = [
+    ("friuli:114", "Istituto Burlo Garofolo", "PEDIATRIC", "n9767109865"),
+    ("friuli:115", "Ospedale di Cattinara", "GENERAL", "w732678830"),
+    ("friuli:116", "Ospedale San Giovanni di Dio", "GENERAL", "w133278661"),
+    ("friuli:117", "Ospedale di Latisana", "GENERAL", "n5016251727"),
+    ("friuli:118", "Ospedale Maggiore", "GENERAL", "w629275393"),
+    ("friuli:119", "Ospedale San Polo", "GENERAL", "n2929114188"),
+    ("friuli:120", "Ospedale di Palmanova", "GENERAL", "w907493048"),
+    ("friuli:121", "Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico", "PEDIATRIC", "n5016319930"),
+    ("friuli:122", "Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico", "PEDIATRIC", "w110525946"),
+    ("friuli:123", "Ospedale Santa Maria degli Angeli", "GENERAL", "n5016315991"),
+    ("friuli:124", "Ospedale di San Daniele", "GENERAL", "n5016295390"),
+    ("friuli:125", "Ospedale Santa Maria dei Battuti", "GENERAL", "w192212386"),
+    ("friuli:126", "Ospedale San Giovanni dei Battuti", "GENERAL", "w374962267"),
+    ("friuli:127", "Ospedale Sant'Antonio Abate", "GENERAL", "w837936481"),
+    ("friuli:128", "Ospedale Santa Maria della Misericordia", "GENERAL", "n4558831428"),
+    ("cosenza:138", "Ospedale Beato Angelo", "GENERAL", "w265588643"),
+    ("cosenza:139", "Ospedale di Cariati", "GENERAL", "w783629413"),
+    ("cosenza:140", "Ospedale Ferrari", "GENERAL", "w783649912"),
+    ("cosenza:141", "Ospedale Giovanni Iannelli", "GENERAL", "n12006361239"),
+    ("cosenza:142", "Ospedale Guido Compagna", "GENERAL", "w824232032"),
+    ("cosenza:143", "Ospedale San Francesco di Paola", "GENERAL", "w301389106"),
+    ("cosenza:145", "Ospedale Nicola Giannettasio", "GENERAL", "w295138561"),
+    ("cosenza:146", "Ospedale di San Giovanni in Fiore", "GENERAL", "w175797545"),
+    ("cosenza:147", "Ospedale di Trebisacce", "GENERAL", "w278018645"),
+    ("caserta:343", "Ospedale Sant'Anna e San Sebastiano", "GENERAL", "n5254646845"),
+    ("vercelli:346", "Ospedale Santi Pietro e Paolo", "GENERAL", "r14568054"),
+    ("vercelli:347", "Ospedale Sant'Andrea", "GENERAL", "w85774753"),
+]
+# Cariati's hospital is a building without a name, which fetch.py doesn't get
+UNNAMED = {"w783629413": {"pos": (39.489737, 16.958348), "address": "", "phone": ""}}
+# Where a service gives the wrong place: the object it is
+MISPLACED = {"lombardia:33697437": "n6089499834"}
 # InfoPS's names all begin with "Pronto Soccorso", and some are garbled
 BOLOGNA = {
     1: "Policlinico Sant'Orsola", 2: "Ospedale Maggiore", 3: "Ospedale Maggiore, pronto soccorso pediatrico", 7: "Ospedale Maggiore, pronto soccorso ostetrico",
@@ -158,6 +192,8 @@ def live_rooms(folder):
         yield {"key": "toscanasudest:" + name, "name": "", "kinds": ["GENERAL"], "city": city}
     for key, name, city, match, kinds in OTHERS:
         yield {"key": key, "name": name, "kinds": kinds.split(","), "city": city, "match": match}
+    for key, name, kinds, element in PRONTOSOCCORSI:
+        yield {"key": key, "name": name, "kinds": kinds.split(","), "element": element}
     for r in load("bologna.json")["results"]:
         place = r["location"]
         yield {"key": "bologna:" + str(r["id"]), "name": BOLOGNA.get(r["id"]) or tidy(r["name"].replace("Pronto Soccorso", "")), "kinds": osm.kinds(r["name"]),
@@ -190,6 +226,14 @@ def main(folder, out):
     live = []
     for r in live_rooms(folder):
         r["from_osm"] = ""
+        element = r.get("element") or MISPLACED.get(r["key"])
+        if element:
+            found = next((h for h in rooms + hospitals if h["key"] == "osm:" + element), None) or UNNAMED.get(element)
+            if not found:
+                print("NOT IN OSM", r["key"], element)
+                continue
+            r["pos"], r["from_osm"] = found["pos"], "osm:" + element
+            r["address"], r["phone"] = r.get("address") or found["address"], found["phone"]
         if not r.get("pos"):
             fits = lambda h: h["place"] and h["place"]["name"].split("/")[0] == r["city"] and (not r.get("match") or re.search(r["match"], h["name"], re.I))
             found = [h for h in rooms if fits(h)] or [h for h in hospitals if fits(h) and h["name"]]

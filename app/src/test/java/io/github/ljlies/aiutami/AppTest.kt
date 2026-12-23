@@ -33,10 +33,10 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.WebHttp
+import io.github.ljlies.aiutami.regions.Lombardia
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -59,8 +59,7 @@ class AppTest {
 
     @Before
     fun setUp() {
-        // Without its credentials the build leaves Lombardy's service out
-        assumeTrue(BuildConfig.LOMBARDY_CLIENT.isNotEmpty())
+        Lombardia.client = "test"
         WebHttp.current = io.github.ljlies.aiutami.er.Http { q ->
             when {
                 "token" in q.url -> """{"access_token":"t","expires_in":1611}"""
@@ -90,7 +89,10 @@ class AppTest {
      */
     private lateinit var kept: Application
 
+    private lateinit var back: () -> Unit
+
     private fun run(test: () -> Unit) = ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        back = { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() } }
         scenario.onActivity { kept = ViewModelProvider(it)[AppViewModel::class.java].getApplication() }
         test()
     }
@@ -98,6 +100,7 @@ class AppTest {
     @After
     fun tearDown() {
         WebHttp.current = WebHttp
+        Lombardia.client = BuildConfig.LOMBARDY_CLIENT
         if (::kept.isInitialized) kept.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
@@ -204,6 +207,10 @@ class AppTest {
             compose.mainClock.advanceTimeBy(3_000)
             compose.onNode(address).assertIsDisplayed()
             compose.onAllNodesWithText(last.getString("nome").removeSuffix(" PS Generale")).onLast().assertIsDisplayed()
+            // Going back leads to the card that suggested it, and the app stays open
+            back()
+            compose.mainClock.advanceTimeBy(3_000)
+            compose.onAllNodesWithText("Less crowded", substring = true).onLast().assertIsDisplayed()
         }
     }
 

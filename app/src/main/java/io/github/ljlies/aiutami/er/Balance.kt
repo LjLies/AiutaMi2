@@ -29,7 +29,7 @@ class Balance(private val worth: Int) {
                 val o = options[i]
                 val other = o.crowding ?: return@filter false
                 o.open && o.kinds.containsAll(here.kinds) && o.km - here.km <= worth &&
-                    load - other.load >= NOTICEABLE && other.level < here.crowding.level && cost(o) < cost(here)
+                    load - other.load >= (if (other.estimated == here.crowding.estimated) NOTICEABLE else ROUGHLY) && other.level < here.crowding.level && cost(o) < cost(here)
             }
             .minByOrNull { cost(options[it]) }
     }
@@ -41,6 +41,8 @@ class Balance(private val worth: Int) {
         const val USUAL = 140
         /** A difference worth mentioning, considering how rough the figures are */
         const val NOTICEABLE = 40
+        /** The same between an index and an estimate, which is off by 40 on average */
+        const val ROUGHLY = 80
         val WORTH_CHOICES = listOf(5, 10, 20)
     }
 }
