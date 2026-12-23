@@ -99,6 +99,7 @@
     <string name="list_nearby">Più vicini</string>
     <string name="list_further">Più lontani</string>
     <string name="triage_unassigned">Da valutare</string>
+    <string name="triage_unstated">Codice non indicato</string>
     <string name="emergency_button">112 Emergenza</string>
     <string name="emergency_title">Chi chiamare</string>
     <string name="emergency_112_title">112, per ogni emergenza</string>

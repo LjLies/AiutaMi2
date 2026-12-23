@@ -20,10 +20,10 @@ import sys
 import osm
 
 # The live services that list every emergency room of their area: what only OpenStreetMap has there
-# is a closed one, a clinic, or a duplicate. Region or province codes, by ISTAT. (Veneto's service
+# is a closed one, a clinic, or a duplicate, but for those in MISSED. Region or province codes, by ISTAT. (Veneto's service
 # lacks some that are open, such as Legnago's and Este's.)
-COMPLETE_REGIONS = {"02", "03", "07", "12"}
-COMPLETE_PROVINCES = {"021", "022", "067"}
+COMPLETE_REGIONS = {"02", "03", "06", "07", "12", "13", "16", "20"}
+COMPLETE_PROVINCES = {"021", "022"}
 
 # Services that give no coordinates: the municipality of each of their emergency rooms
 TRENTINO = {"001": "Trento", "004": "Borgo Valsugana", "005": "Cles", "006": "Rovereto", "007": "Tione di Trento", "010": "Arco", "014": "Cavalese"}
@@ -81,21 +81,23 @@ OTHERS = [
 ]
 # Those of prontosoccorsi.it and others, with the OpenStreetMap object each one is: key, name, kinds, object
 KNOWN = [
-    ("friuli:114", "Istituto Burlo Garofolo", "PEDIATRIC", "n9767109865"),
-    ("friuli:115", "Ospedale di Cattinara", "GENERAL", "w732678830"),
-    ("friuli:116", "Ospedale San Giovanni di Dio", "GENERAL", "w133278661"),
-    ("friuli:117", "Ospedale di Latisana", "GENERAL", "n5016251727"),
-    ("friuli:118", "Ospedale Maggiore", "GENERAL", "w629275393"),
-    ("friuli:119", "Ospedale San Polo", "GENERAL", "n2929114188"),
-    ("friuli:120", "Ospedale di Palmanova", "GENERAL", "w907493048"),
-    ("friuli:121", "Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico", "PEDIATRIC", "n5016319930"),
-    ("friuli:122", "Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico", "PEDIATRIC", "w110525946"),
-    ("friuli:123", "Ospedale Santa Maria degli Angeli", "GENERAL", "n5016315991"),
-    ("friuli:124", "Ospedale di San Daniele", "GENERAL", "n5016295390"),
-    ("friuli:125", "Ospedale Santa Maria dei Battuti", "GENERAL", "w192212386"),
-    ("friuli:126", "Ospedale San Giovanni dei Battuti", "GENERAL", "w374962267"),
-    ("friuli:127", "Ospedale Sant'Antonio Abate", "GENERAL", "w837936481"),
-    ("friuli:128", "Ospedale Santa Maria della Misericordia", "GENERAL", "n4558831428"),
+    ("friuli:63576", "Istituto Burlo Garofolo", "PEDIATRIC", "n9767109865"),
+    ("friuli:61857", "Ospedale di Cattinara", "GENERAL", "w732678830"),
+    ("friuli:54932", "Ospedale San Giovanni di Dio", "GENERAL", "w133278661"),
+    ("friuli:38341", "Ospedale di Latisana", "GENERAL", "n5016251727"),
+    ("friuli:61860", "Ospedale Maggiore", "GENERAL", "w629275393"),
+    ("friuli:54960", "Ospedale San Polo", "GENERAL", "n2929114188"),
+    ("friuli:38825", "Ospedale di Palmanova", "GENERAL", "w907493048"),
+    ("friuli:46978", "Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico", "PEDIATRIC", "n5016319930"),
+    ("friuli:52857", "Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico", "PEDIATRIC", "w110525946"),
+    ("friuli:32487", "Ospedale Santa Maria degli Angeli", "GENERAL", "n5016315991"),
+    ("friuli:51221", "Ospedale di San Daniele", "GENERAL", "n5016295390"),
+    ("friuli:68693", "Ospedale Santa Maria dei Battuti", "GENERAL", "w192212386"),
+    ("friuli:68692", "Ospedale San Giovanni dei Battuti", "GENERAL", "w374962267"),
+    ("friuli:37219", "Ospedale Sant'Antonio Abate", "GENERAL", "w837936481"),
+    ("friuli:52858", "Ospedale Santa Maria della Misericordia", "GENERAL", "n4558831428"),
+    ("friuli:37372", "Punto di primo intervento di Lignano", "FIRST_AID", "w431099756"),
+    ("friuli:70960", "Punto di primo intervento di Grado", "FIRST_AID", "n9969764818"),
     ("cosenza:138", "Ospedale Beato Angelo", "GENERAL", "w265588643"),
     ("cosenza:139", "Ospedale di Cariati", "GENERAL", "w783629413"),
     ("cosenza:140", "Ospedale Ferrari", "GENERAL", "w783649912"),
@@ -105,17 +107,108 @@ KNOWN = [
     ("cosenza:145", "Ospedale Nicola Giannettasio", "GENERAL", "w295138561"),
     ("cosenza:146", "Ospedale di San Giovanni in Fiore", "GENERAL", "w175797545"),
     ("cosenza:147", "Ospedale di Trebisacce", "GENERAL", "w278018645"),
-    ("caserta:343", "Ospedale Sant'Anna e San Sebastiano", "GENERAL", "n5254646845"),
+    ("caserta:ospedale", "Ospedale Sant'Anna e San Sebastiano", "GENERAL", "n5254646845"),
     ("vercelli:346", "Ospedale Santi Pietro e Paolo", "GENERAL", "r14568054"),
     ("vercelli:347", "Ospedale Sant'Andrea", "GENERAL", "w85774753"),
+    ("laquila:130001-PS", "Ospedale San Salvatore", "GENERAL", "n7252314377"),
+    ("laquila:130001-PED", "Ospedale San Salvatore, pronto soccorso pediatrico", "PEDIATRIC", "r9113819"),
+    ("laquila:130002-PS", "Ospedale Santissima Annunziata", "GENERAL", "w380205680"),
+    ("laquila:130003-PS", "Ospedale Santi Filippo e Nicola", "GENERAL", "w211715359"),
+    ("laquila:130005-PS", "Ospedale di Castel di Sangro", "GENERAL", "w1271393350"),
+    ("laquila:130006-PS", "Ospedale Umberto I, punto di primo intervento", "FIRST_AID", "w485662059"),
+    ("laquila:130009-PS", "Ospedale Serafino Rinaldi, punto di primo intervento", "FIRST_AID", "w869739545"),
+    ("chieti:130026-PS", "Ospedale Santissima Annunziata", "GENERAL", "n12396257716"),
+    ("chieti:130028-PS", "Ospedale Renzetti", "GENERAL", "n5938572258"),
+    ("chieti:130029-PS", "Ospedale San Pio da Pietrelcina", "GENERAL", "w352623663"),
+    ("chieti:130030-PS", "Ospedale San Camillo de Lellis", "GENERAL", "w1510496836"),
+    ("chieti:130031-PS", "Ospedale Maria Santissima Immacolata, punto di primo intervento", "FIRST_AID", "n2698604323"),
+    ("chieti:130032-PS", "Ospedale Gaetano Bernabeo", "GENERAL", "w895809040"),
+    ("pescara:Pescara", "Ospedale Santo Spirito", "GENERAL", "n7960065575"),
+    ("pescara:Popoli", "Ospedale Santissima Trinit\u00e0", "GENERAL", "r11543878"),
+    ("pescara:Penne", "Ospedale San Massimo", "GENERAL", "n8856823700"),
+    ("molise:140001", "Ospedale Cardarelli", "GENERAL", "w403887709"),
+    ("molise:140006", "Ospedale Veneziale", "GENERAL", "w161721687"),
+    ("molise:140007", "Ospedale San Timoteo", "GENERAL", "w62040391"),
+    ("molise:140101", "Ospedale San Francesco Caracciolo", "GENERAL", "w289693299"),
+    ("messina:190323", "Ospedale Cutroni Zodda", "GENERAL", "w140380133"),
+    ("messina:190324", "Ospedale di Lipari", "GENERAL", "n5279064527"),
+    ("messina:190325", "Ospedale Giuseppe Fogliani", "GENERAL", "w137226121"),
+    ("messina:190326", "Ospedale San Vincenzo", "GENERAL", "w406953876"),
+    ("messina:190327", "Ospedale Santissimo Salvatore", "GENERAL", "n6755538007"),
+    ("messina:190328", "Ospedale Barone Romeo", "GENERAL", "w232688435"),
+    ("messina:190329", "Ospedale di Sant'Agata Militello", "GENERAL", "w264842846"),
+    ("sardegna:14462", "Ospedale Santissima Annunziata", "GENERAL", "n5244815095"),
+    ("sardegna:2684", "Clinica ostetrica e ginecologica di Sassari", "OBSTETRIC", "n4469708307"),
+    ("sardegna:2683", "Pronto soccorso pediatrico di Sassari", "PEDIATRIC", "n4469708307"),
+    ("sardegna:164", "Ospedale Civile di Alghero", "GENERAL", "w665384879"),
+    ("sardegna:171", "Ospedale Antonio Segni", "GENERAL", "n5241773442"),
+    ("sardegna:29", "Ospedale Giovanni Paolo II", "GENERAL", "n5241778639"),
+    ("sardegna:31", "Ospedale Paolo Dettori", "GENERAL", "n5241780481"),
+    ("sardegna:30", "Ospedale Paolo Merlo", "GENERAL", "n5241787111"),
+    ("sardegna:273", "Ospedale San Francesco", "GENERAL", "w148652958"),
+    ("sardegna:275", "Ospedale San Francesco, pronto soccorso pediatrico", "PEDIATRIC", "w148652958"),
+    ("sardegna:274", "Ospedale San Camillo", "GENERAL", "w238990784"),
+    ("sardegna:134", "Ospedale Nostra Signora della Mercede", "GENERAL", "n5241825934"),
+    ("sardegna:222", "Ospedale San Martino", "GENERAL", "n5244721499"),
+    ("sardegna:464", "Ospedale San Martino, pronto soccorso ginecologico", "OBSTETRIC", "n5244721499"),
+    ("sardegna:226", "Ospedale San Martino, pronto soccorso pediatrico", "PEDIATRIC", "n5244721499"),
+    ("sardegna:230", "Ospedale Mastino", "GENERAL", "w1302708644"),
+    ("sardegna:65354", "Ospedale Nostra Signora di Bonaria", "GENERAL", "n5244748721"),
+    ("sardegna:229", "Ospedale Sirai", "GENERAL", "n5244752939"),
+    ("sardegna:278", "Ospedale CTO di Iglesias", "GENERAL", "n5244767321"),
+    ("sardegna:495", "Ospedale Santissima Trinit\u00e0", "GENERAL", "n5244771451"),
+    ("sardegna:497", "Ospedale San Giuseppe Calasanzio", "GENERAL", "n5244784884"),
+    ("sardegna:498", "Ospedale San Marcellino", "GENERAL", "n5244787938"),
+    ("sardegna:200", "Ospedale San Michele (Brotzu)", "GENERAL", "n5244797274"),
+    ("sardegna:201", "Ospedale San Michele (Brotzu), pronto soccorso pediatrico", "PEDIATRIC", "n5244797274"),
+    ("sardegna:6422", "Policlinico Duilio Casula", "GENERAL", "n12815113068"),
+    ("sardegna:1492", "Policlinico Duilio Casula, pronto soccorso ginecologico", "OBSTETRIC", "n12815113068"),
+    ("puglia:Pronto Soccorso Oculistica - Policlinico di Bari", "Policlinico di Bari, pronto soccorso oculistico", "EYE", "n5808141370"),
+    ("puglia:Pronto Soccorso - Altamura", "Ospedale della Murgia Fabio Perinei", "GENERAL", "n5209116084"),
+    ("puglia:Pronto Soccorso - Corato", "Ospedale Umberto I", "GENERAL", "w46507668"),
+    ("puglia:Pronto Soccorso - S. Paolo - Bari", "Ospedale San Paolo", "GENERAL", "n5207216511"),
+    ("puglia:Pronto Soccorso - Di Venere - Bari", "Ospedale Di Venere", "GENERAL", "n5209047477"),
+    ("puglia:Pronto Soccorso Centrale - Policlinico di Bari", "Policlinico di Bari", "GENERAL", "n3004263529"),
+    ("puglia:Pronto Soccorso - Putignano", "Ospedale Santa Maria degli Angeli", "GENERAL", "n5209102957"),
+    ("puglia:Pronto Soccorso Ostetrico - Policlinico di Bari", "Policlinico di Bari, pronto soccorso ostetrico", "OBSTETRIC", "w30276944"),
+    ("puglia:Pronto Soccorso - Monopoli Fasano", "Ospedale Monopoli-Fasano", "GENERAL", "w1248295885"),
+    ("puglia:Pronto Soccorso - Molfetta", "Ospedale Don Tonino Bello", "GENERAL", "n5209083394"),
+    ("puglia:Medicina e Chirurgia d'Accettazione e d'Urgenza pediatrica - Ospedale Pediatrico Giovanni XXIII - Bari", "Ospedale Pediatrico Giovanni XXIII", "PEDIATRIC", "n5209067200"),
+    ("puglia:Pronto Soccorso C/o Ospedale \"Vittorio Emanuele II\" - Bisceglie", "Ospedale Vittorio Emanuele II", "GENERAL", "n13108509819"),
+    ("puglia:Pronto Soccorso C/o Ospedale \"Mons. A. R. Dimiccoli\" - Barletta", "Ospedale Dimiccoli", "GENERAL", "n5218755171"),
+    ("puglia:Pronto Soccorso C/o Ospedale \"L. Bonomo\" - Andria", "Ospedale Lorenzo Bonomo", "GENERAL", "n5218770316"),
+    ("puglia:Pronto Soccorso Ospedale \"A. Perrino\"- Brindisi", "Ospedale Antonio Perrino", "GENERAL", "n12696626199"),
+    ("puglia:Pronto Soccorso Ospedale - Ostuni", "Ospedale di Ostuni", "GENERAL", "n12739286533"),
+    ("puglia:Pronto Soccorso Ospedale \"D. Camberlingo\"- Francavilla Fontana", "Ospedale Dario Camberlingo", "GENERAL", "n5218732653"),
+    ("puglia:PRONTO SOCCORSO (DEA 2° LIVELLO)-OSPEDALI RIUNITI-FOGGIA", "Ospedali Riuniti di Foggia", "GENERAL", "n12710711474"),
+    ("puglia:Medicina e Chirurgia d’Accettazione e d’Urgenza - San Severo", "Ospedale Teresa Masselli Mascia", "GENERAL", "n5393868658"),
+    ("puglia:S.C. Medicina e Chirurgia d'Accettazione e d'Urgenza - Manfredonia", "Ospedale San Camillo de Lellis", "GENERAL", "n5207169978"),
+    ("puglia:Pronto Soccorso C/o Ospedale G. Tatarella - Cerignola", "Ospedale Giuseppe Tatarella", "GENERAL", "n5761595422"),
+    ("puglia:Pronto Soccorso - P.O. S. Cuore Di Gesù - Gallipoli", "Ospedale Sacro Cuore di Ges\u00f9", "GENERAL", "n1350293449"),
+    ("puglia:Pronto Soccorso - P.O. F. Ferrari - Casarano", "Ospedale Francesco Ferrari", "GENERAL", "r6040958"),
+    ("puglia:Pronto Soccorso -P.O. S. Caterina Novella - Galatina", "Ospedale Santa Caterina Novella", "GENERAL", "n5209157430"),
+    ("puglia:Pronto Soccorso -P.O. Veris Delli Ponti - Scorrano", "Ospedale Veris Delli Ponti", "GENERAL", "r4826396"),
+    ("puglia:Pronto Soccorso -P.O. S. Giuseppe da Copertino - Copertino", "Ospedale San Giuseppe da Copertino", "GENERAL", "w286639998"),
+    ("puglia:Pronto Soccorso - P.O. Vito Fazzi - Lecce", "Ospedale Vito Fazzi", "GENERAL", "n6450071807"),
+    ("puglia:Pronto Soccorso Ospedale di Castellaneta", "Ospedale San Pio", "GENERAL", "r6299318"),
+    ("puglia:Pronto Soccorso C/o Ospedale di Martina Franca", "Ospedale Valle d'Itria", "GENERAL", "w423181149"),
+    ("puglia:Pronto Soccorso C/o Ospedale M. Giannuzzi - Manduria", "Ospedale Marianna Giannuzzi", "GENERAL", "n5218707677"),
+    ("puglia:Pronto Soccorso C/o Ospedale SS. Annunziata - Taranto", "Ospedale Santissima Annunziata", "GENERAL", "n5218691574"),
     ("siena:scotte", "Policlinico Santa Maria alle Scotte", "GENERAL", "w47120406"),
     ("teramo:TERAMO", "Ospedale Giuseppe Mazzini", "GENERAL", "w120171255"),
     ("teramo:GIULIANOVA", "Ospedale Maria Santissima dello Splendore", "GENERAL", "r19581797"),
     ("teramo:ATRI", "Ospedale San Liberatore", "GENERAL", "w224748948"),
     ("teramo:SANT'OMERO", "Ospedale Val Vibrata", "GENERAL", "w125433560"),
 ]
-# Cariati's hospital is a building without a name, which fetch.py doesn't get
-UNNAMED = {"w783629413": {"pos": (39.489737, 16.958348), "address": "", "phone": ""}}
+# Those that fetch.py doesn't get: mapped as a building only (Cariati's without a name), or not a hospital
+UNLISTED = {element: {"pos": pos, "address": address, "phone": ""} for element, pos, address in [
+    ("w783629413", (39.489737, 16.958348), ""),
+    ("w211715359", (42.053290, 13.427468), ""),
+    ("r6299318", (40.634191, 16.934461), ""),
+    ("w1248295885", (40.871174, 17.331161), "Contrada Lamalunga"),
+    ("n4469708307", (40.720092, 8.553450), "Viale San Pietro 12"),
+    ("n9969764818", (45.679114, 13.382564), "Via Buonarroti 10"),
+]}
 # Where a service gives the wrong place: the object it is
 MISPLACED = {"lombardia:33697437": "n6089499834"}
 # InfoPS's names all begin with "Pronto Soccorso", and some are garbled
@@ -127,8 +220,8 @@ BOLOGNA = {
 # Latina's I.C.O.T., which has no coordinates either
 LAZIO_KINDS = {"21200": ["TRAUMA"]}
 LAZIO_MATCH = {"21200": "icot", "00200": "scala", "91500": "campus", "90402": "palidoro|bambino", "30800": "casilino", "92400": "tor vergata"}
-# Emergency rooms that a complete service leaves out all the same
-MISSED = r"eastman"
+# Emergency rooms that a complete service leaves out all the same: Rome's dental hospital, and in Puglia those run by others than the region
+MISSED = r"eastman|miulli|de bellis|sollievo|panico"
 # Villages without a hospital, where out-of-hours doctors are mapped as an emergency room
 NO_HOSPITAL = {"Arielli", "Forenza", "Fossa", "Francavilla al Mare", "Gagliano Aterno", "Lucoli"}
 
@@ -233,7 +326,7 @@ def main(folder, out):
         r["from_osm"] = ""
         element = r.get("element") or MISPLACED.get(r["key"])
         if element:
-            found = next((h for h in rooms + hospitals if h["key"] == "osm:" + element), None) or UNNAMED.get(element)
+            found = next((h for h in rooms + hospitals if h["key"] == "osm:" + element), None) or UNLISTED.get(element)
             if not found:
                 print("NOT IN OSM", r["key"], element)
                 continue

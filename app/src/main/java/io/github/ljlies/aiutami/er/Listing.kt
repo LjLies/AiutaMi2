@@ -52,7 +52,8 @@ object Listing {
     private const val AT_LEAST = 10_000.0
     private const val AT_MOST = 60_000.0
 
-    fun closest(entries: List<Entry>): List<Entry> = entries.sortedWith(compareBy(nullsLast()) { it.metres })
+    /** The general one goes first where a hospital has others in the same place. */
+    fun closest(entries: List<Entry>): List<Entry> = entries.sortedWith(compareBy<Entry, Double?>(nullsLast()) { it.metres }.thenBy { !it.facility.general })
 
     /**
      * The ones near enough to be of use, closest first: up to the [ENOUGH]th, but at least those

@@ -55,7 +55,8 @@ interface Region {
 object Regions {
     /** The live services in this build */
     val all: List<Region> = listOf(
-        ValleDAosta, Lombardia, Veneto, Trentino, AltoAdige, Liguria, Bologna, Ferrara, Romagna, ToscanaCentro, ToscanaSudEst, Siena, Lazio, Teramo, Fatebenefratelli, PalermoTrapani,
+        ValleDAosta, Lombardia, Veneto, Trentino, AltoAdige, Friuli, Liguria, Bologna, Ferrara, Romagna, ToscanaCentro, ToscanaSudEst, Siena, Lazio,
+        Teramo, Pescara, Abruzzo.LAquila, Abruzzo.Chieti, Molise, Caserta, Fatebenefratelli, Puglia, PalermoTrapani, Messina, Sardegna,
     ) + ProntoSoccorsi.areas
 
     private val byId = all.associateBy { it.id }
@@ -77,6 +78,9 @@ object NationalTriage {
     /** Not a code: those who haven't been given one yet */
     val UNASSIGNED = TriageCode("unassigned", 0xFF9E9E9E, Label.UNASSIGNED)
 
+    /** Not a code either: those whose code the service doesn't say */
+    val UNSTATED = TriageCode("unstated", 0xFF9E9E9E, Label.UNSTATED)
+
     val codes = listOf(RED, ORANGE, AZURE, GREEN, WHITE)
 }
 
@@ -94,6 +98,11 @@ internal object Read {
     } catch (e: RuntimeException) {
         null
     }
+
+    private val MONTHS = listOf("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre")
+
+    /** The number of a month by its Italian name; 0 if it isn't one. */
+    fun month(name: String) = MONTHS.indexOf(name.lowercase()) + 1
 
     fun tidy(text: String) = text.replace(ENTITY) { ENTITIES[it.value] ?: it.value }.replace(SPACES, " ").trim(' ', '-', ',')
 

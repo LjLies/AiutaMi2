@@ -37,20 +37,29 @@ measure crowding.
 crawlers to stay out of `/api/`, so don't harvest it: the app only asks for the area being looked at.
 `ProntoSoccorsi.kt` uses it for:
 
-- **areas whose own service didn't answer from here** (Friuli Venezia Giulia, Cosenza, Caserta) or gives
+- **areas whose own service hasn't been seen answering** (Cosenza) or gives
   more than an app should fetch (Vercelli). To replace one with a plugin of its own, remove it from
   `ProntoSoccorsi.areas`; bookmarks find their emergency room again by its place;
 - **every other area it has, while its own service doesn't answer** or leaves out a hospital, and Lombardy
   without credentials. `Backup.kt` has tables from the site's ids to each service's. `ToscanaSudEst`,
-  `Siena` and `Teramo` have no backup. After a failure the service is left alone for five minutes.
+  `Siena`, `Teramo`, `Pescara`, `Abruzzo`, `Molise`, `Puglia`, `Messina` and `Sardegna` have no backup. After a failure the service is left alone for five minutes.
 
 The services come first because they are fresher and say more. `LiveTest` prints the two side by side. The site also
 has Catanzaro, but stuck at 16 November 2026.
 
-Services that were tried and didn't answer from outside Italy, so may be worth another look from there:
-Friuli Venezia Giulia (servizionline.sanita.fvg.it/psonline), Puglia (sanita.puglia.it), Sardinia
-(monitorps.sardegnasalute.it), Molise (asrem.molise.it), Cosenza (aspcs.it/ps), Catanzaro
-(aourenatodulbecco.it), Caserta, Abruzzo's ASLs, Messina and Siena's hospital.
+## Only from Italy
+
+`Friuli`, `Siena`, `Teramo`, `Pescara`, `Abruzzo`, `Molise`, `Caserta`, `Puglia`, `Messina` and `Sardegna` don't
+answer outside Italy, so `LiveTest` fails for them there, on GitHub too. They were written from answers of 23 December
+2026, asked from Italy. Also worth a look from there: Cosenza (aspcs.it/ps) and Catanzaro (aocz.it,
+whose certificate had expired).
+
+Two servers, ASL 2 Abruzzo's and Molise's, leave out the certificate that links their own to a trusted one.
+Browsers fetch it, Android doesn't: the app carries both in `res/raw` and names the servers in
+`res/xml/network_security.xml`. If a server changes its certificate's issuer, that has to follow.
+
+## Others
+
 [emergency-room-italy-api](https://github.com/maxgallo/emergency-room-italy-api) lists more,
 and so do [prontosoccorsi.it](https://prontosoccorsi.it/) and [mappasalute.it](https://mappasalute.it/fonti/).
 

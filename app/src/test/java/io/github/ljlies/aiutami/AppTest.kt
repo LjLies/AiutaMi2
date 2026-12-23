@@ -112,6 +112,10 @@ class AppTest {
 
     /** The list is worked out in the background. */
     private fun waitFor(what: SemanticsMatcher) = compose.waitUntil(20_000) { compose.onAllNodes(what).fetchSemanticsNodes().isNotEmpty() }
+    /** The list keeps some cards that have scrolled away, and those may come last, so it goes by the position. */
+    private fun lowestSuggestion() = compose.onAllNodesWithText("Less crowded", substring = true).let { all ->
+        all[all.fetchSemanticsNodes().let { nodes -> nodes.indices.maxBy { nodes[it].boundsInRoot.top } }]
+    }
     private fun waitFor(text: String) = waitFor(hasText(text, substring = true))
 
     @Test
@@ -208,7 +212,7 @@ class AppTest {
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("More distant"))
             val address = hasText(last.getString("indirizzo"), substring = true)
             compose.onAllNodes(address).assertCountEquals(0)
-            compose.onAllNodesWithText("Less crowded", substring = true).onLast().performClick()
+            lowestSuggestion().performClick()
             waitFor(address)
             compose.mainClock.advanceTimeBy(3_000)
             compose.onNode(address).assertIsDisplayed()
@@ -216,7 +220,7 @@ class AppTest {
             // Going back leads to the card that suggested it, and the app stays open
             back()
             compose.mainClock.advanceTimeBy(3_000)
-            compose.onAllNodesWithText("Less crowded", substring = true).onLast().assertIsDisplayed()
+            lowestSuggestion().assertIsDisplayed()
         }
     }
 

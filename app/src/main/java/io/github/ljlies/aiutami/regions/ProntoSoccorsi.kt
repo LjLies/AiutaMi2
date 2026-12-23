@@ -36,20 +36,16 @@ object ProntoSoccorsi {
         private val area: String,
         override val publisher: String,
         override val website: String,
-        /** What the specialised ones treat, by the site's id, if their name doesn't say it */
-        private val kinds: Map<String, Set<Kind>> = emptyMap(),
     ) : Region {
         override val aging get() = AGING
 
         override fun fetch(wanted: List<Facility>, http: Http) = parse(ask(area, http))
 
-        fun parse(json: String) = read(json) { room, name -> "$id:$room" to (kinds[room] ?: Kind.guess(name)) }
+        fun parse(json: String) = read(json) { room, name -> "$id:$room" to Kind.guess(name) }
     }
 
     val areas = listOf(
-        Area("friuli", "friuli-venezia-giulia", "Regione Friuli Venezia Giulia", "https://servizionline.sanita.fvg.it/psonline/", mapOf("114" to setOf(Kind.PEDIATRIC))),
         Area("cosenza", "calabria-cosenza", "ASP di Cosenza", "https://www.aspcs.it/ps/"),
-        Area("caserta", "campania-caserta", "Ospedale di Caserta", "http://www.ospedalecaserta.it:8833/ps/triage.html"),
         // The ASL's own service has a record for each patient, more than the app should fetch: here they are only numbers
         Area("vercelli", "piemonte-vercelli", "ASL di Vercelli", "https://psmonitor-verc.hitech-sanita.it/#/ps-stats/home"),
     )

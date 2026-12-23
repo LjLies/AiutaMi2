@@ -23,11 +23,12 @@ import io.github.ljlies.aiutami.er.Listing
 import io.github.ljlies.aiutami.er.Reading
 import io.github.ljlies.aiutami.er.Service
 import io.github.ljlies.aiutami.er.Sort
+import io.github.ljlies.aiutami.regions.Abruzzo
 import io.github.ljlies.aiutami.regions.AltoAdige
+import io.github.ljlies.aiutami.regions.Friuli
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
-import io.github.ljlies.aiutami.regions.ProntoSoccorsi
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
@@ -122,8 +123,12 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun romeItalian() = shoot("rome-it") { List(rome()) }
     /** Through another site: Udine */
+    @Test fun abruzzoOpen() = shoot("abruzzo-open") {
+        List(state(42.3498, 13.3995, Abruzzo.LAquila.parse(fixture("laquila.json")), expanded = 0))
+    }
+
     @Test fun friuliOpen() = shoot("friuli-open") {
-        List(state(46.0637, 13.2360, ProntoSoccorsi.areas.first { it.id == "friuli" }.parse(fixture("prontosoccorsi_friuli-venezia-giulia.json")), expanded = 0))
+        List(state(46.0637, 13.2360, Friuli.parse(fixture("friuli.json")), expanded = 0))
     }
     @Test fun outdated() = shoot("outdated") { List(old(milan())) }
     /** Not recent, but not too old yet; and the end of the list, with a bookmark that the filter leaves out */
