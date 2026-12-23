@@ -26,15 +26,16 @@ Android 8.0 or later is needed.
 ## Using it
 
 The list starts from the closest emergency room, and ends where there's enough to choose from: 10 km
-in a large city, up to 60 where they are sparse. The magnifying glass searches all of Italy by hospital
+in a large city, up to 60 where they are sparse. **More distant** at the end adds further ones, and **Nearby** goes back to the
+start. The magnifying glass searches all of Italy by hospital
 or town. On each one:
 
 - **the arrow** turns with the phone to point at it; tap it to go there with your navigation app. The
   address, in an open card, does the same;
 - **the bar, the percentage and the coloured label** say how crowded it is: 100% is an overcrowded
   emergency room, and there can be more. With ≈ it's the app's own estimate;
-- **a red strip** says that its data is older than it should be: 45 minutes or an hour and a half, depending
-  on how often the service updates;
+- **grey figures** are older than they should be: 45 minutes or an hour and a half, depending on how often
+  the service updates. A strip says how old, in red when they are too old to go by;
 - **the star** adds it to Bookmarks, the first of the buttons above the list;
 - **tap the card** to see how many people are waiting and in care for each triage code, notices such
   as closures, the address and the phone number;
@@ -42,7 +43,8 @@ or town. On each one:
   it to jump there and open its card; Back returns to the one you came from.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
-you'd travel to find an empty emergency room instead of a full one (5, 10 or 20); the less crowded ones
+you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
+apart they are where you are; the less crowded ones
 in between are worth a proportional part of that.
 
 **General** and **Specialised** show or hide each sort. Specialised ones (paediatric, obstetric, eyes…)
@@ -83,6 +85,8 @@ A build made without them gets the number of people from prontosoccorsi.it and e
 so does any build while the region's service doesn't answer. The index, notices and closures are
 missing then.
 
+The other services have the same backup when they don't answer, except south-east Tuscany's.
+
 Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made from
 OpenStreetMap.
 
@@ -99,7 +103,7 @@ OpenStreetMap.
 - **Permissions:** location, to find what's near; it stays on the phone. Live services are asked for a
   whole region or province at a time (in Lombardy, also for each emergency room you see in the
   list), which tells them roughly which area you're interested in. Lazio's data comes from Microsoft's
-  servers (Power BI), and some from prontosoccorsi.it. The navigation app you open gets the
+  servers (Power BI), and some from prontosoccorsi.it, also when a service doesn't answer. The navigation app you open gets the
   emergency room's position.
 
 ## Building

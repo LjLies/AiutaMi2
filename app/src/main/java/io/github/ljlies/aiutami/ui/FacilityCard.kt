@@ -118,7 +118,7 @@ fun FacilityCard(
                     )
                     Text(where(e), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
-                if (!quiet) IconButton(onClick = onBookmark) {
+                if (!quiet || e.bookmarked) IconButton(onClick = onBookmark) {
                     Icon(
                         if (e.bookmarked) Icons.Filled.Star else Icons.Outlined.StarBorder,
                         stringResource(if (e.bookmarked) R.string.bookmark_remove else R.string.bookmark_add),
@@ -128,7 +128,7 @@ fun FacilityCard(
                 Arrow(e, heading, quiet)
             }
             Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.stale(now)) }
+                if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.aged(now)) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) { Status(e, now, percent = !quiet) }
                     Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(20.dp), tint = colors.outline)
@@ -198,7 +198,7 @@ private fun Status(e: Entry, now: Instant, percent: Boolean) {
     }
     if (!r.open) Pill(stringResource(R.string.closed), LevelColours.of(Level.EXTREME))
     else r.crowding?.let { c ->
-        Pill((if (c.estimated && !percent) "≈ " else "") + stringResource(levelName(c.level)), if (r.stale(now)) LevelColours.old() else LevelColours.of(c.level))
+        Pill((if (c.estimated && !percent) "≈ " else "") + stringResource(levelName(c.level)), if (r.aged(now)) LevelColours.old() else LevelColours.of(c.level))
     }
     val waiting = r.waiting
     val total = r.total
@@ -223,14 +223,17 @@ private fun Age(e: Entry, now: Instant) {
         r.aged(now) || e.service == Service.FAILED -> stringResource(R.string.updated, age)
         else -> return
     }
-    val colors = MaterialTheme.colorScheme
+    // The figures of somewhat old data are paler already: this only has to say why
+    val (container, content) = with(MaterialTheme.colorScheme) {
+        if (r.stale(now) || e.service == Service.FAILED) errorContainer to onErrorContainer else surfaceContainerHighest to onSurfaceVariant
+    }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.errorContainer).padding(horizontal = 10.dp, vertical = 5.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(container).padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = colors.onErrorContainer)
+        Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = content)
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, color = colors.onErrorContainer)
+        Text(text, style = MaterialTheme.typography.labelMedium, color = content)
     }
 }
 
@@ -425,7 +428,7 @@ private object LevelColours {
         Level.EXTREME -> Color(0xFFF6C6C2) to Color(0xFF5F1410)
     }
 
-    /** For data too old to go by */
+    /** For data that isn't recent */
     @Composable
     fun old() = MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurfaceVariant
 

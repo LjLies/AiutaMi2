@@ -23,8 +23,7 @@ import java.io.IOException
  * One request lists every emergency room with its crowding index; how many people there are, by
  * code, takes a request for each. Both need a token, obtained with the app's own client credentials
  * rather than anyone's account. Those aren't in the source code. A build without them
- * (LOMBARDY_CLIENT, see docs/REGIONS.md) gets how many people there are from [LombardiaBackup], and so
- * does any other while this service doesn't answer.
+ * (LOMBARDY_CLIENT, see docs/REGIONS.md) gets how many people there are from [Backup] only.
  *
  * The index is worked out like NEDOCS. The official app says not crowded up to 50, crowded up to
  * 140, extremely crowded above, and stops at 180; the service doesn't, and more than 300 isn't rare.
@@ -52,30 +51,16 @@ object Lombardia : Region {
     // Known for having the wrong position, that of another hospital 3.7 km away: the catalogue's is right
     private val MISPLACED = setOf("33697437")
 
-    /** Until when to leave the service alone, after it didn't answer and the backup did */
-    @Volatile internal var pausedUntil = 0L
-
     override fun fetch(wanted: List<Facility>, http: Http): List<Live> {
-        if (!direct || paused()) return LombardiaBackup.fetch(http)
-        return try {
-            parseList(call(LIST, JSONObject().put("sigla", "").put("lat", "0").put("lon", "0").put("distance", "false"), http))
-        } catch (e: Exception) {
-            // Whatever is wrong with it. Its own error is the one to report if there's no backup either.
-            val backup = try { LombardiaBackup.fetch(http) } catch (_: Exception) { throw e }
-            pausedUntil = seconds() + PAUSE
-            backup
-        }
+        if (!direct) throw IOException("This build has no credentials for it")
+        return parseList(call(LIST, JSONObject().put("sigla", "").put("lat", "0").put("lon", "0").put("distance", "false"), http))
     }
 
     override fun details(key: String, http: Http): Live {
-        // Or each card on screen would wait for it in vain
-        if (paused()) throw IOException("Not answering a moment ago")
         return parseDetail(key, call(DETAIL, JSONObject().put("id", key.substringAfter(':')), http))
     }
 
-    private const val PAUSE = 5 * 60L
     private fun seconds() = System.nanoTime() / 1_000_000_000
-    private fun paused() = pausedUntil != 0L && seconds() < pausedUntil
 
     private fun call(path: String, body: JSONObject, http: Http): String {
         val headers = { fresh: Boolean -> mapOf("Authorization" to "Bearer " + token(http, fresh), "Content-Type" to "application/json") }

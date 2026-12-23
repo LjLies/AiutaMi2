@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
+import io.github.ljlies.aiutami.er.Balance
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Filter
@@ -116,7 +117,7 @@ class ScreenshotTest {
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
     @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
-    @Test fun settings() = shoot("settings") { SettingsScreen(10, {}, {}, {}) }
+    @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}) }
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun romeItalian() = shoot("rome-it") { List(rome()) }
@@ -125,6 +126,13 @@ class ScreenshotTest {
         List(state(46.0637, 13.2360, ProntoSoccorsi.areas.first { it.id == "friuli" }.parse(fixture("prontosoccorsi_friuli-venezia-giulia.json")), expanded = 0))
     }
     @Test fun outdated() = shoot("outdated") { List(old(milan())) }
+    /** Not recent, but not too old yet; and the end of the list, with a bookmark that the filter leaves out */
+    @Test fun end() = shoot("end") {
+        val s = milan(filter = Filter(special = false))
+        val aged = s.entries.map { it.copy(reading = it.reading?.copy(at = Instant.now().minusSeconds(3600), aging = 45)) }
+        val other = milan().entries.first { it.minor && it.reading != null }.copy(bookmarked = true)
+        List(s.copy(entries = aged + other, further = true), scroll = aged.size)
+    }
     @Test @Config(qualifiers = "it-rIT-w411dp-h1500dp-xhdpi")
     fun emergencyItalian() = shoot("emergency-it") { EmergencyScreen {} }
     @Test fun emergency() = shoot("emergency", dark = true) { EmergencyScreen {} }

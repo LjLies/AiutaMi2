@@ -5,6 +5,7 @@ package io.github.ljlies.aiutami
 
 import android.content.Context
 import androidx.core.content.edit
+import io.github.ljlies.aiutami.er.Balance
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Filter
@@ -29,9 +30,9 @@ class Settings(context: Context) {
             putStringSet("kinds", v.kinds.map { it.name }.toSet())
         }
 
-    /** Extra kilometres worth travelling to find an empty emergency room instead of an overcrowded one */
+    /** Extra kilometres worth travelling to find an empty emergency room instead of an overcrowded one, or [Balance.AUTOMATIC] */
     var worth: Int
-        get() = prefs.getInt("worth_km", 10)
+        get() = prefs.getInt("worth_km", Balance.AUTOMATIC)
         set(v) = prefs.edit { putInt("worth_km", v) }
 
     /**

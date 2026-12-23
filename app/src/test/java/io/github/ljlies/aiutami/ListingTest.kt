@@ -129,6 +129,15 @@ class ListingTest {
         assertEquals(Balance(20).cost(Balance.Option(5.0, Crowding(400, ""), general)), 25.0, 0.001)
     }
 
+    /** Milan, Crema, and the mountains */
+    @Test
+    fun worthDependsOnDensity() {
+        assertEquals(5, Balance.worth(listOf(3000.0, 1300.0, 1600.0)))
+        assertEquals(18, Balance.worth(listOf(500.0, 17_600.0, 16_000.0, 30_000.0)))
+        assertEquals(20, Balance.worth(listOf(1000.0, 34_000.0, 60_000.0)))
+        assertEquals(20, Balance.worth(listOf(1000.0)))
+    }
+
     /** As many as are of use, wherever one is: a city's within 10 km, the country's nearest ones, never an endless list. */
     @Test
     fun nearbyDependsOnDensity() {
@@ -141,6 +150,10 @@ class ListingTest {
         assertEquals(1, shown(300.0))
         assertEquals(0, shown())
         assertEquals(Listing.MOST, shown(*DoubleArray(80) { 0.1 * it }))
+        // Further ones only when asked for
+        val sparse = List(40) { entry("$it", 5.0 * it, null) }
+        assertEquals(18, Listing.nearby(sparse, 1).size)
+        assertEquals(40, Listing.nearby(sparse, 9).size)
         // Specialised ones that weren't asked for don't make up the number
         val mixed = List(10) { entry("e$it", 11.0 + it, null, eyes).copy(minor = true) } + entry("g1", 12.0, null) + entry("g2", 25.0, null) + entry("g3", 40.0, null)
         assertTrue(Listing.nearby(mixed).any { it.key == "g3" })

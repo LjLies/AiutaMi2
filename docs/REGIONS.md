@@ -40,10 +40,11 @@ crawlers to stay out of `/api/`, so don't harvest it: the app only asks for the 
 - **areas whose own service didn't answer from here** (Friuli Venezia Giulia, Cosenza, Caserta) or gives
   more than an app should fetch (Vercelli). To replace one with a plugin of its own, remove it from
   `ProntoSoccorsi.areas`; bookmarks find their emergency room again by its place;
-- **Lombardy**, without credentials or while the region's service doesn't answer. `LombardiaBackup` has a table from its
-  ids to the region's.
+- **every other area it has, while its own service doesn't answer** or leaves out a hospital, and Lombardy
+  without credentials. `Backup.kt` has tables from the site's ids to each service's. South-east
+  Tuscany is the only service without a backup. After a failure the service is left alone for five minutes.
 
-It isn't used for the other areas it has: their own services answer, are fresher and say more. It also
+The services come first because they are fresher and say more. `LiveTest` prints the two side by side. The site also
 has Catanzaro, but stuck at 16 November 2026.
 
 Services that were tried and didn't answer from outside Italy, so may be worth another look from there:

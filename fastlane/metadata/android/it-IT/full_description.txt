@@ -14,6 +14,6 @@
 
 L'affollamento è un'indicazione approssimativa: le regioni lo misurano in modi diversi, e dove pubblicano solo il numero di persone l'app lo stima, e lo dice. Si viene visitati secondo l'urgenza, quindi non dice quanto aspetteresti. I dati vengono da siti e sistemi delle aziende sanitarie, non tutti pensati per altre app, quindi possono essere in ritardo o smettere di funzionare.
 
-La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI). Per alcune zone, e per la Lombardia quando il suo servizio non si può usare, l'app chiede a prontosoccorsi.it, un sito indipendente che raccoglie i dati delle aziende sanitarie.
+La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI). Per alcune zone, e quando un servizio non risponde, l'app chiede a prontosoccorsi.it, un sito indipendente che raccoglie i dati delle aziende sanitarie.
 
 AiutaMi non è affiliata a nessuna regione, azienda sanitaria o ospedale.

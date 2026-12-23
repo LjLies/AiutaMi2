@@ -18,7 +18,9 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -33,6 +35,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.WebHttp
+import io.github.ljlies.aiutami.regions.Backup
 import io.github.ljlies.aiutami.regions.Lombardia
 import org.json.JSONObject
 import org.junit.After
@@ -60,6 +63,7 @@ class AppTest {
     @Before
     fun setUp() {
         Lombardia.client = "test"
+        Backup.reset()
         WebHttp.current = io.github.ljlies.aiutami.er.Http { q ->
             when {
                 "token" in q.url -> """{"access_token":"t","expires_in":1611}"""
@@ -90,8 +94,10 @@ class AppTest {
     private lateinit var kept: Application
 
     private lateinit var back: () -> Unit
+    private lateinit var scenario: ActivityScenario<MainActivity>
 
     private fun run(test: () -> Unit) = ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        this.scenario = scenario
         back = { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() } }
         scenario.onActivity { kept = ViewModelProvider(it)[AppViewModel::class.java].getApplication() }
         test()
@@ -199,7 +205,7 @@ class AppTest {
             waitFor("157%")
             compose.onNodeWithText("Specialised").performClick()
             compose.waitUntil(20_000) { compose.onAllNodesWithText("Paediatric").fetchSemanticsNodes().isEmpty() }
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Search for others"))
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("More distant"))
             val address = hasText(last.getString("indirizzo"), substring = true)
             compose.onAllNodes(address).assertCountEquals(0)
             compose.onAllNodesWithText("Less crowded", substring = true).onLast().performClick()
@@ -211,6 +217,45 @@ class AppTest {
             back()
             compose.mainClock.advanceTimeBy(3_000)
             compose.onAllNodesWithText("Less crowded", substring = true).onLast().assertIsDisplayed()
+        }
+    }
+
+    /** Further ones only when asked for, and back to the start. */
+    @Test
+    fun moreDistantAndBack() {
+        run {
+            waitFor("157%")
+            val list = compose.onNode(hasScrollToIndexAction())
+            val end = hasText("These are the emergency rooms within 10 km.")
+            list.performScrollToNode(end)
+            list.performScrollToNode(hasText("More distant"))
+            compose.onNodeWithText("More distant").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodes(end).fetchSemanticsNodes().isEmpty() }
+            list.performScrollToNode(hasText("Nearby"))
+            compose.onNodeWithText("Nearby").performClick()
+            waitFor("Policlinico Milano")
+            compose.onNodeWithText("Policlinico Milano").assertIsDisplayed()
+            compose.onNodeWithText("Best balance").assertIsDisplayed()
+            list.performScrollToNode(end)
+        }
+    }
+
+    /** A bookmarked one doesn't disappear for a filter, and the list for another language stays where it was. */
+    @Test
+    fun bookmarkOutsideFilter() {
+        run {
+            waitFor("157%")
+            val list = compose.onNode(hasScrollToIndexAction())
+            compose.onAllNodesWithContentDescription("Add to bookmarks").onFirst().performClick()
+            waitFor(hasContentDescription("Remove from bookmarks"))
+            val name = Settings(kept).bookmarks.single().name
+            compose.onNodeWithText("General").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodesWithText("157%").fetchSemanticsNodes().isEmpty() }
+            list.performScrollToNode(hasText(name))
+            compose.onNodeWithContentDescription("Remove from bookmarks").assertIsDisplayed()
+            scenario.recreate()
+            waitFor(hasText(name))
+            compose.onNodeWithText(name).assertIsDisplayed()
         }
     }
 

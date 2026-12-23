@@ -9,10 +9,10 @@ import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Reading
 import io.github.ljlies.aiutami.regions.AltoAdige
+import io.github.ljlies.aiutami.regions.Backup
 import io.github.ljlies.aiutami.regions.Liguria
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lombardia
-import io.github.ljlies.aiutami.regions.LombardiaBackup
 import io.github.ljlies.aiutami.regions.Bologna
 import io.github.ljlies.aiutami.regions.Fatebenefratelli
 import io.github.ljlies.aiutami.regions.Ferrara
@@ -44,7 +44,10 @@ fun fixture(name: String): String = object {}.javaClass.classLoader!!.getResourc
 @Config(sdk = [35])
 class RegionsTest {
     @Before
-    fun setUp() { Lombardia.client = "test" }
+    fun setUp() {
+        Lombardia.client = "test"
+        Backup.reset()
+    }
 
     @After
     fun tearDown() { Lombardia.client = BuildConfig.LOMBARDY_CLIENT }
@@ -103,41 +106,58 @@ class RegionsTest {
 
     /** Another site's figures, while the region's own service is down. */
     @Test
-    fun lombardyFallsBack() {
-        Lombardia.pausedUntil = 0
+    fun backup() {
         val asked = mutableListOf<String>()
         var backup = fixture("prontosoccorsi_lombardia.json")
         val http = Http { q ->
             asked += q.url
             if ("prontosoccorsi.it" in q.url) backup else throw HttpError(503)
         }
-        try {
-            val all = Lombardia.fetch(emptyList(), http)
-            // The same key as from the region, so the same card and bookmark
-            val policlinico = all.at("lombardia:156301").reading
-            assertEquals("prontosoccorsi.it", policlinico.via)
-            assertTrue(policlinico.crowding!!.estimated)
-            assertEquals(listOf("red", "orange", "azure", "green", "white"), policlinico.counts.map { it.code.id })
-            assertNull(all.at("lombardia:33697437").facility.lat)
-            // The region's isn't waited for again at once
-            asked.clear()
-            Lombardia.fetch(emptyList(), http)
-            assertEquals(1, asked.size)
-            // Nor ever, by a build without its credentials
-            Lombardia.pausedUntil = 0
-            Lombardia.client = ""
-            asked.clear()
-            Lombardia.fetch(emptyList(), http)
-            assertEquals(1, asked.size)
-            Lombardia.client = "test"
-            // Without a backup either, it's a failure, and the region's is tried the next time
-            Lombardia.pausedUntil = 0
-            backup = "{}"
-            assertThrows(HttpError::class.java) { Lombardia.fetch(emptyList(), http) }
-            assertEquals(0, Lombardia.pausedUntil)
-        } finally {
-            Lombardia.pausedUntil = 0
+        val all = Backup.fetch(Lombardia, emptyList(), http)
+        // The same key as from the region, so the same card and bookmark
+        val policlinico = all.at("lombardia:156301").reading
+        assertEquals("prontosoccorsi.it", policlinico.via)
+        assertTrue(policlinico.crowding!!.estimated)
+        assertEquals(listOf("red", "orange", "azure", "green", "white"), policlinico.counts.map { it.code.id })
+        assertNull(all.at("lombardia:33697437").facility.lat)
+        // The region's isn't waited for again at once
+        assertTrue(Backup.replaces(Lombardia))
+        asked.clear()
+        Backup.fetch(Lombardia, emptyList(), http)
+        assertEquals(1, asked.size)
+        // Nor ever, by a build without its credentials
+        Backup.reset()
+        Lombardia.client = ""
+        asked.clear()
+        Backup.fetch(Lombardia, emptyList(), http)
+        assertEquals(1, asked.size)
+        Lombardia.client = "test"
+        // Without a backup either, it's a failure, and the region's is tried the next time
+        Backup.reset()
+        backup = "{}"
+        assertThrows(HttpError::class.java) { Backup.fetch(Lombardia, emptyList(), http) }
+        assertEquals(false, Backup.replaces(Lombardia))
+    }
+
+    /** One hospital's service is down, the other's isn't. */
+    @Test
+    fun backupForTheMissing() {
+        val both = listOf("napoli", "benevento").map { Facility("fatebenefratelli:$it") }
+        val all = Backup.fetch(Fatebenefratelli, both) { q ->
+            when {
+                "prontosoccorsi.it" in q.url -> fixture("prontosoccorsi_campania-caserta.json").replace(Regex("\"id\": *343"), "\"id\": 341")
+                "napoli" in q.url -> throw HttpError(500)
+                else -> fixture("fatebenefratelli_benevento.json")
+            }
         }
+        assertEquals(2, all.size)
+        assertEquals("prontosoccorsi.it", all.at("fatebenefratelli:napoli").reading.via)
+        assertNull(all.at("fatebenefratelli:benevento").reading.via)
+        assertEquals(false, Backup.replaces(Fatebenefratelli))
+        // Here the site takes everyone for waiting
+        val bolzano = Backup.parse(AltoAdige, fixture("prontosoccorsi_lombardia.json").replace(Regex("\"id\": *246,"), "\"id\": 107,")).at("altoadige:041001").reading
+        assertNull(bolzano.waiting)
+        assertEquals(58, bolzano.total)
     }
 
     /** The region's service has this one where another hospital is. */
@@ -331,7 +351,7 @@ class RegionsTest {
         val page = "<html><body>Sito in manutenzione</body></html>"
         for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Lazio::parse, Bologna::parse, Romagna::parse, Ferrara::parse,
             ToscanaCentro::parse, ValleDAosta::parse, PalermoTrapani::parse, { Fatebenefratelli.fetch(listOf(Facility("fatebenefratelli:napoli"))) { page } },
-            { Veneto.fetch(emptyList()) { page } }, LombardiaBackup::parse, ProntoSoccorsi.areas[0]::parse)) {
+            { Veneto.fetch(emptyList()) { page } }, { Backup.parse(Lombardia, it) }, ProntoSoccorsi.areas[0]::parse)) {
             try {
                 parse(page)
             } catch (e: Exception) {

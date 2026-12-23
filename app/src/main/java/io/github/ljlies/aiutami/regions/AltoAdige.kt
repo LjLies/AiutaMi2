@@ -26,7 +26,7 @@ object AltoAdige : Region {
 
     private const val DATA = "https://dati.retecivica.bz.it/services/PS_Queue/json"
     private val BLUE = TriageCode("blue", 0xFF1E63C4, Label.NOT_URGENT)
-    private val CODES = listOf(NationalTriage.RED, NationalTriage.ORANGE, NationalTriage.YELLOW, NationalTriage.GREEN, BLUE)
+    internal val CODES = listOf(NationalTriage.RED, NationalTriage.ORANGE, NationalTriage.YELLOW, NationalTriage.GREEN, BLUE)
 
     override fun fetch(wanted: List<Facility>, http: Http): List<Live> = parse(http.get(DATA))
 

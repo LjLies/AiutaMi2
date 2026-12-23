@@ -40,13 +40,13 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
-            Row2(stringResource(R.string.settings_worth), stringResource(R.string.settings_worth_value, worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
+            Row2(stringResource(R.string.settings_worth), worthText(worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
             Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
         }
     }
     when (dialog) {
-        "worth" -> ChoiceDialog(stringResource(R.string.settings_worth), Balance.WORTH_CHOICES, worth, { stringResource(R.string.settings_worth_value, it) }) {
+        "worth" -> ChoiceDialog(stringResource(R.string.settings_worth), Balance.WORTH_CHOICES, worth, { worthText(it) }) {
             onWorth(it)
             dialog = null
         }
@@ -56,6 +56,10 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
         }
     }
 }
+
+@Composable
+private fun worthText(km: Int): String =
+    if (km == Balance.AUTOMATIC) stringResource(R.string.settings_worth_auto) else stringResource(R.string.settings_worth_value, km)
 
 @Composable
 private fun languageName(tag: String): String = when (tag) {

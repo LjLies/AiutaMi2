@@ -73,6 +73,7 @@
     <string name="open_website">Service\'s website</string>
     <string name="settings_worth">How far to go for less crowding</string>
     <string name="settings_worth_value">Up to %1$d km more</string>
+    <string name="settings_worth_auto">Automatic: less in a city, more where they are sparse</string>
     <string name="settings_worth_desc">Used for the best balance and for the less crowded ones suggested further on</string>
     <string name="settings_language">Language</string>
     <string name="language_system">System default</string>
@@ -83,7 +84,7 @@
     <string name="about_crowding_title">Crowding</string>
     <string name="about_crowding" formatted="false">The percentage goes with the bar: 100% is an overcrowded emergency room, and there can be more. Regions measure crowding in different ways, or only publish how many people there are. The app puts them on one scale, that of the NEDOCS index, where 200 is 100%. Up to 25% is not crowded, up to 70% crowded, up to 100% very crowded, then extremely crowded. (Lombardy\'s own app says extremely crowded from 70%.) An open card also has the service\'s own figure. Where there\'s no index, the app estimates it from the number of people and marks it with ≈: compared with Lombardy\'s index, the estimate gives the right level 6 or 7 times in 10.</string>
     <string name="about_live_title">Live data</string>
-    <string name="about_live">Published by the services below, on websites and systems that aren\'t always meant for other apps: they can be late, wrong, or stop working. Some come through prontosoccorsi.it, an independent site that collects them; so do Lombardy\'s when the region\'s own service doesn\'t answer.</string>
+    <string name="about_live">Published by the services below, on websites and systems that aren\'t always meant for other apps: they can be late, wrong, or stop working. Some come through prontosoccorsi.it, an independent site that collects them; it also stands in for almost all of the others when they don\'t answer.</string>
     <string name="about_data_title">List of emergency rooms</string>
     <string name="about_data">Kept in the app, from the services above and, elsewhere, from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright). Some may be missing, closed or not have an emergency room at all.</string>
     <string name="about_privacy_title">Privacy</string>
@@ -97,7 +98,8 @@
     <string name="old_data">Outdated: data from %1$s</string>
     <string name="silent">No answer from: %1$s. Live data is missing or outdated.</string>
     <string name="end_of_list">These are the emergency rooms within %1$d km.</string>
-    <string name="search_others">Search for others</string>
+    <string name="list_nearby">Nearby</string>
+    <string name="list_further">More distant</string>
     <string name="triage_unassigned">Not assessed yet</string>
     <string name="emergency_button">112 Emergency</string>
     <string name="emergency_title">Whom to call</string>
