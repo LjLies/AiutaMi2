@@ -270,7 +270,7 @@ def live_rooms(folder):
 
     for r in load("lombardia.json")["output"]:
         yield {"key": "lombardia:" + r["id"], "name": tidy(re.sub(r"\s+PS Generale$", "", r["nome"])), "kinds": osm.kinds(r["nome"]),
-               "pos": (float(r["lat"]), float(r["lon"])), "address": tidy(r["indirizzo"] or "")}
+               "pos": (float(r["lat"]), float(r["lon"])), "address": tidy(r["indirizzo"] or ""), "phone": tidy(r.get("telefono") or "")}
     for page in load("veneto.json"):
         positions = json.loads(re.search(r"parseJSON\('(.*?)'\)", page).group(1).replace("\\'", "'"))
         for row, p in zip(re.split(r'<tr class="(?:pari|dispari)">', page)[1:], positions):
@@ -331,7 +331,7 @@ def main(folder, out):
                 print("NOT IN OSM", r["key"], element)
                 continue
             r["pos"], r["from_osm"] = found["pos"], "osm:" + element
-            r["address"], r["phone"] = r.get("address") or found["address"], found["phone"]
+            r["address"], r["phone"] = r.get("address") or found["address"], r.get("phone") or found["phone"]
         if not r.get("pos"):
             fits = lambda h: h["place"] and h["place"]["name"].split("/")[0] == r["city"] and (not r.get("match") or re.search(r["match"], h["name"], re.I))
             found = [h for h in rooms if fits(h)] or [h for h in hospitals if fits(h) and h["name"]]
