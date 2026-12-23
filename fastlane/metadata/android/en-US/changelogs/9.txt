@@ -1,2 +1,0 @@
-On setting off, the app asks if you're the patient: if so, on arrival the phone shows its medical info, even if locked, and announces it aloud
-Settings has a way to try it, and leads to the permission to open it on a locked phone if it's missing

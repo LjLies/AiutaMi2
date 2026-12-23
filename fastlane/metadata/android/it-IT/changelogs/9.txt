@@ -1,2 +1,0 @@
-Alla partenza l'app chiede se il paziente sei tu: se sì, all'arrivo il telefono mostra i dati medici, anche se è bloccato, e li annuncia ad alta voce
-Nelle Impostazioni si può provare, e si arriva al permesso per aprirli a telefono bloccato, se manca

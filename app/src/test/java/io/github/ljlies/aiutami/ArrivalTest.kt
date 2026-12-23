@@ -4,7 +4,10 @@
 package io.github.ljlies.aiutami
 
 import android.Manifest
+import android.app.ActivityManager
+import android.app.ActivityManager.RunningAppProcessInfo
 import android.app.Application
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.ComponentName
@@ -16,11 +19,11 @@ import android.location.Location
 import android.location.LocationManager
 import android.media.AudioManager
 import android.os.Looper
+import android.os.Process
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
-import io.github.ljlies.aiutami.medical.ArrivalActivity
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.channels.Channel
@@ -46,11 +49,19 @@ import java.time.Duration
 class ArrivalTest {
     private val app: Application = ApplicationProvider.getApplicationContext()
     private val hospital = Facility("test:1", "Policlinico", setOf(Kind.GENERAL), 45.459225, 9.196419, "", "Milano", "MI", "")
+    private val other = hospital.copy(key = "test:2", lat = hospital.lat!! + 5_000 / 111_195.0)
     private val audio = app.getSystemService(AudioManager::class.java)
     private val notifications = app.getSystemService(NotificationManager::class.java)
 
     @Before
-    fun quiet() = audio.setStreamVolume(AudioManager.STREAM_ALARM, 1, 0)
+    fun quiet() {
+        audio.setStreamVolume(AudioManager.STREAM_ALARM, 1, 0)
+        // Another app is on screen
+        shadowOf(app.getSystemService(ActivityManager::class.java)).setProcesses(listOf(RunningAppProcessInfo(app.packageName, Process.myPid(), null).apply {
+            uid = Process.myUid()
+            importance = RunningAppProcessInfo.IMPORTANCE_FOREGROUND_SERVICE
+        }))
+    }
 
     /** So many metres north of the hospital */
     private fun at(metres: Double, accuracy: Float = 10f, age: Long = 0) = Location(LocationManager.GPS_PROVIDER).also {
@@ -71,26 +82,37 @@ class ArrivalTest {
         shadowOf(app.packageManager).addIntentFilterForActivity(name, IntentFilter(MedicalInfo.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) })
     }
 
-    @Test
-    fun there() {
-        assertEquals(true, Arrival.there(at(150.0), hospital))
-        assertEquals(false, Arrival.there(at(400.0), hospital))
-        assertNull("in between", Arrival.there(at(250.0), hospital))
-        assertNull("vague", Arrival.there(at(0.0, accuracy = 800f), hospital))
-        assertNull("old", Arrival.there(at(0.0, age = 600_000), hospital))
-    }
-
-    private fun arrives(vararg metres: Double): Boolean = runBlocking {
+    /** Metres north of the hospital, by seconds; true if it was reached within a second of the last one. */
+    private fun arrives(vararg way: Pair<Int, Double>, provider: String = LocationManager.GPS_PROVIDER, accuracy: Float = 10f): Boolean = runBlocking {
         val positions = Channel<Location>(Channel.UNLIMITED)
-        metres.forEach { positions.send(at(it)) }
-        withTimeoutOrNull(1_000) { Arrival.await(positions.receiveAsFlow(), hospital, stay = 100) } != null
+        val last = way.last().first
+        for ((second, metres) in way) positions.send(at(metres, accuracy, age = (last - second) * 1000L).also { it.provider = provider })
+        withTimeoutOrNull(1_000) { Arrival(hospital, listOf(hospital, other), stay = 100, stand = 60_000).await(positions.receiveAsFlow()) } != null
     }
 
     @Test
     fun staysToArrive() {
-        assertTrue("a single position, then indoors", arrives(2_000.0, 100.0))
-        assertFalse("driving past", arrives(2_000.0, 100.0, 900.0))
-        assertFalse(arrives(2_000.0))
+        assertTrue("a single position, then indoors", arrives(0 to 2_000.0, 30 to 100.0))
+        assertFalse("driving past", arrives(0 to 2_000.0, 10 to 100.0, 30 to 900.0))
+        assertFalse(arrives(0 to 2_000.0))
+        assertFalse("vague", arrives(0 to 0.0, accuracy = 800f))
+        assertFalse("old", arrives(0 to 100.0, 600 to 250.0))
+    }
+
+    @Test
+    fun anotherOne() {
+        assertTrue("standing still", arrives(0 to 5_010.0, 35 to 5_000.0, 60 to 5_005.0))
+        assertFalse("a single position", arrives(0 to 5_000.0))
+        assertFalse("in a queue of cars", arrives(0 to 4_850.0, 30 to 4_950.0, 60 to 5_050.0))
+    }
+
+    /** With GPS, a network position elsewhere doesn't call off an arrival. */
+    @Test
+    fun networkIsLessTrusted() = runBlocking {
+        val positions = Channel<Location>(Channel.UNLIMITED)
+        positions.send(at(50.0, age = 5_000))
+        positions.send(at(3_000.0).also { it.provider = LocationManager.NETWORK_PROVIDER })
+        assertNotNull(withTimeoutOrNull(1_000) { Arrival(hospital, emptyList(), stay = 100).await(positions.receiveAsFlow()) })
     }
 
     @Test
@@ -107,7 +129,13 @@ class ArrivalTest {
         shadowOf(app.getSystemService(LocationManager::class.java)).setProviderEnabled(LocationManager.GPS_PROVIDER, true)
         ArrivalService.follow(app, hospital)
         it.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
-        shadowOf(Looper.getMainLooper()).idle()
+        // The catalogue is read in the background, first
+        val lm = shadowOf(app.getSystemService(LocationManager::class.java))
+        for (i in 1..500) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (lm.getLocationRequests(LocationManager.GPS_PROVIDER).isNotEmpty()) break
+            Thread.sleep(20)
+        }
     }
 
     private fun arrive() {
@@ -116,7 +144,9 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(Arrival.STAY_MS + 100))
     }
 
+    /** On Android 13, where full-screen notifications need no further permission */
     @Test
+    @Config(sdk = [33])
     fun arrival() {
         installMedicalInfo()
         val service = follow()
@@ -126,7 +156,9 @@ class ArrivalTest {
         arrive()
         val n: Notification = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
         assertNotNull(n.fullScreenIntent)
-        assertEquals(ArrivalActivity::class.java.name, shadowOf(n.fullScreenIntent).savedIntent.component!!.className)
+        // Straight to the system's screen, or a locked phone would ask to be unlocked
+        for (i in listOf(n.contentIntent, n.fullScreenIntent)) assertEquals("com.android.emergency", shadowOf(i).savedIntent.component!!.packageName)
+        assertEquals("stays after a tap", 0, n.flags and Notification.FLAG_AUTO_CANCEL)
         // Loud while speaking, then as it was
         assertEquals(audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), audio.getStreamVolume(AudioManager.STREAM_ALARM))
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
@@ -141,10 +173,32 @@ class ArrivalTest {
         assertNotNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
-        Robolectric.buildActivity(ArrivalActivity::class.java).setup()
-        assertEquals("com.android.emergency", shadowOf(app).nextStartedActivity.component!!.packageName)
-        shadowOf(Looper.getMainLooper()).idle()
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    /** Without that permission, there's still the notification to tap, and nothing to wait for. */
+    @Test
+    fun arrivalWithoutFullScreen() {
+        installMedicalInfo()
+        val service = follow()
+        arrive()
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+        val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
+        assertEquals("com.android.emergency", shadowOf(n.contentIntent).savedIntent.component!!.packageName)
+    }
+
+    @Test
+    fun lockedArrival() {
+        installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        val service = follow()
+        arrive()
+        assertNotNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID).fullScreenIntent)
+        // Shown already: nothing more when the screen goes off
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+        assertNotNull("stays", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
     }
 
     @Test

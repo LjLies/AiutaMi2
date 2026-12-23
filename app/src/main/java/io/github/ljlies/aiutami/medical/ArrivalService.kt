@@ -5,6 +5,7 @@ package io.github.ljlies.aiutami.medical
 
 import android.Manifest
 import android.app.ActivityManager
+import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -16,7 +17,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
+import android.location.Location
 import android.net.Uri
+import android.os.BatteryManager
 import android.os.Build
 import android.os.IBinder
 import android.os.PowerManager
@@ -31,23 +34,28 @@ import io.github.ljlies.aiutami.er.Arrival
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Locations
+import io.github.ljlies.aiutami.ui.distanceText
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Follows the way to an emergency room, while another app navigates or the screen is off, and on
- * arrival shows the phone's medical information ([ArrivalActivity]) and says so aloud. Started from
- * the app each time, by the patient: on somebody else's phone it would show the wrong person's.
+ * arrival shows the phone's medical information and says so aloud. Only the patient's own phone has
+ * the right one, so it's up to them to start it.
  */
 class ArrivalService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -74,6 +82,7 @@ class ArrivalService : Service() {
                 following = null
                 _destination.value = null
                 ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                for (id in listOf(ARRIVED_ID, AGAIN_ID)) notifications.cancel(id)
                 endIfIdle()
             }
         }
@@ -96,21 +105,22 @@ class ArrivalService : Service() {
             return
         }
         for (id in listOf(ARRIVED_ID, AGAIN_ID)) notifications.cancel(id)
-        seen.value = false
         _destination.value = f?.key
         following?.cancel()
         following = scope.launch {
-            // Every position, even without moving: the first ones may be too vague
             val arrived = withTimeoutOrNull(LONGEST_MS) {
                 if (f == null) {
                     awake.acquire(AWAKE_MS)
                     delay(TRIAL_MS)
-                } else Arrival.await(Locations.updates(this@ArrivalService, minMetres = 0f), f) { awake.acquire(AWAKE_MS) }
+                } else {
+                    val all = withContext(Dispatchers.IO) { Catalogue.get(this@ArrivalService) }
+                    Arrival(f, all).await(positions(f)) { awake.acquire(AWAKE_MS) }
+                }
             }
             _destination.value = null
             if (arrived != null) {
                 say()
-                showUntilSeen()
+                show()
                 speaking?.join()
             }
             following = null
@@ -119,16 +129,39 @@ class ArrivalService : Service() {
         }
     }
 
+    /** More often when closer, and less with a low battery: the patient may have no charger in hospital. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun positions(f: Facility): Flow<Location> {
+        val interval = MutableStateFlow(NEAR_INTERVAL_MS)
+        var shown: String? = null
+        // Every position, even without moving: the first ones may be too vague
+        return interval.flatMapLatest { Locations.updates(this, it, 0f) }.onEach { at ->
+            val metres = Arrival.metres(at, f)
+            val battery = getSystemService(BatteryManager::class.java).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
+            val low = getSystemService(PowerManager::class.java).isPowerSaveMode || battery in 1..LOW_BATTERY
+            interval.value = (if (metres > FAR) FAR_INTERVAL_MS else NEAR_INTERVAL_MS) * if (low) 2 else 1
+            val distance = distanceText(metres)
+            if (distance != shown) try {
+                shown = distance
+                notifications.notify(FOLLOWING_ID, followingNotification(f, distance))
+            } catch (e: SecurityException) {
+                // Notifications aren't allowed
+            }
+        }
+    }
+
     /**
-     * With the phone locked or the screen off, the notification opens the medical information by
-     * itself; in use, it shows on top of the other app, to be tapped: Android doesn't let an app
-     * that isn't on screen do more. If it hasn't been by the time the screen goes off, it's posted
-     * again, as a new one, and this time it opens.
+     * The notification opens Android's screen directly, with nothing of the app's in between: that's
+     * what makes it work on a locked phone without unlocking. If Android allows it (a permission,
+     * from 14), on a locked phone it also opens by itself; in use, it shows on top of the other app,
+     * to be tapped. Then it opens by itself as soon as the screen goes off, posted as a new one.
      */
-    private suspend fun showUntilSeen() {
+    private suspend fun show() {
+        val inUse = getSystemService(PowerManager::class.java).isInteractive && !getSystemService(KeyguardManager::class.java).isKeyguardLocked
         foreground(ARRIVED_ID, arrivedNotification())
         val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
-        if (state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) startActivity(ArrivalActivity.intent(this))
+        if (inUse && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) return MedicalInfo.open(this)
+        if (!inUse || !opensWhenLocked(this)) return
         val screenOff = CompletableDeferred<Unit>()
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
@@ -138,19 +171,13 @@ class ArrivalService : Service() {
         }
         ContextCompat.registerReceiver(this, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         try {
-            withTimeoutOrNull(UNSEEN_MS) {
-                val again = launch {
-                    screenOff.await()
-                    // Until the system considers it off
-                    delay(SCREEN_OFF_MS)
-                    foreground(AGAIN_ID, arrivedNotification())
-                }
-                seen.first { it }
-                again.cancel()
-            }
+            if (withTimeoutOrNull(SCREEN_ON_MS) { screenOff.await() } == null) return
         } finally {
             unregisterReceiver(receiver)
         }
+        // Until the system considers it off
+        delay(SCREEN_OFF_MS)
+        foreground(AGAIN_ID, arrivedNotification())
     }
 
     private fun say() {
@@ -180,10 +207,11 @@ class ArrivalService : Service() {
     private fun action(name: String, code: Int) =
         PendingIntent.getService(this, code, Intent(this, ArrivalService::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE)
 
-    private fun followingNotification(f: Facility?): Notification = builder(FOLLOWING)
+    private fun followingNotification(f: Facility?, distance: String? = null): Notification = builder(FOLLOWING)
         .setContentTitle(words.getString(if (f == null) R.string.settings_arrival else R.string.following_title))
-        .setContentText(f?.name ?: words.getString(R.string.trial_soon))
+        .setContentText(if (f == null) words.getString(R.string.trial_soon) else f.name + " · " + (distance ?: words.getString(R.string.following_wait)))
         .setOngoing(true)
+        .setOnlyAlertOnce(true)
         .setContentIntent(PendingIntent.getActivity(
             this, 0, Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE,
         ))
@@ -191,18 +219,21 @@ class ArrivalService : Service() {
         .build()
 
     private fun arrivedNotification(): Notification {
-        val open = PendingIntent.getActivity(this, 2, ArrivalActivity.intent(this), PendingIntent.FLAG_IMMUTABLE)
+        val open = MedicalInfo.screen(this)?.let { PendingIntent.getActivity(this, 2, it, PendingIntent.FLAG_IMMUTABLE) }
         return builder(ARRIVED)
             .setContentTitle(words.getString(R.string.arrived_title))
             .setContentText(words.getString(R.string.arrived_text))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(words.getString(R.string.arrived_text) + "\n" + words.getString(R.string.arrived_otherwise)))
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(open)
             .setFullScreenIntent(open, true)
-            .setTimeoutAfter(LONGEST_MS)
-            .setDeleteIntent(action(STOP, 4))
-            // The staff may only come later, and the patient may not be able to speak
+            // It stays after a tap, for whoever comes next, until it's called off
+            .setOngoing(true)
+            .setTimeoutAfter(KEPT_MS)
+            // The patient may not be able to speak
             .addAction(0, words.getString(R.string.arrived_say), action(SAY, 3))
+            .addAction(0, words.getString(R.string.arrived_remove), action(STOP, 1))
             .build()
     }
 
@@ -226,12 +257,14 @@ class ArrivalService : Service() {
         private const val FACILITY = "facility"
         private const val LONGEST_MS = 4 * 3600_000L
         private const val AWAKE_MS = 60_000L
-        private const val UNSEEN_MS = 3600_000L
+        private const val KEPT_MS = 12 * 3600_000L
+        private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
         const val TRIAL_MS = 10_000L
-
-        /** Whether [ArrivalActivity] has been on screen since the last arrival */
-        val seen = MutableStateFlow(false)
+        private const val NEAR_INTERVAL_MS = 10_000L
+        private const val FAR_INTERVAL_MS = 30_000L
+        private const val FAR = 5_000.0
+        private const val LOW_BATTERY = 20
 
         private val _destination = MutableStateFlow<String?>(null)
         /** Key of the emergency room being followed */
@@ -247,11 +280,6 @@ class ArrivalService : Service() {
 
         fun stop(context: Context) {
             context.startService(Intent(context, ArrivalService::class.java).setAction(STOP))
-        }
-
-        /** Announces it, now. */
-        fun say(context: Context) {
-            context.startService(Intent(context, ArrivalService::class.java).setAction(SAY))
         }
 
         /** The same as on arrival, in a moment: there's time to lock the phone. */

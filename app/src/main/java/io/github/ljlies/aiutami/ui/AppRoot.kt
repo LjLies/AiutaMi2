@@ -45,7 +45,9 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ljlies.aiutami.AppViewModel
+import io.github.ljlies.aiutami.Patient
 import io.github.ljlies.aiutami.R
+import io.github.ljlies.aiutami.Settings
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Compass
 import io.github.ljlies.aiutami.er.Facility
@@ -96,8 +98,12 @@ fun AppRoot(vm: AppViewModel) {
         goingTo = where
         askArrival.launch(if (Build.VERSION.SDK_INT >= 33) LOCATION + Manifest.permission.POST_NOTIFICATIONS else LOCATION)
     }
-    fun navigate(f: Facility) {
-        if (medicalInfo && f.placed && f.key != destination) asking = Catalogue.format(f) else context.navigateTo(f)
+    val settings = remember { Settings(context) }
+    var patient by remember { mutableStateOf(settings.patient) }
+    fun navigate(f: Facility) = when {
+        !medicalInfo || !f.placed || f.key == destination || patient == Patient.NEVER -> context.navigateTo(f)
+        patient == Patient.ALWAYS -> askArrival(Catalogue.format(f))
+        else -> asking = Catalogue.format(f)
     }
     asking?.let { where ->
         PatientDialog(
@@ -147,7 +153,10 @@ fun AppRoot(vm: AppViewModel) {
             Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN })
             Screen.SETTINGS -> SettingsScreen(
                 state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT },
-                onTryArrival = if (medicalInfo) ({ askArrival(TRIAL) }) else null,
+                arrival = if (!medicalInfo) null else ArrivalSettings(patient, onTry = { askArrival(TRIAL) }) {
+                    settings.patient = it
+                    patient = it
+                },
             )
             Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
         }

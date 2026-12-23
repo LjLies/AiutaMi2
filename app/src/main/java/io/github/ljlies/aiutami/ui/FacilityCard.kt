@@ -178,7 +178,7 @@ private fun where(e: Entry): String {
     return (listOf(e.metres?.let(::distanceText), town) + kinds).filterNotNull().joinToString(" · ")
 }
 
-private fun distanceText(metres: Double) = if (metres < 995) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000)
+internal fun distanceText(metres: Double) = if (metres < 995) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000)
 
 /**
  * The level in words and how many people are waiting, the same whether the card is open or not; or

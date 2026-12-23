@@ -33,7 +33,7 @@ import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
-import io.github.ljlies.aiutami.ui.ArrivalScreen
+import io.github.ljlies.aiutami.ui.ArrivalSettings
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
 import io.github.ljlies.aiutami.ui.SettingsScreen
@@ -114,14 +114,15 @@ class ScreenshotTest {
     @Test fun balance() = shoot("balance") { List(milan(Sort.BALANCE), heading = null) }
     @Test fun pediatric() = shoot("pediatric") { List(milan(filter = Filter(general = false, kinds = setOf(Kind.PEDIATRIC)))) }
     @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(destination = it.entries[0].key) }) }
-    @Test fun arrived() = shoot("arrived") { ArrivalScreen(RuntimeEnvironment.getApplication().resources, {}, {}) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
+    fun settingsArrival() = shoot("settings-arrival") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, ArrivalSettings(Patient.ASK, {}) {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
     @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
-    @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, {}) }
+    @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}) }
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun romeItalian() = shoot("rome-it") { List(rome()) }

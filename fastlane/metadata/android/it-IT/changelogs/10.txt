@@ -1,0 +1,3 @@
+Alla partenza l'app chiede se il paziente sei tu (nelle Impostazioni può essere sempre o mai): se sì, all'arrivo una notifica apre i dati medici del telefono, anche se è bloccato, e una voce lo dice
+Funziona anche in un altro pronto soccorso, se finisci lì
+Dalle Impostazioni si possono compilare i dati e fare una prova

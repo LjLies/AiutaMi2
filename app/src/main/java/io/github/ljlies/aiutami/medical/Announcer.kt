@@ -24,8 +24,8 @@ import java.util.Locale
 object Announcer {
     // For the staff, so in Italian whatever the app's language; in English only if there's no Italian voice
     private val WORDS = listOf(
-        Locale.ITALIAN to "Attenzione: dati medici del paziente su questo telefono.",
-        Locale.ENGLISH to "Attention: the patient's medical information is on this phone.",
+        Locale.ITALIAN to "Dati medici di emergenza sul telefono.",
+        Locale.ENGLISH to "Emergency medical information on this phone.",
     )
     private const val STREAM = AudioManager.STREAM_ALARM
     private const val START_MS = 8_000L
@@ -35,6 +35,8 @@ object Announcer {
     suspend fun say(context: Context) {
         val audio = context.getSystemService(AudioManager::class.java)
         val sound = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
+        // Not into a call: it may be the one to 112
+        if (audio.mode == AudioManager.MODE_IN_CALL || audio.mode == AudioManager.MODE_IN_COMMUNICATION) return
         // Music and the navigation app's voice make way
         val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(sound).build()
         val before = audio.getStreamVolume(STREAM)

@@ -34,20 +34,35 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.ljlies.aiutami.Patient
 import io.github.ljlies.aiutami.R
 import io.github.ljlies.aiutami.er.Balance
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.MedicalInfo
+
+/** Only on phones whose medical information can be shown */
+class ArrivalSettings(val patient: Patient, val onTry: () -> Unit, val onPatient: (Patient) -> Unit)
+
+private fun patientName(p: Patient) = when (p) {
+    Patient.ASK -> R.string.patient_ask
+    Patient.ALWAYS -> R.string.patient_always
+    Patient.NEVER -> R.string.patient_never
+}
 
 @Composable
-fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, onTryArrival: (() -> Unit)? = null) {
+fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, arrival: ArrivalSettings? = null) {
     val context = LocalContext.current
     var dialog by remember { mutableStateOf<String?>(null) }
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             Row2(stringResource(R.string.settings_worth), worthText(worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
-            onTryArrival?.let {
-                Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it)
+            arrival?.let {
+                Row2(stringResource(R.string.settings_patient), stringResource(patientName(it.patient)) + "\n" + stringResource(R.string.settings_patient_desc)) { dialog = "patient" }
+                remember { MedicalInfo.editor(context) }?.let { editor ->
+                    Row2(stringResource(R.string.settings_fill), stringResource(R.string.settings_fill_desc)) { context.open(editor, R.string.settings_locked_none) }
+                }
+                Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it.onTry)
                 if (Build.VERSION.SDK_INT >= 34 && !opensWhenLocked()) Row2(stringResource(R.string.settings_locked), stringResource(R.string.settings_locked_desc)) {
                     context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none)
                 }
@@ -59,6 +74,10 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
     when (dialog) {
         "worth" -> ChoiceDialog(stringResource(R.string.settings_worth), Balance.WORTH_CHOICES, worth, { worthText(it) }) {
             onWorth(it)
+            dialog = null
+        }
+        "patient" -> ChoiceDialog(stringResource(R.string.settings_patient), Patient.entries, arrival!!.patient, { stringResource(patientName(it)) }) {
+            arrival.onPatient(it)
             dialog = null
         }
         "language" -> ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), language, { languageName(it) }) {

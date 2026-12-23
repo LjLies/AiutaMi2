@@ -42,15 +42,16 @@ or town. On each one:
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
   it to jump there and open its card; Back returns to the one you came from.
 
-**Are you the patient?** The app asks this as you set off. If you are, and this is your phone, on arrival it opens
-the emergency info kept in Android (allergies, medications, blood type, contacts) and says in Italian, loudly
-and once, that it's there. If the phone is locked, or as soon as the screen goes off, the info shows over the lock
-screen; if you're using another app, such as the navigation, tap the notification to open it. The announcement
-can be repeated, if you need to call the staff's attention. An open card says when this is on, and cancels it.
+**Are you the patient?** The app asks this as you set off, or never, or takes it for granted: that's up to you, in
+Settings. If you are, and this is your phone, on arrival a notification opens the emergency info kept in Android
+(allergies, medications, blood type, contacts), without unlocking the phone, and a voice says in Italian, loudly and
+once, that it's there. The notification stays for whoever comes next, and can repeat the announcement if you need
+to call the staff's attention. An open card says when this is on, and cancels it.
 
-Fill in the info in Android's settings, under Safety and emergency, and try it all from AiutaMi's Settings.
-Where Android doesn't let the app open anything on a locked phone, Settings leads to the permission. The question
-only comes up on phones that have Android's own emergency info screen.
+It also works at another emergency room, if you end up there and stay for a minute and a half. Fill in the info
+beforehand and try it all from Settings. There you can also let the info open by itself on a locked phone, which
+needs Android's permission for full-screen notifications. All this only appears on phones that have
+Android's own emergency info screen.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
