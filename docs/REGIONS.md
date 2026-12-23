@@ -104,3 +104,6 @@ services' lists, then from OpenStreetMap. That file is kept by hand: add a line 
 (first column of the catalogue), the number, the hospital's page if it has one, and where you found the
 number, then run `build.py` again. Prefer the hospital's switchboard, from its own or its agency's site.
 Street addresses missing elsewhere come from the Ministry of Health's list, in towns with one public hospital.
+
+OpenStreetMap doesn't say of every hospital that it has an emergency room. Those that are missing for this
+reason go in `ADDED` in `build.py`, with a line in `contacts.tsv`; those that have lost theirs go in `NO_LONGER`.

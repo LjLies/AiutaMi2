@@ -35,7 +35,7 @@ TRENTINO = {"001": "Trento", "004": "Borgo Valsugana", "005": "Cles", "006": "Ro
 ALTO_ADIGE = {"041001": "Bolzano", "041002": "Merano", "041004": "Bressanone", "041005": "Brunico", "041006": "Vipiteno", "041007": "San Candido", "041011": "Silandro"}
 TOSCANA_SUD_EST = {
     "Casentino Bibbiena": "Bibbiena", "La Fratta Cortona": "Cortona", "La Gruccia Montevarchi": "Montevarchi", "San Donato Arezzo": "Arezzo",
-    "Sansepolcro": "Sansepolcro", "Castel del Piano": "Castel del Piano", "F. Petruccioli Pitigliano": "Pitigliano", "Misericordia Grosseto": "Grosseto",
+    "Castel del Piano": "Castel del Piano", "F. Petruccioli Pitigliano": "Pitigliano", "Misericordia Grosseto": "Grosseto",
     "S. Andrea Massa Marittima": "Massa Marittima", "S. Giovanni di Dio Orbetello": "Orbetello", "Abbadia San Salvatore": "Abbadia San Salvatore",
     "Campostaggia": "Poggibonsi", "Nottola": "Montepulciano",
 }
@@ -203,7 +203,70 @@ KNOWN = [
     ("teramo:TERAMO", "Ospedale Giuseppe Mazzini", "GENERAL", "w120171255"),
     ("teramo:GIULIANOVA", "Ospedale Maria Santissima dello Splendore", "GENERAL", "r19581797"),
     ("teramo:ATRI", "Ospedale San Liberatore", "GENERAL", "w224748948"),
+    ("toscanasudest:Sansepolcro", "Ospedale della Valtiberina", "GENERAL", "w156292406"),
     ("teramo:SANT'OMERO", "Ospedale Val Vibrata", "GENERAL", "w125433560"),
+]
+# Emergency rooms that no live service lists and OpenStreetMap has only as a hospital: name, kinds, OpenStreetMap object.
+# That they have one, and their number, comes from the pages in contacts.tsv.
+ADDED = [
+    ("Ospedale degli Infermi", "GENERAL", "w325947930"),
+    ("Ospedale Monsignor Giovanni Galliano", "GENERAL", "w58480196"),
+    ("Ospedale Santi Antonio e Margherita", "GENERAL", "w204842663"),
+    ("Ospedale Oftalmico Sperino", "EYE", "w294267544"),
+    ("Ospedale Ramazzini", "GENERAL", "w208387971"),
+    ("Ospedale Santa Maria Bianca", "GENERAL", "w208708456"),
+    ("Ospedale di Vignola", "GENERAL", "w1168663864"),
+    ("Ospedale Ercole Franchini", "GENERAL", "w378577214"),
+    ("Ospedale Santa Maria", "GENERAL", "w180295772"),
+    ("Ospedale unico della Val d'Arda", "GENERAL", "w609550819"),
+    ("Ospedale di Castel San Giovanni, punto di primo intervento", "FIRST_AID", "w166406143"),
+    ("Ospedale di Bobbio, punto di primo intervento", "FIRST_AID", "w792999939"),
+    ("Ospedale Angioloni, punto di primo intervento", "FIRST_AID", "n10262240847"),
+    ("Ospedale Nefetti, punto di primo intervento", "FIRST_AID", "n608646294"),
+    ("Ospedale Versilia", "GENERAL", "w23716579"),
+    ("Ospedale Sant'Antonio Abate", "GENERAL", "w226760138"),
+    ("Ospedale Sant'Antonio Abate", "GENERAL", "w696057460"),
+    ("Ospedale San Francesco, punto di primo intervento", "FIRST_AID", "w392770183"),
+    ("Ospedale Santa Maria della Misericordia", "GENERAL", "w296103435"),
+    ("Ospedale San Rocco", "GENERAL", "w205089708"),
+    ("Ospedale Ave Gratia Plena", "GENERAL", "w738104626"),
+    ("Ospedale Pineta Grande", "GENERAL", "n1759748613"),
+    ("Ospedale Maria Santissima Addolorata", "GENERAL", "w103183804"),
+    ("Ospedale Santa Maria della Speranza", "GENERAL", "w95077086"),
+    ("Ospedale San Francesco d'Assisi", "GENERAL", "w1028110884"),
+    ("Ospedale di Roccadaspide", "GENERAL", "w109237681"),
+    ("Ospedale Sant'Ottone Frangipane", "GENERAL", "w783628912"),
+    ("Ospedale Gabriele Criscuoli", "GENERAL", "w190699830"),
+    ("Ospedale Agostino Landolfi", "GENERAL", "n13201107108"),
+    ("Ospedale San Giovanni di Dio", "GENERAL", "w659293555"),
+    ("Ospedale Anna Rizzoli", "GENERAL", "r3795656"),
+    ("Ospedale Gaetanina Scotto", "GENERAL", "n4927419576"),
+    ("Ospedale Santa Maria della Piet\u00e0", "GENERAL", "w1108923161"),
+    ("Ospedale De Luca e Rossano, pronto soccorso pediatrico e ostetrico", "PEDIATRIC,OBSTETRIC", "w150393814"),
+    ("Ospedale dei Pellegrini", "GENERAL", "n13786458210"),
+    ("Ospedale Capilupi", "GENERAL", "w554936676"),
+    ("Ospedale Madonna delle Grazie", "GENERAL", "w130775010"),
+    ("Ospedale Papa Giovanni Paolo II", "GENERAL", "w393465513"),
+    ("Ospedale San Giovanni", "GENERAL", "w244247088"),
+    ("Casa Sollievo della Sofferenza", "GENERAL", "w303471848"),
+    ("Azienda Ospedaliera Cardinale Giovanni Panico", "GENERAL", "w276706365"),
+    ("Ospedale Giuseppe Jazzolino", "GENERAL", "w315516293"),
+    ("Ospedale di Tropea", "GENERAL", "w562685801"),
+    ("Ospedale San Bruno", "GENERAL", "w191374599"),
+    ("Ospedale di Soverato", "GENERAL", "w220633494"),
+    ("Ospedale di Soveria Mannelli", "GENERAL", "w329189737"),
+    ("Ospedale San Giacomo d'Altopasso", "GENERAL", "w443991034"),
+    ("Ospedale Fratelli Parlapiano", "GENERAL", "w1267932983"),
+    ("Ospedale Maria Immacolata Longo", "GENERAL", "w499462768"),
+    ("Ospedale Suor Cecilia Basarocco", "GENERAL", "w833894861"),
+    ("Ospedale Santa Marta e Santa Venera", "GENERAL", "w1135955448"),
+    ("Ospedale San Giovanni di Dio e Sant'Isidoro", "GENERAL", "w910627720"),
+    ("Ospedale Castiglione Prestianni", "GENERAL", "w1135955451"),
+    ("Ospedale Ferro Branciforti Capra", "GENERAL", "w739588776"),
+    ("Ospedale Carlo Basilotta", "GENERAL", "w1094418143"),
+    ("Ospedale Garibaldi Centro", "GENERAL", "w25010933"),
+    ("Policlinico Gaspare Rodolico", "GENERAL", "w70064157"),
+    ("Ospedale Piemonte", "GENERAL", "w151231619"),
 ]
 # Those that fetch.py doesn't get: mapped as a building only (Cariati's without a name), or not a hospital
 UNLISTED = {element: {"pos": pos, "address": address, "phone": ""} for element, pos, address in [
@@ -213,6 +276,10 @@ UNLISTED = {element: {"pos": pos, "address": address, "phone": ""} for element, 
     ("w1248295885", (40.871174, 17.331161), "Contrada Lamalunga"),
     ("n4469708307", (40.720092, 8.553450), "Viale San Pietro 12"),
     ("n9969764818", (45.679114, 13.382564), "Via Buonarroti 10"),
+    ("w156292406", (43.571320, 12.153447), "Viale Amintore Fanfani 101"),
+    ("w109237681", (40.424615, 15.193942), ""),
+    # Sessa Aurunca's isn't mapped: this is its street, Via Ospedale
+    ("w205089708", (41.244448, 13.934877), ""),
 ]}
 # Where a service gives the wrong place: the object it is
 MISPLACED = {"lombardia:33697437": "n6089499834"}
@@ -229,6 +296,8 @@ LAZIO_MATCH = {"21200": "icot", "00200": "scala", "91500": "campus", "90402": "p
 MISSED = r"eastman|miulli|de bellis|sollievo|panico"
 # Villages without a hospital, where out-of-hours doctors are mapped as an emergency room
 NO_HOSPITAL = {"Arielli", "Forenza", "Fossa", "Francavilla al Mare", "Gagliano Aterno", "Lucoli"}
+# Hospitals mapped with an emergency room that they no longer have: Fossombrone, Cagli, Catanzaro's Ciaccio-De Lellis
+NO_LONGER = {"osm:w1094595160", "osm:n3887554332", "osm:w459071212"}
 
 
 # Names that say nothing of which one it is
@@ -431,9 +500,21 @@ def main(folder, out):
 
     grid = osm.Grid([h for h in hospitals if "hospital" in (h["tags"].get("amenity"), h["tags"].get("healthcare"))], lambda h: h["pos"])
     kept = []
+    for name, kinds, element in ADDED:
+        found = next((h for h in hospitals if h["key"] == "osm:" + element), None) or UNLISTED.get(element)
+        if not found:
+            print("NOT IN OSM", name, element)
+            continue
+        r = {"website": "", **found, "key": "osm:" + element, "name": name, "kinds": kinds.split(","), "place": places.at(found["pos"])}
+        near = [l["name"] for l in live if osm.distance(l["pos"], r["pos"]) < 500]
+        if near:
+            print("already in a live service:", name, "|", near)
+            continue
+        kept.append(r)
+    added = [r["pos"] for r in kept]
     for r in rooms:
         place = r["place"]
-        if place["name"] in NO_HOSPITAL:
+        if place["name"] in NO_HOSPITAL or r["key"] in NO_LONGER or any(osm.distance(p, r["pos"]) < 500 for p in added):
             continue
         same = [l for l in live if osm.distance(l["pos"], r["pos"]) < 500]
         if same:
