@@ -73,18 +73,23 @@ system's "App languages" page on Android 13 and later.
 | Fatebenefratelli hospitals of Naples and Benevento | index | waiting, in care |
 | Lazio | estimated | waiting, in care, under observation |
 | Veneto | estimated | waiting, in care |
-| Friuli Venezia Giulia ¹ | estimated | waiting, in care |
+| Friuli Venezia Giulia | estimated | waiting, in care |
 | Province of Bologna | estimated, sometimes index | waiting, in care, under observation |
 | Romagna, province of Ferrara | estimated | waiting, in care |
 | Florence, Empoli, Prato, Pistoia (not Careggi and Meyer) | estimated | waiting, in care, under observation |
 | Provinces of Arezzo, Grosseto and Siena | estimated | total |
 | University hospital of Siena | estimated | waiting, in care |
-| Province of Teramo | estimated | waiting, in care |
+| Provinces of Teramo and Pescara | estimated | waiting, in care |
+| Provinces of L'Aquila and Chieti | estimated | waiting; total in care |
+| Molise (public hospitals) | estimated | waiting, in care, under observation |
+| Puglia (public hospitals) | estimated | waiting, in care |
+| Province of Messina (not the city) | estimated | waiting, in care |
+| Sardinia | estimated | waiting, in care |
 | Trentino | estimated | waiting, in care, under observation |
 | South Tyrol | estimated | total |
 | Aosta Valley | estimated | waiting, in care |
 | Vercelli and Borgosesia ¹ | estimated | waiting, in care |
-| Hospital of Caserta ¹ | estimated | in care |
+| Hospital of Caserta | estimated | in care |
 | Province of Cosenza ¹ (some hospitals) | estimated | waiting, in care |
 
 ¹ Through [prontosoccorsi.it](https://prontosoccorsi.it/), an independent site that collects what health
@@ -96,7 +101,9 @@ so does any build while the region's service doesn't answer. The index, notices 
 missing then.
 
 The other services have the same backup when they don't answer, except those of Arezzo, Grosseto,
-Siena and Teramo.
+Siena, Abruzzo, Molise, Puglia, Messina and Sardinia.
+
+Many of the services don't answer outside Italy.
 
 Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made from
 OpenStreetMap.

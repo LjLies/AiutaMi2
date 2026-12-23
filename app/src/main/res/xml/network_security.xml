@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Encrypted connections only. The servers below forget to send the certificate that links their own to
+     one that Android trusts, so the app carries it: they are still verified like any other. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config>
+        <domain includeSubdomains="false">cup.asl2abruzzo.it</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/ca_sectigo_ov_r36" />
+        </trust-anchors>
+    </domain-config>
+    <domain-config>
+        <domain includeSubdomains="false">caio.asrem.molise.it</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/ca_godaddy_g2" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>

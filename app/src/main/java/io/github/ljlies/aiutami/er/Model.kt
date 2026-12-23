@@ -59,7 +59,7 @@ data class Facility(
 data class TriageCode(val id: String, val colour: Long, val label: Label)
 
 /** What a triage code means, in words the app can translate. */
-enum class Label { EMERGENCY, URGENT, DEFERRABLE, MINOR, NOT_URGENT, UNASSIGNED }
+enum class Label { EMERGENCY, URGENT, DEFERRABLE, MINOR, NOT_URGENT, UNASSIGNED, UNSTATED }
 
 /**
  * How many people have a triage code. Services that don't tell the ones waiting from the others

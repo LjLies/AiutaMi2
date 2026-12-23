@@ -3,23 +3,34 @@
 
 package io.github.ljlies.aiutami
 
+import androidx.test.core.app.ApplicationProvider
+import android.content.Context
+import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Http
 import io.github.ljlies.aiutami.er.HttpError
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Reading
+import io.github.ljlies.aiutami.regions.Abruzzo
 import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Backup
 import io.github.ljlies.aiutami.regions.Liguria
 import io.github.ljlies.aiutami.regions.Live
 import io.github.ljlies.aiutami.regions.Lombardia
 import io.github.ljlies.aiutami.regions.Bologna
+import io.github.ljlies.aiutami.regions.Caserta
 import io.github.ljlies.aiutami.regions.Fatebenefratelli
 import io.github.ljlies.aiutami.regions.Ferrara
+import io.github.ljlies.aiutami.regions.Friuli
 import io.github.ljlies.aiutami.regions.Lazio
+import io.github.ljlies.aiutami.regions.Messina
+import io.github.ljlies.aiutami.regions.Molise
 import io.github.ljlies.aiutami.regions.PalermoTrapani
+import io.github.ljlies.aiutami.regions.Pescara
 import io.github.ljlies.aiutami.regions.ProntoSoccorsi
+import io.github.ljlies.aiutami.regions.Puglia
 import io.github.ljlies.aiutami.regions.Romagna
+import io.github.ljlies.aiutami.regions.Sardegna
 import io.github.ljlies.aiutami.regions.Siena
 import io.github.ljlies.aiutami.regions.Teramo
 import io.github.ljlies.aiutami.regions.ToscanaCentro
@@ -41,7 +52,7 @@ import java.time.Instant
 
 fun fixture(name: String): String = object {}.javaClass.classLoader!!.getResource("live/$name")!!.readText()
 
-/** Each live service's parser, against what the service really answered on 22 December 2026. */
+/** Each live service's parser, against what the service really answered on 22 and 23 December 2026. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class RegionsTest {
@@ -55,6 +66,7 @@ class RegionsTest {
     fun tearDown() { Lombardia.client = BuildConfig.LOMBARDY_CLIENT }
 
     private fun List<Live>.at(key: String) = first { it.facility.key == key }
+    private val catalogue get() = Catalogue.get(ApplicationProvider.getApplicationContext<Context>())
     private fun waiting(r: Reading) = r.counts.map { it.waiting }
     private fun treated(r: Reading) = r.counts.map { it.treated }
     private fun total(r: Reading) = r.counts.map { it.total }
@@ -171,22 +183,22 @@ class RegionsTest {
 
     @Test
     fun prontoSoccorsi() {
-        val friuli = ProntoSoccorsi.areas.first { it.id == "friuli" }
-        val all = friuli.parse(fixture("prontosoccorsi_friuli-venezia-giulia.json"))
+        val all = Backup.parse(Friuli, fixture("prontosoccorsi_friuli-venezia-giulia.json"))
         assertEquals(15, all.size)
-        val cattinara = all.at("friuli:115").reading
+        val cattinara = all.at("friuli:61857").reading
         assertEquals(listOf(0, 6, 18, 4, 0), waiting(cattinara))
         assertEquals(listOf(0, 28, 26, 1, 0), treated(cattinara))
         assertEquals(20, cattinara.usual)
         assertEquals(Instant.parse("2026-12-22T23:50:20Z"), cattinara.at)
         assertTrue(cattinara.crowding!!.estimated)
-        // Specialised, though its name doesn't say it: no estimate
-        assertNull(all.at("friuli:114").reading.crowding)
+        // Specialised, though its name there doesn't say it: no estimate
+        assertNull(Backup.parse(Friuli, fixture("prontosoccorsi_friuli-venezia-giulia.json"), catalogue).at("friuli:63576").reading.crowding)
         // Only those in care are known
-        val caserta = ProntoSoccorsi.areas.first { it.id == "caserta" }.parse(fixture("prontosoccorsi_campania-caserta.json")).single().reading
-        assertNull(caserta.waiting)
-        assertEquals(65, caserta.total)
-        assertNull(caserta.usual)
+        val caserta = Backup.parse(Caserta, fixture("prontosoccorsi_campania-caserta.json")).single()
+        assertEquals("caserta:ospedale", caserta.facility.key)
+        assertNull(caserta.reading.waiting)
+        assertEquals(65, caserta.reading.total)
+        assertNull(caserta.reading.usual)
     }
 
     @Test
@@ -365,13 +377,127 @@ class RegionsTest {
         assertEquals(Instant.parse("2026-12-23T18:55:00Z"), r.at)
     }
 
+    @Test
+    fun friuli() {
+        val all = Friuli.parse(fixture("friuli.json"))
+        assertEquals(17, all.size)
+        val pordenone = all.at("friuli:32487").reading
+        assertEquals(listOf("red", "orange", "azure", "green", "white"), pordenone.counts.map { it.code.id })
+        assertEquals(listOf(0, 11, 21, 8, 1), waiting(pordenone))
+        assertEquals(listOf(1, 19, 10, 1, 0), treated(pordenone))
+        assertEquals(Instant.parse("2026-12-23T19:00:20Z"), pordenone.at)
+        assertEquals(setOf(Kind.PEDIATRIC), all.at("friuli:63576").facility.kinds)
+        assertEquals(setOf(Kind.PEDIATRIC), all.at("friuli:52857").facility.kinds)
+        assertEquals(setOf(Kind.FIRST_AID), all.at("friuli:70960").facility.kinds)
+        assertEquals(setOf(Kind.GENERAL), all.at("friuli:51221").facility.kinds)
+        assertEquals(listOf("Orario di apertura: dalle 08:00 alle 19:30"), all.at("friuli:61860").reading.notices)
+    }
+
+    @Test
+    fun puglia() {
+        val all = Puglia.parse(fixture("puglia.html"))
+        assertEquals(5, all.size)
+        val altamura = all.at("puglia:Pronto Soccorso - Altamura").reading
+        assertEquals(listOf(0, 2, 4, 8, 0), waiting(altamura))
+        assertEquals(listOf(0, 7, 11, 4, 0), treated(altamura))
+        assertEquals(setOf(Kind.EYE), all[0].facility.kinds)
+        assertNull(all[0].reading.crowding)
+        assertEquals(setOf(Kind.PEDIATRIC), all.first { "XXIII" in it.facility.key }.facility.kinds)
+    }
+
+    @Test
+    fun sardegna() {
+        val all = Sardegna.parse(fixture("sardegna.html"))
+        assertEquals(listOf("14462", "2684", "2683", "1492").map { "sardegna:$it" }, all.map { it.facility.key })
+        // Those on their way in an ambulance are left out
+        assertEquals(listOf(0, 3, 12, 15, 0), waiting(all[0].reading))
+        assertEquals(listOf(3, 5, 1, 4, 0), treated(all[0].reading))
+        assertEquals(Instant.parse("2026-12-23T19:11:47Z"), all[0].reading.at)
+        assertEquals(listOf(Kind.GENERAL, Kind.OBSTETRIC, Kind.PEDIATRIC, Kind.OBSTETRIC), all.map { it.facility.kinds.single() })
+    }
+
+    @Test
+    fun pescara() {
+        val r = Pescara.parse(fixture("pescara.json")).at("pescara:Pescara").reading
+        assertEquals(listOf(0, 7, 13, 11, 0), waiting(r))
+        assertEquals(listOf(25, 18, 29, 15, 0), treated(r))
+        assertEquals(Instant.parse("2026-12-23T19:04:00Z"), r.at)
+    }
+
+    /** They say how many are in care, but not their codes, and count someone who hasn't one yet. */
+    @Test
+    fun abruzzo() {
+        val all = Abruzzo.LAquila.parse(fixture("laquila.json"))
+        assertEquals(7, all.size)
+        val r = all.at("laquila:130001-PS").reading
+        assertEquals(listOf("red", "orange", "azure", "green", "white", "unassigned", "unstated"), r.counts.map { it.code.id })
+        assertEquals(listOf(0, 1, 2, 1, 0, 1, null), waiting(r))
+        assertEquals(7, treated(r).last())
+        assertEquals(5, r.waiting)
+        assertEquals(12, r.total)
+        assertEquals(setOf(Kind.PEDIATRIC), all.at("laquila:130001-PED").facility.kinds)
+        assertEquals(setOf(Kind.FIRST_AID), all.at("laquila:130009-PS").facility.kinds)
+        val chieti = Abruzzo.Chieti.parse(fixture("chieti.json"))
+        assertEquals(36, chieti.at("chieti:130026-PS").reading.total)
+        assertEquals(setOf(Kind.FIRST_AID), chieti.at("chieti:130031-PS").facility.kinds)
+        Abruzzo.Chieti.fetch(emptyList()) { q ->
+            assertTrue(q.body!!.startsWith("--" + q.headers.getValue("Content-Type").substringAfter("boundary=") + "\r\n"))
+            fixture("chieti.json")
+        }
+    }
+
+    @Test
+    fun molise() {
+        val r = Molise.parse(fixture("molise.json"))
+        assertEquals("molise:140001", r.facility.key)
+        assertEquals(listOf(0, 0, 4, 3, 0), waiting(r.reading))
+        assertEquals(listOf(4, 5, 5, 0, 0), treated(r.reading))
+        assertEquals(listOf(2, 2, 3, 1, 0), r.reading.counts.map { it.observed })
+        assertEquals(29, r.reading.total)
+        // One hospital still shows when another doesn't answer
+        val both = listOf(Facility("molise:140001"), Facility("molise:140006"))
+        assertEquals(1, Molise.fetch(both) { q -> if (q.url.endsWith("140006")) throw HttpError(500) else fixture("molise.json") }.size)
+        assertThrows(HttpError::class.java) { Molise.fetch(both) { throw HttpError(500) } }
+    }
+
+    @Test
+    fun messina() {
+        val all = Messina.parse(fixture("messina.json"))
+        // Lipari wasn't sending its own
+        assertEquals(6, all.size)
+        val milazzo = all.at("messina:190325").reading
+        assertEquals(listOf(0, 0, 5, 4, 0), waiting(milazzo))
+        assertEquals(listOf(2, 8, 3, 0, 0), treated(milazzo))
+        assertEquals(Instant.parse("2026-12-23T19:13:07Z"), milazzo.at)
+    }
+
+    @Test
+    fun caserta() {
+        val r = Caserta.parse(fixture("caserta.txt")).single().reading
+        assertEquals(listOf(5, 8, 21, 16, 4), treated(r))
+        assertNull(r.waiting)
+        assertEquals(Instant.parse("2026-12-23T19:04:00Z"), r.at)
+    }
+
+    /** They give no names or places, so the catalogue must know each of them. */
+    @Test
+    fun inTheCatalogue() {
+        val known = catalogue.map { it.key }.toSet()
+        val live = Friuli.parse(fixture("friuli.json")) + Puglia.parse(fixture("puglia.html")) + Sardegna.parse(fixture("sardegna.html")) + Pescara.parse(fixture("pescara.json")) +
+            Abruzzo.LAquila.parse(fixture("laquila.json")) + Abruzzo.Chieti.parse(fixture("chieti.json")) + Molise.parse(fixture("molise.json")) + Messina.parse(fixture("messina.json")) +
+            Caserta.parse(fixture("caserta.txt"))
+        // Gissi's and Casoli's aren't in OpenStreetMap
+        assertEquals(listOf("chieti:130033-PS", "chieti:130034-PS"), live.map { it.facility.key }.filter { it !in known })
+    }
+
     /** A page that says something else (maintenance, a new layout) is a failure, not an empty region. */
     @Test
     fun unexpectedAnswers() {
         val page = "<html><body>Sito in manutenzione</body></html>"
         for (parse in listOf<(String) -> Any>(Lombardia::parseList, Liguria::parse, Trentino::parse, AltoAdige::parse, { ToscanaSudEst.parse(it) }, Lazio::parse, Bologna::parse, Romagna::parse, Ferrara::parse,
             ToscanaCentro::parse, ValleDAosta::parse, PalermoTrapani::parse, { Fatebenefratelli.fetch(listOf(Facility("fatebenefratelli:napoli"))) { page } },
-            { Veneto.fetch(emptyList()) { page } }, { Backup.parse(Lombardia, it) }, ProntoSoccorsi.areas[0]::parse, Teramo::parse, Siena::parse)) {
+            { Veneto.fetch(emptyList()) { page } }, { Backup.parse(Lombardia, it) }, ProntoSoccorsi.areas[0]::parse, Teramo::parse, Siena::parse, Friuli::parse,
+            Puglia::parse, Sardegna::parse, Pescara::parse, Abruzzo.Chieti::parse, Molise::parse, Messina::parse, Caserta::parse)) {
             try {
                 parse(page)
             } catch (e: Exception) {

@@ -403,7 +403,7 @@ private fun CountTable(counts: List<Count>) {
                 Box(Modifier.size(14.dp).background(Color(c.code.colour), CircleShape).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
                 Spacer(Modifier.width(10.dp))
                 val label = stringResource(labelName(c.code.label))
-                Text(if (c.code.label == Label.UNASSIGNED) label else stringResource(R.string.code_label, codeName(c.code.id), label), style = MaterialTheme.typography.bodyMedium)
+                Text(if (c.code.label == Label.UNASSIGNED || c.code.label == Label.UNSTATED) label else stringResource(R.string.code_label, codeName(c.code.id), label), style = MaterialTheme.typography.bodyMedium)
             }
         }, columns.map { (name, value) -> { Number(value(c), if (name == R.string.column_waiting) FontWeight.Bold else FontWeight.Normal) } })
         line({ Text(stringResource(R.string.total), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) },
@@ -437,6 +437,7 @@ private fun labelName(l: Label) = when (l) {
     Label.MINOR -> R.string.triage_minor
     Label.NOT_URGENT -> R.string.triage_not_urgent
     Label.UNASSIGNED -> R.string.triage_unassigned
+    Label.UNSTATED -> R.string.triage_unstated
 }
 
 private fun levelName(l: Level) = when (l) {

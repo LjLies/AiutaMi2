@@ -101,6 +101,7 @@
     <string name="list_nearby">Nearby</string>
     <string name="list_further">More distant</string>
     <string name="triage_unassigned">Not assessed yet</string>
+    <string name="triage_unstated">Code not given</string>
     <string name="emergency_button">112 Emergency</string>
     <string name="emergency_title">Whom to call</string>
     <string name="emergency_112_title">112, in any emergency</string>
