@@ -120,9 +120,6 @@ class AppTest {
     private fun waitFor(what: SemanticsMatcher) = compose.waitUntil(20_000) { compose.onAllNodes(what).fetchSemanticsNodes().isNotEmpty() }
     private fun waitFor(text: String) = waitFor(hasText(text, substring = true))
 
-    /** Lists keep the cards scrolled away for reuse, and those are still found, with no size: a click on one goes nowhere. */
-    private val inPlace = SemanticsMatcher("is in place") { it.boundsInRoot.height > 0 }
-
     @Test
     fun nearbyToNavigation() {
         run {
@@ -245,15 +242,15 @@ class AppTest {
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("More distant"))
             val address = hasText(last.getString("indirizzo"), substring = true)
             compose.onAllNodes(address).assertCountEquals(0)
-            compose.onAllNodes(hasText("Less crowded", substring = true) and inPlace).onLast().performClick()
+            compose.onAllNodesWithText("Less crowded", substring = true).onLast().performClick()
             waitFor(address)
             compose.mainClock.advanceTimeBy(3_000)
             compose.onNode(address).assertIsDisplayed()
-            compose.onAllNodes(hasText(last.getString("nome").removeSuffix(" PS Generale")) and inPlace).onLast().assertIsDisplayed()
+            compose.onAllNodesWithText(last.getString("nome").removeSuffix(" PS Generale")).onLast().assertIsDisplayed()
             // Going back leads to the card that suggested it, and the app stays open
             back()
             compose.mainClock.advanceTimeBy(3_000)
-            compose.onAllNodes(hasText("Less crowded", substring = true) and inPlace).onLast().assertIsDisplayed()
+            compose.onAllNodesWithText("Less crowded", substring = true).onLast().assertIsDisplayed()
         }
     }
 
