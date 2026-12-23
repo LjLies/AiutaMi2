@@ -6,103 +6,103 @@ altoadige:041006	Ospedale Vipiteno	GENERAL	46.89816	11.42574	Via S. Margherita 2
 altoadige:041007	Ospedale San Candido	GENERAL	46.73377	12.28420	Freisinger Straße - Via Freising 2	San Candido	BZ	0474 917111	https://www.sabes.it/de/krankenhaus-innichen	osm:w216694015
 altoadige:041011	Ospedale di distretto Silandro	GENERAL	46.62901	10.77835	Krankenhausstraße 3	Silandro	BZ	0473 738111		osm:w162815290
 bologna:1	Policlinico Sant'Orsola	GENERAL	44.48950	11.36306	Via Albertoni, 15	Bologna	BO	051 2143430		
-bologna:10	Ospedale di Porretta Terme	GENERAL	44.16405	10.97058	Via Oreste Zagnoni, 5	Alto Reno Terme	BO			
-bologna:11	Ospedale di Budrio	GENERAL	44.53505	11.53508	Via Benni, 44	Budrio	BO			
-bologna:12	Ospedale Maggiore, pronto soccorso ortopedico	TRAUMA	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO			
+bologna:10	Ospedale di Porretta Terme	GENERAL	44.16405	10.97058	Via Oreste Zagnoni, 5	Alto Reno Terme	BO	0534 20711	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/14244	
+bologna:11	Ospedale di Budrio	GENERAL	44.53505	11.53508	Via Benni, 44	Budrio	BO	051 809111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/14064	
+bologna:12	Ospedale Maggiore, pronto soccorso ortopedico	TRAUMA	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO	051 6478111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/15740	
 bologna:19	Policlinico Sant'Orsola, pronto soccorso oculistico	EYE	44.48950	11.36306	Via Albertoni, 15	Bologna	BO	051 2141111		
-bologna:2	Ospedale Maggiore	GENERAL	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO			
+bologna:2	Ospedale Maggiore	GENERAL	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO	051 6478111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/15740	
 bologna:20	Policlinico Sant'Orsola, pronto soccorso pediatrico	PEDIATRIC	44.48950	11.36306	Via Albertoni, 15	Bologna	BO	051 2143648		
 bologna:24	Policlinico Sant'Orsola, pronto soccorso ostetrico-ginecologico	OBSTETRIC	44.48950	11.36306	Via Albertoni, 15	Bologna	BO	051 2143510		
 bologna:26	Istituto Ortopedico Rizzoli	TRAUMA	44.48023	11.34258	Via Giulio Cesare Pupilli, 1	Bologna	BO	051 6366111	https://www.ior.it/sedi/bologna-ospedale-rizzoli	
-bologna:3	Ospedale Maggiore, pronto soccorso pediatrico	PEDIATRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO			
-bologna:4	Ospedale di Bazzano	GENERAL	44.49987	11.08780	Viale dei Martiri, 10/b	Valsamoggia	BO			
-bologna:5	Ospedale di Vergato	GENERAL	44.28167	11.10884	Via Dell'Ospedale, 1	Vergato	BO			
+bologna:3	Ospedale Maggiore, pronto soccorso pediatrico	PEDIATRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO	051 6478111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/15740	
+bologna:4	Ospedale di Bazzano	GENERAL	44.49987	11.08780	Viale dei Martiri, 10/b	Valsamoggia	BO	051 838811		
+bologna:5	Ospedale di Vergato	GENERAL	44.28167	11.10884	Via Dell'Ospedale, 1	Vergato	BO	051 6749111		
 bologna:6	Ospedale di Bentivoglio	GENERAL	44.63425	11.41509	Via Marconi, 35	Bentivoglio	BO	051 6644111	https://www.ior.it/index.php/sedi/bentivoglio-ospedale	
-bologna:7	Ospedale Maggiore, pronto soccorso ostetrico	OBSTETRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO			
-bologna:8	Ospedale di San Giovanni in Persiceto	GENERAL	44.63242	11.19499	Via Enzo Palma, 1	San Giovanni in Persiceto	BO			
-bologna:9	Ospedale di Loiano	GENERAL	44.26708	11.32512	Via Roma, 8	Loiano	BO			
+bologna:7	Ospedale Maggiore, pronto soccorso ostetrico	OBSTETRIC	44.50589	11.31531	L.go Bartolo Nigrisoli, 2	Bologna	BO	051 6478111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/15740	
+bologna:8	Ospedale di San Giovanni in Persiceto	GENERAL	44.63242	11.19499	Via Enzo Palma, 1	San Giovanni in Persiceto	BO	051 6813111	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/14033	
+bologna:9	Ospedale di Loiano	GENERAL	44.26708	11.32512	Via Roma, 8	Loiano	BO	051 6543711	https://www.ausl.bologna.it/guida-ai-servizi/luoghi/14506	
 caserta:ospedale	Ospedale Sant'Anna e San Sebastiano	GENERAL	41.08623	14.33502	Via Palasciano	Caserta	CE	0823 232111		osm:n5254646845
 chieti:130026-PS	Ospedale Santissima Annunziata	GENERAL	42.36604	14.15182	Via dei Vestini	Chieti	CH	0871 3571	https://www.asl2abruzzo.it/strutture/ospedali/policlinico-ss-annunziata-di-chieti/	osm:n12396257716
 chieti:130028-PS	Ospedale Renzetti	GENERAL	42.22990	14.39674	Via del Mare	Lanciano	CH	0872 7061	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-renzetti-lanciano/	osm:n5938572258
 chieti:130029-PS	Ospedale San Pio da Pietrelcina	GENERAL	42.11795	14.71025	Via San Camillo de Lellis	Vasto	CH	0873 3081	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-pio-vasto/	osm:w352623663
 chieti:130030-PS	Ospedale San Camillo de Lellis	GENERAL	42.07292	14.44814	Via Antonio Gramsci 4	Atessa	CH	0872 8641	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-san-camillo-de-lellis-atessa/	osm:w1510496836
 chieti:130031-PS	Ospedale Maria Santissima Immacolata, punto di primo intervento	FIRST_AID	42.20087	14.21626		Guardiagrele	CH	0871 8991		osm:n2698604323
-chieti:130032-PS	Ospedale Gaetano Bernabeo	GENERAL	42.35076	14.38937	Via Nicola Calipari	Ortona	CH			osm:w895809040
-cosenza:138	Ospedale Beato Angelo	GENERAL	39.49152	16.38935	Via Ippocrate	Acri	CS			osm:w265588643
-cosenza:139	Ospedale di Cariati	GENERAL	39.48974	16.95835		Cariati	CS			osm:w783629413
-cosenza:140	Ospedale Ferrari	GENERAL	39.81798	16.21137	Viale del Lavoro	Castrovillari	CS			osm:w783649912
-cosenza:141	Ospedale Giovanni Iannelli	GENERAL	39.53110	15.91759	Località Testa	Cetraro	CS			osm:n12006361239
-cosenza:142	Ospedale Guido Compagna	GENERAL	39.59105	16.52085		Corigliano-Rossano	CS			osm:w824232032
-cosenza:143	Ospedale San Francesco di Paola	GENERAL	39.35410	16.04043		Paola	CS			osm:w301389106
-cosenza:145	Ospedale Nicola Giannettasio	GENERAL	39.59679	16.63799	Via Ippocrate	Corigliano-Rossano	CS		https://www.asp.cosenza.it/?p=stabilimento-ospedaliero-rossano	osm:w295138561
-cosenza:146	Ospedale di San Giovanni in Fiore	GENERAL	39.25084	16.69747		San Giovanni in Fiore	CS			osm:w175797545
-cosenza:147	Ospedale di Trebisacce	GENERAL	39.87364	16.53574	Via Viccinelli	Trebisacce	CS			osm:w278018645
+chieti:130032-PS	Ospedale Gaetano Bernabeo	GENERAL	42.35076	14.38937	Via Nicola Calipari	Ortona	CH	085 9171	https://www.asl2abruzzo.it/strutture/ospedali/ospedale-gaetano-bernabeo-ortona/	osm:w895809040
+cosenza:138	Ospedale Beato Angelo	GENERAL	39.49152	16.38935	Via Ippocrate	Acri	CS	0984 9131		osm:w265588643
+cosenza:139	Ospedale di Cariati	GENERAL	39.48974	16.95835		Cariati	CS	0983 9411		osm:w783629413
+cosenza:140	Ospedale Ferrari	GENERAL	39.81798	16.21137	Viale del Lavoro	Castrovillari	CS	0981 4851		osm:w783649912
+cosenza:141	Ospedale Giovanni Iannelli	GENERAL	39.53110	15.91759	Località Testa	Cetraro	CS	0982 9771		osm:n12006361239
+cosenza:142	Ospedale Guido Compagna	GENERAL	39.59105	16.52085		Corigliano-Rossano	CS	0983 8801		osm:w824232032
+cosenza:143	Ospedale San Francesco di Paola	GENERAL	39.35410	16.04043		Paola	CS	0982 5811		osm:w301389106
+cosenza:145	Ospedale Nicola Giannettasio	GENERAL	39.59679	16.63799	Via Ippocrate	Corigliano-Rossano	CS	0983 5171	https://www.asp.cosenza.it/?p=stabilimento-ospedaliero-rossano	osm:w295138561
+cosenza:146	Ospedale di San Giovanni in Fiore	GENERAL	39.25084	16.69747		San Giovanni in Fiore	CS	0984 9790		osm:w175797545
+cosenza:147	Ospedale di Trebisacce	GENERAL	39.87364	16.53574	Via Viccinelli	Trebisacce	CS	0981 5091		osm:w278018645
 fatebenefratelli:benevento	Ospedale Sacro Cuore di Gesù Fatebenefratelli	GENERAL	41.13608	14.77361	Viale Principe di Napoli 14a	Benevento	BN	0824 771111		osm:w272307466
 fatebenefratelli:napoli	Ospedale Buon Consiglio Fatebenefratelli	GENERAL	40.81541	14.19956	Via Alessandro Manzoni 220	Napoli	NA	081 5981809	https://www.ospedalebuonconsiglio.it/	osm:w421648129
 ferrara:argenta	Ospedale Civile Mazzolani-Vandini	GENERAL	44.61218	11.83538		Argenta	FE	0532 317611	https://www.ausl.fe.it/amministrazione/ospedali/ospedale-mazzolani-vandini	osm:w1203782129
 ferrara:cento	Santissima Annunziata	GENERAL	44.72386	11.29005	Via Giovanni Vicini 2	Cento	FE	051 6838111		osm:w176487926
 ferrara:cona	Ospedale di Cona (Arcispedale Sant'Anna)	GENERAL	44.80018	11.69849	Via Aldo Moro 8	Ferrara	FE	0532 236111	https://www.ospfe.it	osm:w363791164
 ferrara:delta	Ospedale del Delta	GENERAL	44.77490	12.12243		Lagosanto	FE	0533 723111		osm:w1265932858
-friuli:32487	Ospedale Santa Maria degli Angeli	GENERAL	45.97088	12.65249	Via Montereale 24	Pordenone	PN			osm:n5016315991
-friuli:37219	Ospedale Sant'Antonio Abate	GENERAL	46.40590	13.00610		Tolmezzo	UD			osm:w837936481
-friuli:37372	Punto di primo intervento di Lignano	FIRST_AID	45.68174	13.12050		Lignano Sabbiadoro	UD			osm:w431099756
+friuli:32487	Ospedale Santa Maria degli Angeli	GENERAL	45.97088	12.65249	Via Montereale 24	Pordenone	PN	0434 399111	https://asfo.sanita.fvg.it/it/	osm:n5016315991
+friuli:37219	Ospedale Sant'Antonio Abate	GENERAL	46.40590	13.00610		Tolmezzo	UD	0433 4881	https://asufc.sanita.fvg.it/it/presidi-ospedalieri/ospedale_sd_to/	osm:w837936481
+friuli:37372	Punto di primo intervento di Lignano	FIRST_AID	45.68174	13.12050		Lignano Sabbiadoro	UD	0431 71001	https://asufc.sanita.fvg.it/it/strutture/dir_sanitaria/dip_assistenza_ospedaliera/dip_PS_med-urgenza/LT_PS_ADE/SS_PPI_lignano/	osm:w431099756
 friuli:38341	Ospedale di Latisana	GENERAL	45.76960	13.00180	Via Sabbionera 45	Latisana	UD	0431 529111		osm:n5016251727
-friuli:38825	Ospedale di Palmanova	GENERAL	45.90834	13.33659	Via Natisone	Palmanova	UD			osm:w907493048
-friuli:46978	Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico	PEDIATRIC	45.96819	12.65392	Via Montereale 24	Pordenone	PN			osm:n5016319930
-friuli:51221	Ospedale di San Daniele	GENERAL	46.15481	13.00895	Viale Trento Trieste 33	San Daniele del Friuli	UD			osm:n5016295390
-friuli:52857	Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico	PEDIATRIC	46.07874	13.22809		Udine	UD			osm:w110525946
-friuli:52858	Ospedale Santa Maria della Misericordia	GENERAL	46.07729	13.22893	Piazzale Santa Maria della Misericordia 1	Udine	UD			osm:n4558831428
-friuli:54932	Ospedale San Giovanni di Dio	GENERAL	45.93573	13.60493	Via Fatebenefratelli 34	Gorizia	GO		https://asugi.sanita.fvg.it/it/presidi-ospedalieri/ospedale-gorizia/mappa/	osm:w133278661
-friuli:54960	Ospedale San Polo	GENERAL	45.81550	13.51982	Via Luigi Galvani 1	Monfalcone	GO			osm:n2929114188
-friuli:61857	Ospedale di Cattinara	GENERAL	45.63344	13.82596	Strada di Fiume 447	Trieste	TS		https://asugi.sanita.fvg.it/it/presidi-ospedalieri/ospedale-cattinara/	osm:w732678830
-friuli:61860	Ospedale Maggiore	GENERAL	45.64950	13.78207	Piazza dell'Ospitale 1	Trieste	TS			osm:w629275393
+friuli:38825	Ospedale di Palmanova	GENERAL	45.90834	13.33659	Via Natisone	Palmanova	UD	0432 921111	https://asufc.sanita.fvg.it/it/presidi-ospedalieri/ospedale_latisana_palmanova/	osm:w907493048
+friuli:46978	Ospedale Santa Maria degli Angeli, pronto soccorso pediatrico	PEDIATRIC	45.96819	12.65392	Via Montereale 24	Pordenone	PN	0434 399422	https://asfo.sanita.fvg.it/it/	osm:n5016319930
+friuli:51221	Ospedale di San Daniele	GENERAL	46.15481	13.00895	Viale Trento Trieste 33	San Daniele del Friuli	UD	0432 9491	https://asufc.sanita.fvg.it/it/presidi-ospedalieri/ospedale_sd_to/	osm:n5016295390
+friuli:52857	Ospedale Santa Maria della Misericordia, pronto soccorso pediatrico	PEDIATRIC	46.07874	13.22809		Udine	UD	0432 5521	https://asufc.sanita.fvg.it/it/presidi-ospedalieri/ospedale_santa_maria/	osm:w110525946
+friuli:52858	Ospedale Santa Maria della Misericordia	GENERAL	46.07729	13.22893	Piazzale Santa Maria della Misericordia 1	Udine	UD	0432 5521	https://asufc.sanita.fvg.it/it/presidi-ospedalieri/ospedale_santa_maria/	osm:n4558831428
+friuli:54932	Ospedale San Giovanni di Dio	GENERAL	45.93573	13.60493	Via Fatebenefratelli 34	Gorizia	GO	0481 5921	https://asugi.sanita.fvg.it/it/	osm:w133278661
+friuli:54960	Ospedale San Polo	GENERAL	45.81550	13.51982	Via Luigi Galvani 1	Monfalcone	GO	0481 4871	https://asugi.sanita.fvg.it/it/	osm:n2929114188
+friuli:61857	Ospedale di Cattinara	GENERAL	45.63344	13.82596	Strada di Fiume 447	Trieste	TS	040 3991111	https://asugi.sanita.fvg.it/it/	osm:w732678830
+friuli:61860	Ospedale Maggiore	GENERAL	45.64950	13.78207	Piazza dell'Ospitale 1	Trieste	TS	040 3991111	https://asugi.sanita.fvg.it/it/	osm:w629275393
 friuli:63576	Istituto Burlo Garofolo	PEDIATRIC	45.63576	13.78499		Trieste	TS	040 3785111		osm:n9767109865
 friuli:68692	Ospedale San Giovanni dei Battuti	GENERAL	46.11181	12.89055	Via Raffaello Sanzio 1	Spilimbergo	PN	0427 595595		osm:w374962267
-friuli:68693	Ospedale Santa Maria dei Battuti	GENERAL	45.91159	12.85557	Via Savorgnano 2	San Vito al Tagliamento	PN			osm:w192212386
+friuli:68693	Ospedale Santa Maria dei Battuti	GENERAL	45.91159	12.85557	Via Savorgnano 2	San Vito al Tagliamento	PN	0434 841111	https://asfo.sanita.fvg.it/it/servizi/pronto_soccorso.html	osm:w192212386
 friuli:70960	Punto di primo intervento di Grado	FIRST_AID	45.67911	13.38256	Via Buonarroti 10	Grado	GO			osm:n9969764818
 laquila:130001-PED	Ospedale San Salvatore, pronto soccorso pediatrico	PEDIATRIC	42.36592	13.35267	Via Vetoio Coppito	L'Aquila	AQ	0862 3681		osm:r9113819
 laquila:130001-PS	Ospedale San Salvatore	GENERAL	42.36592	13.35267	Via Vetoio Coppito	L'Aquila	AQ	0862 3681		osm:n7252314377
 laquila:130002-PS	Ospedale Santissima Annunziata	GENERAL	42.03865	13.93282	Viale giuseppe Mazzini 1	Sulmona	AQ	0864 4991	https://sanita.regione.abruzzo.it/canale-ospedali/ospedale-di-sulmona	osm:w380205680
-laquila:130003-PS	Ospedale Santi Filippo e Nicola	GENERAL	42.05329	13.42747	Via G. di Vittorio	Avezzano	AQ			osm:w211715359
+laquila:130003-PS	Ospedale Santi Filippo e Nicola	GENERAL	42.05329	13.42747	Via G. di Vittorio	Avezzano	AQ	0863 4991		osm:w211715359
 laquila:130005-PS	Ospedale di Castel di Sangro	GENERAL	41.77602	14.11643	Via La Croce 1	Castel di Sangro	AQ	0864 8991	https://sanita.regione.abruzzo.it/canale-ospedali/ospedale-di-castel-di-sangro	osm:w1271393350
-laquila:130006-PS	Ospedale Umberto I, punto di primo intervento	FIRST_AID	42.07159	13.25507	Via Tiburtina Valeria	Tagliacozzo	AQ			osm:w485662059
+laquila:130006-PS	Ospedale Umberto I, punto di primo intervento	FIRST_AID	42.07159	13.25507	Via Tiburtina Valeria	Tagliacozzo	AQ	0863 6991		osm:w485662059
 laquila:130009-PS	Ospedale Serafino Rinaldi, punto di primo intervento	FIRST_AID	42.02776	13.64832	Via Serafino Rinaldi	Pescina	AQ	0863 8991	https://www.asl1abruzzo.it/	osm:w869739545
 lazio:00200	Ospedale Civile di Acquapendente	GENERAL	42.74593	11.86487	Via Cesare Battisti 68a	Acquapendente	VT	0763 735244		osm:n5220500591
 lazio:00300	Ospedale Andosilla	GENERAL	42.28955	12.41813	Via Vincenzo Ferretti 169	Civita Castellana	VT	0761 592224		
-lazio:00700	Ospedale Civile di Tarquinia	GENERAL	42.25037	11.75922	Viale Igea 68	Tarquinia	VT			
+lazio:00700	Ospedale Civile di Tarquinia	GENERAL	42.25037	11.75922	Viale Igea 68	Tarquinia	VT	0766 8461	https://www.asl.vt.it/ospedale-tarquinia-info	
 lazio:01901	Ospedale San Camillo De Lellis	GENERAL	42.42174	12.90673	Via John Fitzgerald Kennedy	Rieti	RI	0746 2781		
 lazio:02601	Ospedale Santo Spirito	GENERAL	41.90010	12.46280	Lungotevere in Sassia 1	Roma	RM	06 60103241		
 lazio:03000	Ospedale Oftalmico	EYE	41.90874	12.44839	Piazzale degli Eroi 11	Roma	RM	06 60104633	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-oftalmico	
-lazio:04300	Ospedali Riuniti	GENERAL	41.46017	12.63606	Via Cupa dei Marmi	Anzio	RM			
+lazio:04300	Ospedali Riuniti	GENERAL	41.46017	12.63606	Via Cupa dei Marmi	Anzio	RM	06 93271	https://www.aslroma6.it/presidi-ospedalieri/anzio	
 lazio:04500	Ospedale San Paolo	GENERAL	42.09870	11.80937	Largo Donatori del Sangue 1	Civitavecchia	RM	0766 5911	https://www.aslroma4.it/strutture-sanitarie/ospedale-san-paolo-civitavecchia	
 lazio:04600	Ospedale L. Parodi Delfino	GENERAL	41.72764	13.00471	Piazza A. Aldo Moro 1	Colleferro	RM	06 97221	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-colleferro/	osm:w253890887
-lazio:04700	Ospedale San Sebastiano Martire	GENERAL	41.80891	12.67525	Via Tuscolana 2	Frascati	RM			
+lazio:04700	Ospedale San Sebastiano Martire	GENERAL	41.80891	12.67525	Via Tuscolana 2	Frascati	RM	06 93271	https://www.aslroma6.it/presidi-ospedalieri/frascati	
 lazio:04900	Ospedale Santissimo Gonfalone	GENERAL	42.05041	12.62137	Via Faravelli R. 27	Monterotondo	RM	06 90075881	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-monterotondo/	
 lazio:05100	Ospedale Coniugi Bernardini	GENERAL	41.83494	12.88836	Via Pio XII	Palestrina	RM	06 95322220	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-palestrina/	
 lazio:05200	Ospedale A. Angelucci	GENERAL	41.93221	13.08629	Contrada Colle Cisterna	Subiaco	RM	0774 8115222	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-subiaco/	osm:n5220316843
 lazio:05300	Ospedale San Giovanni Evangelista	GENERAL	41.96020	12.80172	Via Parrozzani 3	Tivoli	RM	0774 3164430	https://www.aslroma5.it/ospedali-case-salute/ospedale-di-tivoli/	
-lazio:05400	Ospedale P. Colombo	GENERAL	41.68757	12.78141	Via Orti Ginetti 1	Velletri	RM			osm:r7888648
+lazio:05400	Ospedale P. Colombo	GENERAL	41.68757	12.78141	Via Orti Ginetti 1	Velletri	RM	06 93271	https://www.aslroma6.it/presidi-ospedalieri/velletri	osm:r7888648
 lazio:05900	Ospedale Padre Pio	GENERAL	42.09602	12.17231	Via delle Coste	Bracciano	RM	06 998901	https://www.aslroma4.it/strutture-sanitarie/ospedale-padre-pio-di-bracciano	osm:r12695109
 lazio:06100	Ospedale G. Battista Grassi	GENERAL	41.73006	12.29906	Via Gian Carlo Passeroni 23	Roma	RM	06 56481	https://www.aslroma3.it/ospedale-g-b-grassi/	
 lazio:06601	Ospedale Sant'Eugenio	GENERAL	41.82242	12.47202	Piazzale Umanesimo 10	Roma	RM	06 51001		
 lazio:06602	C.T.O. Andrea Alesini	TRAUMA	41.85917	12.48693	Via San Nemesio 21	Roma	RM	06 51001		
 lazio:07100	Ospedale San Pietro-Fatebenefratelli	GENERAL	41.96243	12.44894	Via Cassia 600	Roma	RM	06 33581		
-lazio:07300	Ospedale San Carlo di Nancy	GENERAL	41.89770	12.43686	Via Aurelia 275	Roma	RM			
+lazio:07300	Ospedale San Carlo di Nancy	GENERAL	41.89770	12.43686	Via Aurelia 275	Roma	RM	06 39976111		
 lazio:07400	Ospedale Cristo Re	GENERAL	41.91847	12.42062	Via delle Calasanziane 25	Roma	RM	06 612451	https://www.ospedalecristore.it	
 lazio:07600	Ospedale Madre G. Vannini	GENERAL	41.88066	12.54269	Via di Acqua Bullicante 4	Roma	RM	06 24291255		
-lazio:13400	Ospedale Sant'Anna	GENERAL	41.67204	12.49636	Via del Mare 69	Pomezia	RM			osm:w1484718897
+lazio:13400	Ospedale Sant'Anna	GENERAL	41.67204	12.49636	Via del Mare 69	Pomezia	RM	06 916331		osm:w1484718897
 lazio:20000	Ospedale Santa Maria Goretti	GENERAL	41.46226	12.90838	Via Giuseppe Reni 14	Latina	LT	0773 6551		
-lazio:20401	Ospedale A. Fiorini	GENERAL	41.29895	13.23215	Via Firenze 70	Terracina	LT			osm:n5220323072
-lazio:20402	Ospedale San Giovanni di Dio	GENERAL	41.35939	13.41672	Via San Magno	Fondi	LT			
-lazio:20600	Ospedale Dono Svizzero	GENERAL	41.26168	13.61876	Via Palmiro Togliatti	Formia	LT			
+lazio:20401	Ospedale A. Fiorini	GENERAL	41.29895	13.23215	Via Firenze 70	Terracina	LT	0773 7081	https://www.ausl.latina.it/gs-serviziospedalieri/gs-presidiocentro/gs-fiorini	osm:n5220323072
+lazio:20402	Ospedale San Giovanni di Dio	GENERAL	41.35939	13.41672	Via San Magno	Fondi	LT	0771 5051		
+lazio:20600	Ospedale Dono Svizzero	GENERAL	41.26168	13.61876	Via Palmiro Togliatti	Formia	LT	0771 7791		
 lazio:21200	I.C.O.T.	TRAUMA	41.44092	12.90123	Via Franco Faggiana 1668	Latina	LT	0773 6511	https://www.giomi.com/	osm:r13500133
 lazio:21500	Ospedale Città di Aprilia	GENERAL	41.58795	12.64622	Via delle Palme 25	Aprilia	LT	06 9271825	https://www.ospedalediaprilia.it/	
 lazio:21601	Ospedale F. Spaziani	GENERAL	41.63625	13.32503	Via Armando Fabi	Frosinone	FR	0775 8821		
-lazio:21602	Ospedale San Benedetto	GENERAL	41.73761	13.33441	Via Chiappitto	Alatri	FR			osm:n5222094765
-lazio:22600	Ospedale Santissima Trinità	GENERAL	41.72963	13.63541	Via San Marciano	Sora	FR			osm:w365118479
+lazio:21602	Ospedale San Benedetto	GENERAL	41.73761	13.33441	Via Chiappitto	Alatri	FR	0775 8821		osm:n5222094765
+lazio:22600	Ospedale Santissima Trinità	GENERAL	41.72963	13.63541	Via San Marciano	Sora	FR	0776 8291		osm:w365118479
 lazio:22800	Ospedale Santa Scolastica	GENERAL	41.50545	13.84353	Via San Pasquale 1	Cassino	FR	0776 39291		osm:w737719603
 lazio:26700	Ospedale Sandro Pertini	GENERAL	41.92152	12.54044	Via dei Monti Tiburtini 385	Roma	RM	06 41431		osm:w23036615
-lazio:27100	Ospedale Belcolle	GENERAL	42.39750	12.11972	Strada Sammartinese	Viterbo	VT			
+lazio:27100	Ospedale Belcolle	GENERAL	42.39750	12.11972	Strada Sammartinese	Viterbo	VT	0761 3391	https://www.asl.vt.it/ospedale-belcolle-info	
 lazio:28501	Ospedale San Filippo Neri	GENERAL	41.94725	12.41551	Via Giovanni Martinotti	Roma	RM	06 60101	https://www.aslroma1.it/presidi-ospedalieri/presidio-ospedaliero-san-filippo-neri	
 lazio:29200	Ospedale dei Castelli	GENERAL	41.67710	12.64720	Via Nettunense	Ariccia	RM	06 93278888		osm:w655734059
 lazio:30500	Ospedale Fatebenefratelli-Gemelli Isola Tiberina	GENERAL	41.89052	12.47763	Piazza Fatebenefratelli 2	Roma	RM	06 68371	https://www.ospedaleisolatiberina.it/	
@@ -115,14 +115,14 @@ lazio:90402	Bambino Gesù Palidoro	PEDIATRIC	41.91913	12.14144	Via Torre di Pali
 lazio:90501	Policlinico Universitario A. Gemelli	GENERAL	41.93067	12.43118	Largo Agostino Gemelli 8	Roma	RM	06 30151	https://www.policlinicogemelli.it	osm:w98249056
 lazio:90600	Policlinico Universitario Umberto I	GENERAL	41.90799	12.50877	Viale del Policlinico 155	Roma	RM	06 49971		
 lazio:91500	Campus Biomedico	GENERAL	41.77035	12.46978	Via Álvaro del Portillo 192	Roma	RM	06 225411		osm:w224640835
-lazio:91900	Ospedale Sant'Andrea	GENERAL	41.98117	12.46879	Via di Grottarossa 1035	Roma	RM			
+lazio:91900	Ospedale Sant'Andrea	GENERAL	41.98117	12.46879	Via di Grottarossa 1035	Roma	RM	06 33771	https://www.ospedalesantandrea.it/	
 lazio:92400	Policlinico Universitario Tor Vergata	GENERAL	41.85784	12.62861	Viale Oxford	Roma	RM	06 20901	https://www.ptvonline.it	
 liguria:07000101	Ospedale Sant'Agata	GENERAL	43.89146	8.03031	Via Sant'Agata 57	Imperia	IM	0184 5361		
 liguria:07000102	Ospedale Giovanni Borea	GENERAL	43.82222	7.77911	Via Giovanni Borea 56	Sanremo	IM	0184 5361		
 liguria:07000103	Ospedale Saint Charles	GENERAL	43.78476	7.64801	Via Aurelia 122	Bordighera	IM	0184 5361		
 liguria:07002500	Ospedale Galliera	GENERAL	44.40111	8.94046	Mura delle Cappuccine 14	Genova	GE	010 56321	https://www.galliera.it	
 liguria:07003901	Ospedale Ospedale del Tigullio	GENERAL	44.31498	9.34883	Via Don Giovanni Battista Bobbio 25	Lavagna	GE	0185 329111		
-liguria:07005102	Ospedale Evangelico Internazionale - San Carlo Voltri	GENERAL	44.43010	8.74329	Piazzale Gianasso 4	Genova	GE			
+liguria:07005102	Ospedale Evangelico Internazionale - San Carlo Voltri	GENERAL	44.43010	8.74329	Piazzale Gianasso 4	Genova	GE	010 55221	https://www.ospedale-evangelico.it/	
 liguria:07005801	Ospedale Sant’Andrea	GENERAL	44.11111	9.82859	Via Mario Asso 1	La Spezia	SP	0187 5331		
 liguria:07005803	Ospedale San Nicolò di Levanto	FIRST_AID	44.17654	9.61727	Via Nostra Signora della Guardia	Levanto	SP	0187 5331		
 liguria:07005804	Ospedale San Bartolomeo	GENERAL	44.12099	9.94895	Via Cisa loc. Santa Caterina	Sarzana	SP	0187 5331		
@@ -233,7 +233,7 @@ lombardia:33719871	Policlinico S. Matteo Pavia PS Ostetrico	OBSTETRIC	45.20094	9
 lombardia:33719882	Policlinico S. Matteo Pavia PS Oculistico	EYE	45.19602	9.14633	Ingresso Strada Privata Campeggi	Pavia	PV	0382 5011		
 lombardia:33719894	Policlinico S. Matteo Pavia PS Pediatrico	PEDIATRIC	45.20014	9.14834	Ingresso Strada Privata Campeggi	Pavia	PV	0382 5011		
 lombardia:33720437	Istituto Clinico Beato Matteo	GENERAL	45.30749	8.87023	Corso Pavia, 84	Vigevano	PV	0381 3011		
-lombardia:33722698	Livigno Punto di Primo Intervento	FIRST_AID	46.51797	10.12461	VIA FREITA 1521/B	Livigno	SO			
+lombardia:33722698	Livigno Punto di Primo Intervento	FIRST_AID	46.51797	10.12461	VIA FREITA 1521/B	Livigno	SO	0342 996300		
 lombardia:33811441	Ospedale Fatebenefratelli PS Oftalmico	EYE	45.47954	9.19170	via Castelfidardo-angolo P.za Principessa Clotilde	Milano	MI	02 63631		
 lombardia:34057012	Ospedale C. Poma Mantova PS Pediatrico	PEDIATRIC	45.14484	10.77430	Strada Lago Paiolo, 10	Mantova	MN	0376 2011		
 lombardia:34439327	Ospedale Di Erba PS Pediatrico	PEDIATRIC	45.81676	9.22572	Via Fatebenefratelli, 20	Erba	CO	031 638111		
@@ -258,70 +258,70 @@ lombardia:9428399	Ospedale Macedonio Melloni PS Ostetrico Ginecologico Pediatric
 lombardia:9428651	Ospedale Salvini Garbagnate	GENERAL	45.58313	9.09266	Viale Carlo Forlanini, 95	Garbagnate Milanese	MI	02 994302244		
 lombardia:9429231	Ospedale Di Circolo Rho	GENERAL	45.53443	9.03333	Via Generale Luigi Cadorna, 4	Rho	MI	02 994303200		
 lombardia:9429921	Pres. Ospedaliero Città Sesto	GENERAL	45.53497	9.22430	Viale Giacomo Matteotti, 13	Sesto San Giovanni	MI	02 57999231		
-messina:190323	Ospedale Cutroni Zodda	GENERAL	38.15210	15.22131	Contrada S. Andrea	Barcellona Pozzo di Gotto	ME	090 9751714		osm:w140380133
-messina:190324	Ospedale di Lipari	GENERAL	38.46247	14.95411	Via S. Anna	Lipari	ME	090 9885929		osm:n5279064527
-messina:190325	Ospedale Giuseppe Fogliani	GENERAL	38.18868	15.25245	Villaggio Grazia	Milazzo	ME	090 9290111		osm:w137226121
-messina:190326	Ospedale San Vincenzo	GENERAL	37.84560	15.27933	Contrada Sirina	Taormina	ME			osm:w406953876
-messina:190327	Ospedale Santissimo Salvatore	GENERAL	37.92845	14.35759	Via Anna Salamone	Mistretta	ME	0921 389111		osm:n6755538007
-messina:190328	Ospedale Barone Romeo	GENERAL	38.14151	14.96930	Via Mazzini	Patti	ME			osm:w232688435
-messina:190329	Ospedale di Sant'Agata Militello	GENERAL	38.06617	14.62758	Via Medici	Sant'Agata di Militello	ME			osm:w264842846
+messina:190323	Ospedale Cutroni Zodda	GENERAL	38.15210	15.22131	Contrada S. Andrea	Barcellona Pozzo di Gotto	ME	090 9751111	https://www.asp.messina.it/strutture/ospedale-cutroni-zodda-barcellona-p-g	osm:w140380133
+messina:190324	Ospedale di Lipari	GENERAL	38.46247	14.95411	Via S. Anna	Lipari	ME	090 98851	https://www.asp.messina.it/strutture/ospedale-civile-lipari	osm:n5279064527
+messina:190325	Ospedale Giuseppe Fogliani	GENERAL	38.18868	15.25245	Villaggio Grazia	Milazzo	ME	090 92901	https://www.asp.messina.it/strutture/ospedale-giuseppe-fogliani-milazzo	osm:w137226121
+messina:190326	Ospedale San Vincenzo	GENERAL	37.84560	15.27933	Contrada Sirina	Taormina	ME	0942 5791	https://www.asp.messina.it/strutture/ospedale-san-vincenzo-taormina	osm:w406953876
+messina:190327	Ospedale Santissimo Salvatore	GENERAL	37.92845	14.35759	Via Anna Salamone	Mistretta	ME	0921 389111	https://www.asp.messina.it/strutture/ospedale-san-salvatore-mistretta	osm:n6755538007
+messina:190328	Ospedale Barone Romeo	GENERAL	38.14151	14.96930	Via Mazzini	Patti	ME	0941 24411	https://www.asp.messina.it/strutture/ospedale-ignazio-romeo-patti	osm:w232688435
+messina:190329	Ospedale di Sant'Agata Militello	GENERAL	38.06617	14.62758	Via Medici	Sant'Agata di Militello	ME	0941 7201	https://www.asp.messina.it/strutture?tipologia=ospedale	osm:w264842846
 molise:140001	Ospedale Cardarelli	GENERAL	41.54781	14.62249		Campobasso	CB	0874 4091		osm:w403887709
 molise:140006	Ospedale Veneziale	GENERAL	41.58271	14.22205	Via Sant'Ippolito 1	Isernia	IS	0965 4421	https://www.asrem.molise.it/lazienda/presidio-ospedaliero-unico-regionale/ospedale-di-isernia-spoke/	osm:w161721687
-molise:140007	Ospedale San Timoteo	GENERAL	41.98841	14.99142	Viale Padre Pio	Termoli	CB			osm:w62040391
-molise:140101	Ospedale San Francesco Caracciolo	GENERAL	41.81079	14.37714		Agnone	IS			osm:w289693299
+molise:140007	Ospedale San Timoteo	GENERAL	41.98841	14.99142	Viale Padre Pio	Termoli	CB	0875 71591		osm:w62040391
+molise:140101	Ospedale San Francesco Caracciolo	GENERAL	41.81079	14.37714		Agnone	IS	0865 7221		osm:w289693299
 palermotrapani:alcamo	Ospedale San Vito e Santo Spirito	GENERAL	37.98233	12.96057	Via Francesco Crispi 116	Alcamo	TP	0924 599111		osm:n1503692847
 palermotrapani:buccheri	Ospedale Buccheri La Ferla Fatebenefratelli	GENERAL	38.10616	13.38611		Palermo	PA	091 479111		osm:w42412741
 palermotrapani:castelvetrano	Ospedale Vittorio Emanuele II	GENERAL	37.67418	12.79663	Via Marinella 5	Castelvetrano	TP	0924 930111		osm:w137082747
-palermotrapani:cervello	Ospedale Vincenzo Cervello	GENERAL	38.15518	13.31302		Palermo	PA			osm:w35630832
-palermotrapani:cervello_ped	Ospedale Cervello, pronto soccorso pediatrico	PEDIATRIC	38.15518	13.31302		Palermo	PA			osm:w35630832
-palermotrapani:civico	Ospedale Civico	GENERAL	38.10321	13.35825		Palermo	PA			osm:w24623403
-palermotrapani:civico_ped	Ospedale dei Bambini Di Cristina	PEDIATRIC	38.10321	13.35825		Palermo	PA			osm:w24623403
+palermotrapani:cervello	Ospedale Vincenzo Cervello	GENERAL	38.15518	13.31302		Palermo	PA	091 6802111	https://www.ospedaliriunitipalermo.it/	osm:w35630832
+palermotrapani:cervello_ped	Ospedale Cervello, pronto soccorso pediatrico	PEDIATRIC	38.15518	13.31302		Palermo	PA	091 6802015	https://www.ospedaliriunitipalermo.it/	osm:w35630832
+palermotrapani:civico	Ospedale Civico	GENERAL	38.10321	13.35825		Palermo	PA	091 6661111	https://www.arnascivico.it/	osm:w24623403
+palermotrapani:civico_ped	Ospedale dei Bambini Di Cristina	PEDIATRIC	38.10321	13.35825		Palermo	PA	091 6666028	https://www.arnascivico.it/	osm:w24623403
 palermotrapani:corleone	Ospedale dei Bianchi	GENERAL	37.81661	13.29885	Via Don Giovanni Colletto 42	Corleone	PA	091 7039911		osm:w1099997475
 palermotrapani:giglio	Fondazione Istituto Giuseppe Giglio	GENERAL	38.02819	14.01264	Contrada Pietrapollastra	Cefalù	PA	0921 920111	https://www.ospedalegiglio.it	osm:w676721263
 palermotrapani:ingrassia	Ospedale Ingrassia	GENERAL	38.09282	13.31140		Palermo	PA	091 7031111		osm:w81421631
-palermotrapani:marsala	Ospedale Paolo Borsellino	GENERAL	37.79466	12.49857	Via Salemi - Contrada Cardilla	Marsala	TP			osm:w708150289
-palermotrapani:mazara	Ospedale Abele Ajello	GENERAL	37.65748	12.60034	Via Salemi 175	Mazara del Vallo	TP			osm:w33341533
+palermotrapani:marsala	Ospedale Paolo Borsellino	GENERAL	37.79466	12.49857	Via Salemi - Contrada Cardilla	Marsala	TP	0923 753111		osm:w708150289
+palermotrapani:mazara	Ospedale Abele Ajello	GENERAL	37.65748	12.60034	Via Salemi 175	Mazara del Vallo	TP	0923 901111		osm:w33341533
 palermotrapani:pantelleria	Ospedale Bernardo Nagar	GENERAL	36.83473	11.94496	Piazzale Nicolo' Almanza	Pantelleria	TP	0923 910234	https://www.asptrapani.it/servizi/notizie/notizie_homepage.aspx	osm:w389667030
 palermotrapani:partinico	Ospedale Civico di Partinico	GENERAL	38.03751	13.11541	Via Circonvallazione 1	Partinico	PA	091 8911111		osm:w556714636
-palermotrapani:petralia	Ospedale Madonna Santissima dell'Alto	GENERAL	37.81883	14.09098	Contrada Santa Elia	Petralia Sottana	PA			osm:w1108460024
-palermotrapani:policlinico	Policlinico Paolo Giaccone	GENERAL	38.10640	13.36050		Palermo	PA			osm:w24623368
-palermotrapani:termini	Ospedale Salvatore Cimino	GENERAL	37.98339	13.68599	Via Salvatore Cimino	Termini Imerese	PA			osm:w1408152460
+palermotrapani:petralia	Ospedale Madonna Santissima dell'Alto	GENERAL	37.81883	14.09098	Contrada Santa Elia	Petralia Sottana	PA	091 7038417	https://www.asppalermo.org/amministrazione/unita_organizzativa/p-o-madonna-ss-dellalto-di-petralia-sottana/	osm:w1108460024
+palermotrapani:policlinico	Policlinico Paolo Giaccone	GENERAL	38.10640	13.36050		Palermo	PA	091 6551111	https://www.policlinico.pa.it/	osm:w24623368
+palermotrapani:termini	Ospedale Salvatore Cimino	GENERAL	37.98339	13.68599	Via Salvatore Cimino	Termini Imerese	PA	091 7039329		osm:w1408152460
 palermotrapani:trapani	Ospedale Sant'Antonio Abate	GENERAL	38.02795	12.54987	Via Cosenza 82	Erice	TP	0923 809111		osm:w137082746
-palermotrapani:villa_sofia	Ospedale Villa Sofia	GENERAL	38.15477	13.33680		Palermo	PA			osm:w24747811
+palermotrapani:villa_sofia	Ospedale Villa Sofia	GENERAL	38.15477	13.33680		Palermo	PA	091 7801111	https://www.ospedaliriunitipalermo.it/	osm:w24747811
 pescara:Penne	Ospedale San Massimo	GENERAL	42.45966	13.92090	Via Battaglione degli Alpini 1	Penne	PE	085 82761		osm:n8856823700
 pescara:Pescara	Ospedale Santo Spirito	GENERAL	42.46308	14.19636	Via Paolini 47	Pescara	PE	085 4251		osm:n7960065575
 pescara:Popoli	Ospedale Santissima Trinità	GENERAL	42.17585	13.82736		Popoli Terme	PE	085 98981	https://sanita.regione.abruzzo.it/canale-ospedali/ospedale-di-popoli	osm:r11543878
-puglia:Medicina e Chirurgia d'Accettazione e d'Urgenza pediatrica - Ospedale Pediatrico Giovanni XXIII - Bari	Ospedale Pediatrico Giovanni XXIII	PEDIATRIC	41.09924	16.88780	Via Giovanni Amendola	Bari	BA			osm:n5209067200
-puglia:Medicina e Chirurgia d’Accettazione e d’Urgenza - San Severo	Ospedale Teresa Masselli Mascia	GENERAL	41.69042	15.38657	Viale 2 Giugno	San Severo	FG			osm:n5393868658
-puglia:PRONTO SOCCORSO (DEA 2° LIVELLO)-OSPEDALI RIUNITI-FOGGIA	Ospedali Riuniti di Foggia	GENERAL	41.45715	15.52096	Viale Luigi Pinto 1	Foggia	FG			osm:n12710711474
-puglia:Pronto Soccorso - Altamura	Ospedale della Murgia Fabio Perinei	GENERAL	40.81967	16.47010	S.S.96 Km 73 800	Altamura	BA			osm:n5209116084
-puglia:Pronto Soccorso - Corato	Ospedale Umberto I	GENERAL	41.14667	16.42379		Corato	BA			osm:w46507668
-puglia:Pronto Soccorso - Di Venere - Bari	Ospedale Di Venere	GENERAL	41.07614	16.86298		Bari	BA			osm:n5209047477
-puglia:Pronto Soccorso - Molfetta	Ospedale Don Tonino Bello	GENERAL	41.19153	16.59125	Via Terlizzi	Molfetta	BA			osm:n5209083394
+puglia:Medicina e Chirurgia d'Accettazione e d'Urgenza pediatrica - Ospedale Pediatrico Giovanni XXIII - Bari	Ospedale Pediatrico Giovanni XXIII	PEDIATRIC	41.09924	16.88780	Via Giovanni Amendola	Bari	BA	080 5591111	https://www.sanita.puglia.it/web/policlinico-di-bari-ospedale-giovanni-xxiii	osm:n5209067200
+puglia:Medicina e Chirurgia d’Accettazione e d’Urgenza - San Severo	Ospedale Teresa Masselli Mascia	GENERAL	41.69042	15.38657	Viale 2 Giugno	San Severo	FG	0882 200111		osm:n5393868658
+puglia:PRONTO SOCCORSO (DEA 2° LIVELLO)-OSPEDALI RIUNITI-FOGGIA	Ospedali Riuniti di Foggia	GENERAL	41.45715	15.52096	Viale Luigi Pinto 1	Foggia	FG	0881 731111		osm:n12710711474
+puglia:Pronto Soccorso - Altamura	Ospedale della Murgia Fabio Perinei	GENERAL	40.81967	16.47010	S.S.96 Km 73 800	Altamura	BA	080 5848111		osm:n5209116084
+puglia:Pronto Soccorso - Corato	Ospedale Umberto I	GENERAL	41.14667	16.42379		Corato	BA	080 5841111		osm:w46507668
+puglia:Pronto Soccorso - Di Venere - Bari	Ospedale Di Venere	GENERAL	41.07614	16.86298		Bari	BA	080 5845111		osm:n5209047477
+puglia:Pronto Soccorso - Molfetta	Ospedale Don Tonino Bello	GENERAL	41.19153	16.59125	Via Terlizzi	Molfetta	BA	080 5847111		osm:n5209083394
 puglia:Pronto Soccorso - Monopoli Fasano	Ospedale Monopoli-Fasano	GENERAL	40.87117	17.33116	Contrada Lamalunga	Monopoli	BA			osm:w1248295885
-puglia:Pronto Soccorso - P.O. F. Ferrari - Casarano	Ospedale Francesco Ferrari	GENERAL	40.01823	18.15656	Viale Francesco Ferrari	Casarano	LE			osm:r6040958
-puglia:Pronto Soccorso - P.O. S. Cuore Di Gesù - Gallipoli	Ospedale Sacro Cuore di Gesù	GENERAL	40.05633	18.01371	Strada Provinciale Alezio-Gallipoli	Gallipoli	LE			osm:n1350293449
-puglia:Pronto Soccorso - P.O. Vito Fazzi - Lecce	Ospedale Vito Fazzi	GENERAL	40.32956	18.15804	Via Giuseppe Moscati	Lecce	LE			osm:n6450071807
-puglia:Pronto Soccorso - Putignano	Ospedale Santa Maria degli Angeli	GENERAL	40.85183	17.11705	Piazza Padre Pio	Putignano	BA			osm:n5209102957
-puglia:Pronto Soccorso - S. Paolo - Bari	Ospedale San Paolo	GENERAL	41.11753	16.78088	Strada Capo Scardicchio	Bari	BA			osm:n5207216511
-puglia:Pronto Soccorso -P.O. S. Caterina Novella - Galatina	Ospedale Santa Caterina Novella	GENERAL	40.17600	18.15845	Via Roma	Galatina	LE			osm:n5209157430
-puglia:Pronto Soccorso -P.O. S. Giuseppe da Copertino - Copertino	Ospedale San Giuseppe da Copertino	GENERAL	40.27858	18.04628	Via Carmiano	Copertino	LE			osm:w286639998
-puglia:Pronto Soccorso -P.O. Veris Delli Ponti - Scorrano	Ospedale Veris Delli Ponti	GENERAL	40.09419	18.30072	Via G. Delli Ponti	Scorrano	LE			osm:r4826396
-puglia:Pronto Soccorso C/o Ospedale "L. Bonomo" - Andria	Ospedale Lorenzo Bonomo	GENERAL	41.22959	16.30359	Viale Istria 1	Andria	BT			osm:n5218770316
+puglia:Pronto Soccorso - P.O. F. Ferrari - Casarano	Ospedale Francesco Ferrari	GENERAL	40.01823	18.15656	Viale Francesco Ferrari	Casarano	LE	0833 508111		osm:r6040958
+puglia:Pronto Soccorso - P.O. S. Cuore Di Gesù - Gallipoli	Ospedale Sacro Cuore di Gesù	GENERAL	40.05633	18.01371	Strada Provinciale Alezio-Gallipoli	Gallipoli	LE	0833 270111		osm:n1350293449
+puglia:Pronto Soccorso - P.O. Vito Fazzi - Lecce	Ospedale Vito Fazzi	GENERAL	40.32956	18.15804	Via Giuseppe Moscati	Lecce	LE	0832 661111		osm:n6450071807
+puglia:Pronto Soccorso - Putignano	Ospedale Santa Maria degli Angeli	GENERAL	40.85183	17.11705	Piazza Padre Pio	Putignano	BA	080 5840111		osm:n5209102957
+puglia:Pronto Soccorso - S. Paolo - Bari	Ospedale San Paolo	GENERAL	41.11753	16.78088	Strada Capo Scardicchio	Bari	BA	080 5843111		osm:n5207216511
+puglia:Pronto Soccorso -P.O. S. Caterina Novella - Galatina	Ospedale Santa Caterina Novella	GENERAL	40.17600	18.15845	Via Roma	Galatina	LE	0836 529111		osm:n5209157430
+puglia:Pronto Soccorso -P.O. S. Giuseppe da Copertino - Copertino	Ospedale San Giuseppe da Copertino	GENERAL	40.27858	18.04628	Via Carmiano	Copertino	LE	0832 936111		osm:w286639998
+puglia:Pronto Soccorso -P.O. Veris Delli Ponti - Scorrano	Ospedale Veris Delli Ponti	GENERAL	40.09419	18.30072	Via G. Delli Ponti	Scorrano	LE	0836 420111		osm:r4826396
+puglia:Pronto Soccorso C/o Ospedale "L. Bonomo" - Andria	Ospedale Lorenzo Bonomo	GENERAL	41.22959	16.30359	Viale Istria 1	Andria	BT	0883 299111		osm:n5218770316
 puglia:Pronto Soccorso C/o Ospedale "Mons. A. R. Dimiccoli" - Barletta	Ospedale Dimiccoli	GENERAL	41.31436	16.25380	Viale Ippocrate 15	Barletta	BT	0883 577111		osm:n5218755171
-puglia:Pronto Soccorso C/o Ospedale "Vittorio Emanuele II" - Bisceglie	Ospedale Vittorio Emanuele II	GENERAL	41.24235	16.48828	Via G. Bovio 279/A	Bisceglie	BT			osm:n13108509819
-puglia:Pronto Soccorso C/o Ospedale G. Tatarella - Cerignola	Ospedale Giuseppe Tatarella	GENERAL	41.27255	15.91838	Via Arcangelo Murgolo	Cerignola	FG			osm:n5761595422
+puglia:Pronto Soccorso C/o Ospedale "Vittorio Emanuele II" - Bisceglie	Ospedale Vittorio Emanuele II	GENERAL	41.24235	16.48828	Via G. Bovio 279/A	Bisceglie	BT	080 3363111		osm:n13108509819
+puglia:Pronto Soccorso C/o Ospedale G. Tatarella - Cerignola	Ospedale Giuseppe Tatarella	GENERAL	41.27255	15.91838	Via Arcangelo Murgolo	Cerignola	FG	0885 419111		osm:n5761595422
 puglia:Pronto Soccorso C/o Ospedale M. Giannuzzi - Manduria	Ospedale Marianna Giannuzzi	GENERAL	40.40269	17.63988	Via Mandonion	Manduria	TA	099 800300		osm:n5218707677
-puglia:Pronto Soccorso C/o Ospedale SS. Annunziata - Taranto	Ospedale Santissima Annunziata	GENERAL	40.46507	17.24805	Via Francesco Bruno	Taranto	TA			osm:n5218691574
-puglia:Pronto Soccorso C/o Ospedale di Martina Franca	Ospedale Valle d'Itria	GENERAL	40.70582	17.34376	Piazza San Francesco da Paola	Martina Franca	TA			osm:w423181149
-puglia:Pronto Soccorso Centrale - Policlinico di Bari	Policlinico di Bari	GENERAL	41.11331	16.86145		Bari	BA			osm:n3004263529
-puglia:Pronto Soccorso Oculistica - Policlinico di Bari	Policlinico di Bari, pronto soccorso oculistico	EYE	41.11135	16.85821		Bari	BA			osm:n5808141370
-puglia:Pronto Soccorso Ospedale "A. Perrino"- Brindisi	Ospedale Antonio Perrino	GENERAL	40.62473	17.91551		Brindisi	BR			osm:n12696626199
+puglia:Pronto Soccorso C/o Ospedale SS. Annunziata - Taranto	Ospedale Santissima Annunziata	GENERAL	40.46507	17.24805	Via Francesco Bruno	Taranto	TA	099 4585111		osm:n5218691574
+puglia:Pronto Soccorso C/o Ospedale di Martina Franca	Ospedale Valle d'Itria	GENERAL	40.70582	17.34376	Piazza San Francesco da Paola	Martina Franca	TA	080 4835111	https://www.sanita.puglia.it/en/web/asl-taranto/-/presidio-ospedaliero-valle-d-itria	osm:w423181149
+puglia:Pronto Soccorso Centrale - Policlinico di Bari	Policlinico di Bari	GENERAL	41.11331	16.86145		Bari	BA	080 5591111	https://www.sanita.puglia.it/web/policlinico-di-bari-ospedale-giovanni-xxiii	osm:n3004263529
+puglia:Pronto Soccorso Oculistica - Policlinico di Bari	Policlinico di Bari, pronto soccorso oculistico	EYE	41.11135	16.85821		Bari	BA	080 5591111	https://www.sanita.puglia.it/web/policlinico-di-bari-ospedale-giovanni-xxiii	osm:n5808141370
+puglia:Pronto Soccorso Ospedale "A. Perrino"- Brindisi	Ospedale Antonio Perrino	GENERAL	40.62473	17.91551		Brindisi	BR	0831 537111	https://www.sanita.puglia.it/web/asl-brindisi/-/brindisi-ospedale-perrino	osm:n12696626199
 puglia:Pronto Soccorso Ospedale "D. Camberlingo"- Francavilla Fontana	Ospedale Dario Camberlingo	GENERAL	40.53956	17.57689	Viale Monsignore Armando Franco	Francavilla Fontana	BR	0831 851111	https://www.sanita.puglia.it/web/asl-brindisi/ospedali_det/-/journal_content/56/36031/presidio-di-francavilla-fontana-ceglie-messapica	osm:n5218732653
-puglia:Pronto Soccorso Ospedale - Ostuni	Ospedale di Ostuni	GENERAL	40.72571	17.57371	Via Villafranca	Ostuni	BR			osm:n12739286533
-puglia:Pronto Soccorso Ospedale di Castellaneta	Ospedale San Pio	GENERAL	40.63419	16.93446	Via del Mercato 60	Castellaneta	TA			osm:r6299318
-puglia:Pronto Soccorso Ostetrico - Policlinico di Bari	Policlinico di Bari, pronto soccorso ostetrico	OBSTETRIC	41.11331	16.86145	Piazza Giulio Cesare 11	Bari	BA			osm:w30276944
-puglia:S.C. Medicina e Chirurgia d'Accettazione e d'Urgenza - Manfredonia	Ospedale San Camillo de Lellis	GENERAL	41.63283	15.91812	Via Isonzo	Manfredonia	FG			osm:n5207169978
+puglia:Pronto Soccorso Ospedale - Ostuni	Ospedale di Ostuni	GENERAL	40.72571	17.57371	Via Villafranca	Ostuni	BR	0831 309111	https://www.sanita.puglia.it/web/asl-brindisi/-/presidio-di-ostuni	osm:n12739286533
+puglia:Pronto Soccorso Ospedale di Castellaneta	Ospedale San Pio	GENERAL	40.63419	16.93446	Via del Mercato 60	Castellaneta	TA	099 8496590		osm:r6299318
+puglia:Pronto Soccorso Ostetrico - Policlinico di Bari	Policlinico di Bari, pronto soccorso ostetrico	OBSTETRIC	41.11331	16.86145	Piazza Giulio Cesare 11	Bari	BA	080 5591111	https://www.sanita.puglia.it/web/policlinico-di-bari-ospedale-giovanni-xxiii	osm:w30276944
+puglia:S.C. Medicina e Chirurgia d'Accettazione e d'Urgenza - Manfredonia	Ospedale San Camillo de Lellis	GENERAL	41.63283	15.91812	Via Isonzo	Manfredonia	FG	0884 510111		osm:n5207169978
 romagna:114-CE	Ospedale Maurizio Bufalini	GENERAL	44.13429	12.25950	Viale Ghirotti 286	Cesena	FC	0547 352111	https://www.auslromagna.it/luoghi/ospedali/ospedale-bufalini-cesena	osm:w185201701
 romagna:114-FA	Ospedale degli Infermi	GENERAL	44.28817	11.87419	Viale Stradone 9	Faenza	RA	0546 601111	https://www.auslromagna.it/luoghi/ospedali/ospedale-degli-infermi-faenza	osm:w151931888
 romagna:114-FO	Ospedale Morgagni-Pierantoni	GENERAL	44.20745	12.01930	Via Carlo Forlanini 34	Forlì	FC	0543 731111	https://www.auslromagna.it/luoghi/ospedali/ospedale-morgagni-pierantoni-forli	osm:w26925328
@@ -331,30 +331,30 @@ romagna:114-RC	Ospedale Ceccarini	GENERAL	43.99457	12.65012		Riccione	RN	0541 60
 romagna:114-RN	Ospedale Infermi Rimini	GENERAL	44.04590	12.58825	Viale Settembrini 2	Rimini	RN	0541 705111	https://www.auslromagna.it/luoghi/ospedali/ospedale-infermi-di-rimini	osm:w26036682
 sardegna:134	Ospedale Nostra Signora della Mercede	GENERAL	39.87732	9.54875	Via Giuseppe Pilia	Lanusei	OG	0782 490211		osm:n5241825934
 sardegna:14462	Ospedale Santissima Annunziata	GENERAL	40.71820	8.55471		Sassari	SS	079 2646212		osm:n5244815095
-sardegna:1492	Policlinico Duilio Casula, pronto soccorso ginecologico	OBSTETRIC	39.27150	9.12679		Monserrato	CA			osm:n12815113068
-sardegna:164	Ospedale Civile di Alghero	GENERAL	40.58016	8.31985	Via Don Minzoni	Alghero	SS			osm:w665384879
-sardegna:171	Ospedale Antonio Segni	GENERAL	40.58067	9.00130	Via Capuccini	Ozieri	SS			osm:n5241773442
+sardegna:1492	Policlinico Duilio Casula, pronto soccorso ginecologico	OBSTETRIC	39.27150	9.12679		Monserrato	CA	070 51096001	https://www.aoucagliari.it/home/it/presidio_casula.page	osm:n12815113068
+sardegna:164	Ospedale Civile di Alghero	GENERAL	40.58016	8.31985	Via Don Minzoni	Alghero	SS	079 9955111	https://www.asl1sassari.it/servizi/ospedali/ospedale-civile-alghero/	osm:w665384879
+sardegna:171	Ospedale Antonio Segni	GENERAL	40.58067	9.00130	Via Capuccini	Ozieri	SS	079 779111		osm:n5241773442
 sardegna:200	Ospedale San Michele (Brotzu)	GENERAL	39.24881	9.10764		Cagliari	CA	070 539828		osm:n5244797274
 sardegna:201	Ospedale San Michele (Brotzu), pronto soccorso pediatrico	PEDIATRIC	39.24881	9.10764		Cagliari	CA	070 539828		osm:n5244797274
 sardegna:222	Ospedale San Martino	GENERAL	39.89839	8.58471	Viale Fondazione Rockefeller 1a	Oristano	OR	0783 3171		osm:n5244721499
 sardegna:226	Ospedale San Martino, pronto soccorso pediatrico	PEDIATRIC	39.89839	8.58471	Viale Fondazione Rockefeller 1a	Oristano	OR	0783 3171		osm:n5244721499
-sardegna:229	Ospedale Sirai	GENERAL	39.18494	8.50731	Località Sirai	Carbonia	CI			osm:n5244752939
-sardegna:230	Ospedale Mastino	GENERAL	40.30075	8.49554	Via G.A. Pischedda	Bosa	OR			osm:w1302708644
-sardegna:2683	Pronto soccorso pediatrico di Sassari	PEDIATRIC	40.72009	8.55345	Viale San Pietro 12	Sassari	SS			osm:n4469708307
+sardegna:229	Ospedale Sirai	GENERAL	39.18494	8.50731	Località Sirai	Carbonia	CI	0781 6681	https://www.aslcarbonia.it/servizicittadino/ospedali/sirai.html	osm:n5244752939
+sardegna:230	Ospedale Mastino	GENERAL	40.30075	8.49554	Via G.A. Pischedda	Bosa	OR	0785 225100		osm:w1302708644
+sardegna:2683	Pronto soccorso pediatrico di Sassari	PEDIATRIC	40.72009	8.55345	Viale San Pietro 12	Sassari	SS	079 2644918		osm:n4469708307
 sardegna:2684	Clinica ostetrica e ginecologica di Sassari	OBSTETRIC	40.72009	8.55345	Viale San Pietro 12	Sassari	SS	079 2644268		osm:n4469708307
 sardegna:273	Ospedale San Francesco	GENERAL	40.32483	9.31647	Via Salvatore Mannironi	Nuoro	NU	0784 240237		osm:w148652958
-sardegna:274	Ospedale San Camillo	GENERAL	40.02131	9.09969	Corso IV Novembre	Sorgono	NU			osm:w238990784
+sardegna:274	Ospedale San Camillo	GENERAL	40.02131	9.09969	Corso IV Novembre	Sorgono	NU	0784 623100	https://www.asl3nuoro.it/strutture/pronto-soccorso-ospedale-san-camillo/	osm:w238990784
 sardegna:275	Ospedale San Francesco, pronto soccorso pediatrico	PEDIATRIC	40.32483	9.31647	Via Salvatore Mannironi	Nuoro	NU	0784 240237		osm:w148652958
-sardegna:278	Ospedale CTO di Iglesias	GENERAL	39.31048	8.52435	Via Cattaneo	Iglesias	CI			osm:n5244767321
-sardegna:29	Ospedale Giovanni Paolo II	GENERAL	40.91260	9.47199	Via Bazzoni Sircana	Olbia	OT			osm:n5241778639
-sardegna:30	Ospedale Paolo Merlo	GENERAL	41.21743	9.40703	Via Amm. Magnaghi	La Maddalena	OT			osm:n5241787111
-sardegna:31	Ospedale Paolo Dettori	GENERAL	40.89686	9.10273	Via Grazia Deledda 19	Tempio Pausania	OT			osm:n5241780481
+sardegna:278	Ospedale CTO di Iglesias	GENERAL	39.31048	8.52435	Via Cattaneo	Iglesias	CI	0781 3921	https://www.aslcarbonia.it/servizicittadino/ospedali/cto.html	osm:n5244767321
+sardegna:29	Ospedale Giovanni Paolo II	GENERAL	40.91260	9.47199	Via Bazzoni Sircana	Olbia	OT	0789 552200		osm:n5241778639
+sardegna:30	Ospedale Paolo Merlo	GENERAL	41.21743	9.40703	Via Amm. Magnaghi	La Maddalena	OT	0789 791200		osm:n5241787111
+sardegna:31	Ospedale Paolo Dettori	GENERAL	40.89686	9.10273	Via Grazia Deledda 19	Tempio Pausania	OT	079 678200		osm:n5241780481
 sardegna:464	Ospedale San Martino, pronto soccorso ginecologico	OBSTETRIC	39.89839	8.58471	Viale Fondazione Rockefeller 1a	Oristano	OR	0783 3171		osm:n5244721499
 sardegna:495	Ospedale Santissima Trinità	GENERAL	39.23562	9.10850		Cagliari	CA	070 6091	https://www.asl8cagliari.it/strutture/p-o-santissima-trinita-cagliari/	osm:n5244771451
 sardegna:497	Ospedale San Giuseppe Calasanzio	GENERAL	39.74258	9.10963	Via Emilia 1	Isili	CA	070 6091	https://www.asl8cagliari.it/strutture/p-o-san-giuseppe-di-calasanzio-isili/	osm:n5244784884
-sardegna:498	Ospedale San Marcellino	GENERAL	39.42075	9.56977	Viale Rinascita 2	Muravera	CA			osm:n5244787938
-sardegna:6422	Policlinico Duilio Casula	GENERAL	39.27150	9.12679		Monserrato	CA			osm:n12815113068
-sardegna:65354	Ospedale Nostra Signora di Bonaria	GENERAL	39.55777	8.79385	Via Roma 1	San Gavino Monreale	VS			osm:n5244748721
+sardegna:498	Ospedale San Marcellino	GENERAL	39.42075	9.56977	Viale Rinascita 2	Muravera	CA	070 6091	https://www.asl8cagliari.it/strutture/ospedale-san-marcellino-muravera/	osm:n5244787938
+sardegna:6422	Policlinico Duilio Casula	GENERAL	39.27150	9.12679		Monserrato	CA	070 51096001	https://www.aoucagliari.it/home/it/presidio_casula.page	osm:n12815113068
+sardegna:65354	Ospedale Nostra Signora di Bonaria	GENERAL	39.55777	8.79385	Via Roma 1	San Gavino Monreale	VS	070 93781	https://www.aslmediocampidano.it/servizi/ospedale/ospedale-nostra-signora-di-bonaria/	osm:n5244748721
 siena:scotte	Policlinico Santa Maria alle Scotte	GENERAL	43.34263	11.33114	Viale Mario Bracci 16	Siena	SI	0577 585111		osm:w47120406
 teramo:ATRI	Ospedale San Liberatore	GENERAL	42.57800	13.98811	Viale del Risorgimento 1158	Atri	TE	085 87071	https://www.aslteramo.it/ospedale-di-atri/	osm:w224748948
 teramo:GIULIANOVA	Ospedale Maria Santissima dello Splendore	GENERAL	42.74624	13.96315	Via Gramsci	Giulianova	TE	085 80201	https://www.aslteramo.it/ospedale-di-giulianova/	osm:r19581797
@@ -387,7 +387,7 @@ trentino:001-PS-PSG	Pronto Soccorso Ginecologico Trento	OBSTETRIC	46.05701	11.13
 trentino:001-PS-PSO	Pronto Soccorso Chirurgico-Traumatologico Trento	TRAUMA	46.05701	11.13299	Largo Medaglie d'Oro 9	Trento	TN	0461 903111	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-Santa-Chiara-di-Trento	osm:r20211954
 trentino:001-PS-PSP	Pronto Soccorso Pediatrico Trento	PEDIATRIC	46.05701	11.13299	Largo Medaglie d'Oro 9	Trento	TN	0461 903111	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-Santa-Chiara-di-Trento	osm:r20211954
 trentino:004-PS-PS	Pronto Soccorso Generale Borgo	GENERAL	46.05692	11.46332	Corso Vicenza 9	Borgo Valsugana	TN	0461 755111	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-San-Lorenzo-di-Borgo-Valsugana	osm:r3578043
-trentino:005-PS-PS	Pronto Soccorso Generale Cles	GENERAL	46.36173	11.03222	Viale Alcide De Gasperi 31	Cles	TN		https://www.apss.tn.it/Azienda/Luoghi/Ospedale-Valli-del-noce-di-Cles	osm:w515001591
+trentino:005-PS-PS	Pronto Soccorso Generale Cles	GENERAL	46.36173	11.03222	Viale Alcide De Gasperi 31	Cles	TN	0463 660111	https://www.apss.tn.it/Ospedale-Cles	osm:w515001591
 trentino:006-PS-PS	Pronto Soccorso Generale Rovereto	GENERAL	45.88123	11.04013	Corso Verona 4	Rovereto	TN	0464 403111	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-Santa-Maria-del-Carmine-di-Rovereto	osm:r3480504
 trentino:007-PS-PS	Pronto Soccorso Tione	GENERAL	46.04151	10.72405	Via Ospedale 11	Tione di Trento	TN	0465 331111	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-di-Tione-di-Trento	osm:w1154484175
 trentino:010-PS-PS	Pronto Soccorso Generale Arco	GENERAL	45.91908	10.87511	Viale dei Capitelli 48	Arco	TN	0464 582222	https://www.apss.tn.it/Azienda/Luoghi/Ospedale-di-Arco	osm:w860159765
@@ -400,40 +400,40 @@ veneto:Pronto Soccorso Azienda Ospedaliera di Padova	Pronto Soccorso Azienda Osp
 veneto:Pronto Soccorso Bassano del Grappa	Pronto Soccorso Bassano del Grappa	GENERAL	45.74906	11.74688	Via dei Lotti, 40	Bassano del Grappa	VI	0424 888111		
 veneto:Pronto Soccorso Belluno	Pronto Soccorso Belluno	GENERAL	46.14025	12.20157	Viale Europa, 22	Belluno	BL	0437 516111		
 veneto:Pronto Soccorso Bussolengo	Pronto Soccorso Bussolengo	GENERAL	45.47619	10.84928	Via Ospedale, 2	Bussolengo	VR	045 6712111		
-veneto:Pronto Soccorso Camposampiero	Pronto Soccorso Camposampiero	GENERAL	45.56523	11.93005	via P. Cosma, 5	Camposampiero	PD			
+veneto:Pronto Soccorso Camposampiero	Pronto Soccorso Camposampiero	GENERAL	45.56523	11.93005	via P. Cosma, 5	Camposampiero	PD	049 9324111	https://www.aulss6.veneto.it/ospedale-di-camposampiero	
 veneto:Pronto Soccorso Casa di Cura Dott. Pederzoli	Pronto Soccorso Casa di Cura Dott. Pederzoli	GENERAL	45.44418	10.70612	Via Monte Baldo, 24	Peschiera del Garda	VR	045 6449111		
-veneto:Pronto Soccorso Casa di Cura Madonna della Salute	Pronto Soccorso Casa di Cura Madonna della Salute	GENERAL	45.02664	12.22362	Via Nicola Badaloni, 25	Porto Viro	RO			
-veneto:Pronto Soccorso Castelfranco Veneto	Pronto Soccorso Castelfranco Veneto	GENERAL	45.67869	11.93328	Via dei Carpani, 16	Castelfranco Veneto	TV			
-veneto:Pronto Soccorso Cittadella	Pronto Soccorso Cittadella	GENERAL	45.64749	11.78898	Via Pillastroni, 8	Cittadella	PD			
+veneto:Pronto Soccorso Casa di Cura Madonna della Salute	Pronto Soccorso Casa di Cura Madonna della Salute	GENERAL	45.02664	12.22362	Via Nicola Badaloni, 25	Porto Viro	RO	0426 360111	https://www.casadicuraportoviro.it/	
+veneto:Pronto Soccorso Castelfranco Veneto	Pronto Soccorso Castelfranco Veneto	GENERAL	45.67869	11.93328	Via dei Carpani, 16	Castelfranco Veneto	TV	0423 7321		
+veneto:Pronto Soccorso Cittadella	Pronto Soccorso Cittadella	GENERAL	45.64749	11.78898	Via Pillastroni, 8	Cittadella	PD	049 9424111	https://www.aulss6.veneto.it/ospedale-di-cittadella	
 veneto:Pronto Soccorso Conegliano	Pronto Soccorso Conegliano	GENERAL	45.88060	12.28886	Via Brigata Bisagno, 4	Conegliano	TV	0438 663111		
 veneto:Pronto Soccorso Dolo	Pronto Soccorso Dolo	GENERAL	45.42322	12.06670	Via Pasteur	Dolo	VE	041 5133111		
 veneto:Pronto Soccorso Feltre	Pronto Soccorso Feltre	GENERAL	46.02185	11.90756	Via Bagnols Sur Ceze, 3	Feltre	BL	0439 8831		
 veneto:Pronto Soccorso Jesolo	Pronto Soccorso Jesolo	GENERAL	45.51204	12.65883	Via Levantina, 104	Jesolo	VE	0421 388411		
-veneto:Pronto Soccorso Mirano	Pronto Soccorso Mirano	GENERAL	45.50184	12.11094	Via Don Giacobbe Sartor, 4	Mirano	VE			
-veneto:Pronto Soccorso Montebelluna	Pronto Soccorso Montebelluna	GENERAL	45.77788	12.03454	Via Monte Archeson, 11	Montebelluna	TV			
+veneto:Pronto Soccorso Mirano	Pronto Soccorso Mirano	GENERAL	45.50184	12.11094	Via Don Giacobbe Sartor, 4	Mirano	VE	041 5794111		
+veneto:Pronto Soccorso Montebelluna	Pronto Soccorso Montebelluna	GENERAL	45.77788	12.03454	Via Monte Archeson, 11	Montebelluna	TV	0423 6111		
 veneto:Pronto Soccorso Noventa Vicentina	Pronto Soccorso Noventa Vicentina	GENERAL	45.29331	11.53595	Via Capo di Sopra, 1	Noventa Vicentina	VI	0444 755611		
-veneto:Pronto Soccorso Oderzo	Pronto Soccorso Oderzo	GENERAL	45.78182	12.48772	Via Luigi Luzzatti, 45	Oderzo	TV			
+veneto:Pronto Soccorso Oderzo	Pronto Soccorso Oderzo	GENERAL	45.78182	12.48772	Via Luigi Luzzatti, 45	Oderzo	TV	0422 7151		
 veneto:Pronto Soccorso Ospedale Classificato Sacro Cuore Don G. Calabria	Pronto Soccorso Ospedale Classificato Sacro Cuore Don G. Calabria	GENERAL	45.53031	10.93655	Via Don A. Sempreboni, 5	Negrar di Valpolicella	VR	045 6013111		
 veneto:Pronto Soccorso Ospedale Sant'Antonio	Pronto Soccorso Ospedale Sant'Antonio	GENERAL	45.39267	11.89147	Via Facciolati, 71	Padova	PD	049 8211111		
-veneto:Pronto Soccorso Ospedaliero e C.O. - Pronto Soccorso PO Mestre	Pronto Soccorso Ospedaliero e C.O. - Pronto Soccorso PO Mestre	GENERAL	45.51053	12.22287	Via Paccagnella, 11	Venezia	VE			
-veneto:Pronto Soccorso Ospedaliero e CO - PO Venezia	Pronto Soccorso Ospedaliero e CO - PO Venezia	GENERAL	45.44094	12.34383	Castello, 6777/A	Venezia	VE			
+veneto:Pronto Soccorso Ospedaliero e C.O. - Pronto Soccorso PO Mestre	Pronto Soccorso Ospedaliero e C.O. - Pronto Soccorso PO Mestre	GENERAL	45.51053	12.22287	Via Paccagnella, 11	Venezia	VE	041 9657111		
+veneto:Pronto Soccorso Ospedaliero e CO - PO Venezia	Pronto Soccorso Ospedaliero e CO - PO Venezia	GENERAL	45.44094	12.34383	Castello, 6777/A	Venezia	VE	041 5294111		
 veneto:Pronto Soccorso Ostetrico-Ginecologico AOUI Verona Osp. B.Trento	Pronto Soccorso Ostetrico-Ginecologico AOUI Verona Osp. B.Trento	OBSTETRIC	45.45284	10.98453	Piazzale Stefani, 1	Verona	VR	045 8121111		
 veneto:Pronto Soccorso P.O. di Adria	Pronto Soccorso P.O. di Adria	GENERAL	45.04801	12.05518	Piazzale degli Etruschi, 9	Adria	RO	0426 940111		
 veneto:Pronto Soccorso P.O. di Rovigo	Pronto Soccorso P.O. di Rovigo	GENERAL	45.07131	11.81623	Viale Tre Martiri, 140	Rovigo	RO	0425 3931		
-veneto:Pronto Soccorso P.O. di Trecenta	Pronto Soccorso P.O. di Trecenta	GENERAL	45.03041	11.46576	Viale Ugo Grisetti, 265	Trecenta	RO			
+veneto:Pronto Soccorso P.O. di Trecenta	Pronto Soccorso P.O. di Trecenta	GENERAL	45.03041	11.46576	Viale Ugo Grisetti, 265	Trecenta	RO	0425 725201	https://www.aulss5.veneto.it/Ospedale-di-Trecenta	
 veneto:Pronto Soccorso Pediatrico AOUI Verona Osp. B.Trento	Pronto Soccorso Pediatrico AOUI Verona Osp. B.Trento	PEDIATRIC	45.45305	10.98417	Piazzale Stefani, 1	Verona	VR	045 8121111		
 veneto:Pronto Soccorso Pediatrico Azienda Ospedaliera di Padova	Pronto Soccorso Pediatrico Azienda Ospedaliera di Padova	PEDIATRIC	45.40267	11.88915	Via Giustiniani, 1	Padova	PD	049 8211111		
 veneto:Pronto Soccorso Pieve di Cadore	Pronto Soccorso Pieve di Cadore	GENERAL	46.43173	12.37591	Via Cogonie, 30	Pieve di Cadore	BL	0435 3411	https://www.aulss1.veneto.it/ospedale-di-pieve-di-cadore	
-veneto:Pronto Soccorso Piove di Sacco	Pronto Soccorso Piove di Sacco	GENERAL	45.29189	12.03031	Via S. Rocco, 8	Piove di Sacco	PD			
-veneto:Pronto Soccorso Policlinico Abano Terme	Pronto Soccorso Policlinico Abano Terme	GENERAL	45.34920	11.78607	Piazza Cristoforo Colombo, 1	Abano Terme	PD			
+veneto:Pronto Soccorso Piove di Sacco	Pronto Soccorso Piove di Sacco	GENERAL	45.29189	12.03031	Via S. Rocco, 8	Piove di Sacco	PD	049 9718111	https://www.aulss6.veneto.it/ospedale-di-piove-di-sacco	
+veneto:Pronto Soccorso Policlinico Abano Terme	Pronto Soccorso Policlinico Abano Terme	GENERAL	45.34920	11.78607	Piazza Cristoforo Colombo, 1	Abano Terme	PD	049 8221211	https://www.policlinicoabano.it/	
 veneto:Pronto Soccorso Portogruaro	Pronto Soccorso Portogruaro	GENERAL	45.77104	12.84047	Via Zappetti, 58	Portogruaro	VE	0421 7641		
 veneto:Pronto Soccorso San Bonifacio	Pronto Soccorso San Bonifacio	GENERAL	45.39149	11.27753	Via Fontanelle, 18	San Bonifacio	VR	045 6138111	https://www.aulss9.veneto.it/ospedale-mater-salutis-di-legnago	
-veneto:Pronto Soccorso San Donà di Piave	Pronto Soccorso San Donà di Piave	GENERAL	45.63521	12.57329	Via Alessandro Girardi, 2	San Donà di Piave	VE			
+veneto:Pronto Soccorso San Donà di Piave	Pronto Soccorso San Donà di Piave	GENERAL	45.63521	12.57329	Via Alessandro Girardi, 2	San Donà di Piave	VE	0421 227111		
 veneto:Pronto Soccorso Santorso	Pronto Soccorso Santorso	GENERAL	45.72678	11.41761	Via Garziere, 42	Santorso	VI	0445 571111		
 veneto:Pronto Soccorso Santorso Ginecologico	Pronto Soccorso Santorso Ginecologico	OBSTETRIC	45.72678	11.41761	Via Garziere, 42	Santorso	VI	0445 571111		
 veneto:Pronto Soccorso Santorso Pediatrico	Pronto Soccorso Santorso Pediatrico	PEDIATRIC	45.72678	11.41761	Via Garziere, 42	Santorso	VI	0445 571111		
 veneto:Pronto Soccorso Sottomarina-Chioggia	Pronto Soccorso Sottomarina-Chioggia	GENERAL	45.19842	12.28470	Str. Madonna Marina, 500	Chioggia	VE	041 5534111		
-veneto:Pronto Soccorso Treviso	Pronto Soccorso Treviso	GENERAL	45.65914	12.26015	Piazzale dell Ospedale, 1	Treviso	TV			
+veneto:Pronto Soccorso Treviso	Pronto Soccorso Treviso	GENERAL	45.65914	12.26015	Piazzale dell Ospedale, 1	Treviso	TV	0422 322111		
 veneto:Pronto Soccorso Vicenza	Pronto Soccorso Vicenza	GENERAL	45.55512	11.54542	Viale Rodolfi, 37	Vicenza	VI	0444 753111		
 veneto:Pronto Soccorso Villafranca di Verona	Pronto Soccorso Villafranca di Verona	GENERAL	45.34781	10.83943	Via Ospedale Marcello Magalini, 2	Villafranca di Verona	VR	045 6338111	https://www.aulss9.veneto.it/ospedale-magalini-di-villafranca	
 veneto:Pronto Soccorso Vittorio Veneto	Pronto Soccorso Vittorio Veneto	GENERAL	45.98651	12.31792	Via Forlanini, 71	Vittorio Veneto	TV	0438 665111		
@@ -441,10 +441,10 @@ veneto:Pronto Soccorso e Trauma Center AOUI Verona Osp. B.Trento	Pronto Soccorso
 veneto:Pronto soccorso Arzignano	Pronto soccorso Arzignano	GENERAL	45.52530	11.33117	Via del Parco, 1	Arzignano	VI	0444 479111		
 veneto:Pronto soccorso Valdagno	Pronto soccorso Valdagno	GENERAL	45.64773	11.30732	Via Galileo Galilei, 1	Valdagno	VI	0445 484111		
 veneto:Punto Primo Intervento Auronzo	Punto Primo Intervento Auronzo	FIRST_AID	46.55317	12.44007	Via Ospitale, 1	Auronzo di Cadore	BL	0435 402211	https://www.aulss1.veneto.it/ospedale-di-comunit-auronzo-di-cadore	
-veneto:Punto Primo Intervento Bibione	Punto Primo Intervento Bibione	FIRST_AID	45.64572	13.05448	Via Maja, 6	San Michele al Tagliamento	VE			
-veneto:Punto Primo Intervento Caorle	Punto Primo Intervento Caorle	FIRST_AID	45.60087	12.88148	Riva dei Bragozzi, 138	Caorle	VE			
+veneto:Punto Primo Intervento Bibione	Punto Primo Intervento Bibione	FIRST_AID	45.64572	13.05448	Via Maja, 6	San Michele al Tagliamento	VE	0431 439803		
+veneto:Punto Primo Intervento Caorle	Punto Primo Intervento Caorle	FIRST_AID	45.60087	12.88148	Riva dei Bragozzi, 138	Caorle	VE	0421 219815		
 veneto:Punto Primo Intervento Cavallino	Punto Primo Intervento Cavallino	FIRST_AID	45.45391	12.45276	Via Concordia, 33	Cavallino-Treporti	VE			
 veneto:Punto Primo Intervento Lonigo	Punto Primo Intervento Lonigo	FIRST_AID	45.38430	11.39282	Via Sisana	Lonigo	VI	0444 431111		
 veneto:Punto Primo Intervento Malcesine	Punto Primo Intervento Malcesine	FIRST_AID	45.75078	10.79848	Via Gardesana, 37	Malcesine	VR	045 6589311		
 vercelli:346	Ospedale Santi Pietro e Paolo	GENERAL	45.71241	8.26110		Borgosesia	VC	0163 426111		osm:r14568054
-vercelli:347	Ospedale Sant'Andrea	GENERAL	45.31779	8.41494	Corso Mario Abbiate 21	Vercelli	VC			osm:w85774753
+vercelli:347	Ospedale Sant'Andrea	GENERAL	45.31779	8.41494	Corso Mario Abbiate 21	Vercelli	VC	0161 593111		osm:w85774753

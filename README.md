@@ -112,7 +112,7 @@ Elsewhere the app shows where the emergency rooms are, from a catalogue it carri
 OpenStreetMap.
 
 The catalogue works without a network everywhere. It has the address of most emergency rooms, and the phone
-number of about two in three, usually the hospital's switchboard.
+number of nearly all of them, usually the hospital's switchboard.
 
 ## Good to know
 

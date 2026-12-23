@@ -1,55 +1,55 @@
 osm:n10593466416	Ospedale Michele Chiello	GENERAL	37.39829	14.37766	Contrada Bellia	Piazza Armerina	EN	0935 98172	
 osm:n12807853659	Arcispedale Santa Maria Nuova	GENERAL	44.68416	10.63077	Viale Risorgimento 80	Reggio nell'Emilia	RE	0522 296111	https://www.ausl.re.it/arcispedale-s-maria-nuova-reggio-emilia
-osm:n1313078620	Ospedale Madonna del Popolo	GENERAL	45.87294	8.41180	Via Giuseppe Mazzini 117	Omegna	VB		
+osm:n1313078620	Ospedale Madonna del Popolo	GENERAL	45.87294	8.41180	Via Giuseppe Mazzini 117	Omegna	VB	0323 868210	
 osm:n13393705989	Ospedale Pediatrico Santobono-Pausillipon	GENERAL	40.84904	14.23214		Napoli	NA	081 2205111	https://www.santobonopausilipon.it
 osm:n13821995497	Pronto Soccorso Ostetrico	OBSTETRIC	40.85343	14.25329		Napoli	NA		
-osm:n1457151225	Casa di cura Trusso	GENERAL	40.84837	14.47052		Ottaviano	NA		
+osm:n1457151225	Casa di cura Trusso	GENERAL	40.84837	14.47052		Ottaviano	NA	081 3387111	https://www.clinicatrusso.it/
 osm:n2089784335	Ospedale della costa	GENERAL	40.63839	14.61228		Ravello	SA		
 osm:n2163556775	Ospedale di Cesenatico	GENERAL	44.18959	12.40941		Cesenatico	FC	0547 674811	https://www.auslromagna.it/luoghi/ospedali/ospedale-marconi-cesenatico
-osm:n2588778955	Pronto Soccorso Loreto	GENERAL	43.43620	13.60678		Loreto	AN		
-osm:n2758237665	Presidio Ospedaliero "Santa Maria degli Ungheresi"	GENERAL	38.40964	16.07631	Via Montegrappa	Polistena	RC		
+osm:n2588778955	Pronto Soccorso Loreto	GENERAL	43.43620	13.60678		Loreto	AN	071 75091	
+osm:n2758237665	Presidio Ospedaliero "Santa Maria degli Ungheresi"	GENERAL	38.40964	16.07631	Via Montegrappa	Polistena	RC	0966 9421	
 osm:n3521386459	Ospedale di Rivoli	GENERAL	45.05994	7.52145	Corso Primo Levi	Rivoli	TO		
 osm:n3538127652	Ospedale Sant'Anna	GENERAL	45.03591	7.67333	Via Ventimiglia 1	Torino	TO	011 6331633	
 osm:n3538149953	Ospedale CTO	TRAUMA	45.03368	7.67400	Via Gianfranco Zuretti 29	Torino	TO	011 6331633	
 osm:n3538149956	Ospedale Mauriziano	GENERAL	45.05072	7.66505	Corso Carlo e Nello Rosselli	Torino	TO	011 5081111	
 osm:n3801840737	Casa di cura Prof. Nobili	GENERAL	44.14062	11.15565	Via Fiera 25	Castiglione dei Pepoli	BO	0534 91099	https://casadicuranobili.it/
 osm:n3887554332	Ospedale Civile "A. Celli"	GENERAL	43.54765	12.65082		Cagli	PU		
-osm:n424383977	O.C.E. Ospedale Civile Elbano	GENERAL	42.81566	10.31945	Località S. Rocco	Portoferraio	LI		
+osm:n424383977	O.C.E. Ospedale Civile Elbano	GENERAL	42.81566	10.31945	Località S. Rocco	Portoferraio	LI	0565 926111	https://www.uslnordovest.toscana.it/ospedali/portoferraio
 osm:n5166541635	Ospedale Civile Edoardo Agnelli	GENERAL	44.88238	7.32040	Via Brigata Cagliari	Pinerolo	TO	0121 2331	
 osm:n5228993661	Ospedale Montagnana	GENERAL	45.23704	11.45956		Montagnana	PD	0429 808111	
-osm:n5229000643	Ospedale "Madre Teresa di Calcutta"	GENERAL	45.20606	11.72160		Este	PD		
+osm:n5229000643	Ospedale "Madre Teresa di Calcutta"	GENERAL	45.20606	11.72160		Este	PD	0429 714111	https://www.aulss6.veneto.it/ospedali-riuniti-padova-sud
 osm:n5233224011	Ospedale Bovolone	GENERAL	45.26060	11.11958		Bovolone	VR	045 6999311	
 osm:n5233321410	Ospedale Mater Salutis	GENERAL	45.18548	11.31501		Legnago	VR	0442 622111	
 osm:n5233343732	Ospedale Civile Isola della Scala	GENERAL	45.26877	11.00677		Isola della Scala	VR	045 6338011	
 osm:n5498192457	Pronto Soccorso Ostetrico-Ginecologico-Pediatrico	PEDIATRIC,OBSTETRIC	45.44269	8.62040	Corso Giuseppe Mazzini 18	Novara	NO	0321 3731	https://www.maggioreosp.novara.it
 osm:n6724727069	Ospedale Regina Montis Regalis	GENERAL	44.39087	7.80236	Strada di San Rocchetto 99	Mondovì	CN	0174 677111	https://www.aslcn1.it/ospedali/ospedale-regina-montis-regalis-mondovi
 osm:n7545268065	Ospedale di Pisa	GENERAL	43.71003	10.42923	Via Italo Bargagna 2	Pisa	PI	050 992111	https://www.ao-pisa.toscana.it
-osm:n7838202566	Centro Senologico	GENERAL	44.79990	10.30629	Via Gramsci 14	Parma	PR		
-osm:n7838235844	Pronto Soccorso Pediatrico	PEDIATRIC	44.80465	10.30793	Via Gramsci 14	Parma	PR		
-osm:n7838235849	Pronto Soccorso Ginecologico	OBSTETRIC	44.80520	10.30864	Via Gramsci 14	Parma	PR		
+osm:n7838202566	Centro Senologico	GENERAL	44.79990	10.30629	Via Gramsci 14	Parma	PR	0521 702111	https://www.ao.pr.it/
+osm:n7838235844	Pronto Soccorso Pediatrico	PEDIATRIC	44.80465	10.30793	Via Gramsci 14	Parma	PR	0521 702111	https://www.ao.pr.it/
+osm:n7838235849	Pronto Soccorso Ginecologico	OBSTETRIC	44.80520	10.30864	Via Gramsci 14	Parma	PR	0521 702111	https://www.ao.pr.it/
 osm:r10143734	Ospedale Media Valle del Tevere	GENERAL	42.87741	12.40455		Todi	PG	075 54193	https://www.uslumbria1.it/pagine/direzione-medica-000
 osm:r10143736	Nuovo Ospedale San Giovanni Battista	GENERAL	42.95868	12.68750	Via Massimo Arcamone	Foligno	PG	0742 3391	https://www.uslumbria2.it/pagine/ospedale-di-foligno-000
-osm:r10832301	Ospedale Civile "Augusto Murri"	GENERAL	43.16236	13.70624	Via Murri 151	Fermo	FM		
+osm:r10832301	Ospedale Civile "Augusto Murri"	GENERAL	43.16236	13.70624	Via Murri 151	Fermo	FM	0734 625111	
 osm:r10931776	Ospedale Michele e Pietro Ferrero	GENERAL	44.67420	7.93463	Via Tanaro	Verduno	CN	0172 1401111	https://www.aslcn2.it/lospedale-alba-bra/il-nuovo-ospedale-alba-bra/
 osm:r11037843	Ospedale Santi Donnino e Carlo	GENERAL	43.56887	12.83078		Pergola	PU	0721 7321	
-osm:r11092189	Ospedale Civile "Madonna del Soccorso"	GENERAL	42.94807	13.87760		San Benedetto del Tronto	AP		
+osm:r11092189	Ospedale Civile "Madonna del Soccorso"	GENERAL	42.94807	13.87760		San Benedetto del Tronto	AP	0735 7931	
 osm:r12405737	Ospedale Villamarina	GENERAL	42.93943	10.51051	Via Carlo Forlanini 24	Piombino	LI	0565 67111	https://www.uslnordovest.toscana.it/ospedali/piombino
-osm:r1906643	IRCCS Saverio De Bellis	GENERAL	40.88377	17.15552	Via Turi 27	Castellana Grotte	BA		
+osm:r1906643	IRCCS Saverio De Bellis	GENERAL	40.88377	17.15552	Via Turi 27	Castellana Grotte	BA	080 4994111	https://www.sanita.puglia.it/web/irccs-de-bellis-specializzato-in-gastroenterologia-castellana-grotte
 osm:r2896671	Ospedale San Giuseppe Moscati	GENERAL	40.92559	14.80000	Contrada Amoretta	Avellino	AV	0825 203111	https://www.aornmoscati.it/
-osm:r3113503	Ospedale San Giovanni di Dio	GENERAL	40.99722	15.64162	Via Foggia 10	Melfi	PZ		
+osm:r3113503	Ospedale San Giovanni di Dio	GENERAL	40.99722	15.64162	Via Foggia 10	Melfi	PZ	0971 611111	https://www.ospedalesancarlo.it/chi_siamo/presidio-ospedaliero-di-melfi
 osm:r5375548	Ospedale S. Maria Maddalena	GENERAL	43.40214	10.87194	Borgo San Lazzero 5	Volterra	PI	0588 91911	https://www.uslnordovest.toscana.it/ospedali/volterra
-osm:r6677201	Ospedale Civile di Cuorgnè	GENERAL	45.38713	7.65039	Piazza Mussatti 5	Cuorgnè	TO		
-osm:r8504945	Presidio Ospedaliero "Gaspare Salesi"	GENERAL	43.61672	13.53188	Via Filippo Corridoni 11	Ancona	AN		
+osm:r6677201	Ospedale Civile di Cuorgnè	GENERAL	45.38713	7.65039	Piazza Mussatti 5	Cuorgnè	TO	0124 654111	
+osm:r8504945	Presidio Ospedaliero "Gaspare Salesi"	GENERAL	43.61672	13.53188	Via Filippo Corridoni 11	Ancona	AN	071 5961	https://www.ospedaliriuniti.marche.it/
 osm:r9243476	Ospedale Cisanello	GENERAL	43.70406	10.44196	Via Pietro Trivella 2	Pisa	PI	050 992111	https://www.ao-pisa.toscana.it/
 osm:r9292581	Ospedali Riuniti - Presidio ospedaliero "Umberto I"	GENERAL	43.60193	13.45331	Via Conca 71	Ancona	AN	071 5961	http://www.ospedaliriuniti.marche.it
-osm:r9451194	Ospedale "Carlo Urbani"	GENERAL	43.53003	13.22322	Viale Aldo Moro 25	Jesi	AN		
+osm:r9451194	Ospedale "Carlo Urbani"	GENERAL	43.53003	13.22322	Viale Aldo Moro 25	Jesi	AN	0731 534111	
 osm:w1011047717	Ospedale di Sorrento	GENERAL	40.62486	14.36911	Corso Italia 2	Sorrento	NA	081 18432094	
 osm:w1016854372	Ospedale San Giuseppe Moscati	GENERAL	40.95734	14.20955	Via Antonio Gramsci 1	Aversa	CE	081 5001111	https://www.aslcaserta.it/index.php/p-o-aversa/
 osm:w1021599858	Ospedale Maggiore - A.S.L. TO5	GENERAL	45.01060	7.82369	Via Giovanni De Maria 1	Chieri	TO	011 94293818	https://www.aslto5.piemonte.it/it/sede/chieri-pzza-spellico-1
 osm:w107278669	Ospedale Maria Vittoria	GENERAL	45.08258	7.65641		Torino	TO	011 4393111	
-osm:w1075805955	Presidio ospedaliero George Eastman	DENTAL	41.90708	12.51485	Viale Regina Elena 287b	Roma	RM		
-osm:w1083329780	Ospedale di Locri	GENERAL	38.23634	16.24501	Contrada Verga	Locri	RC		
-osm:w109227002	Ospedale Bellaria	GENERAL	44.46306	11.39204		Bologna	BO		
+osm:w1075805955	Presidio ospedaliero George Eastman	DENTAL	41.90708	12.51485	Viale Regina Elena 287b	Roma	RM	06 49975710	
+osm:w1083329780	Ospedale di Locri	GENERAL	38.23634	16.24501	Contrada Verga	Locri	RC	0964 3991	
+osm:w109227002	Ospedale Bellaria	GENERAL	44.46306	11.39204		Bologna	BO	051 6225111	
 osm:w1094595160	Ospedale Civile Fossombrone	GENERAL	43.68549	12.80407		Fossombrone	PU		
 osm:w1108929739	Ospedale Luigi Curto	GENERAL	40.51781	15.50013	Via Luigi Curto 84035	Polla	SA	0975 373111	
 osm:w111604771	Ospedale San Giovanni Bosco	GENERAL	45.09716	7.70001	Piazza del Donatore di Sangue 3	Torino	TO	011 2401111	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-giovanni-bosco/
@@ -60,14 +60,14 @@ osm:w1146054096	Ospedale di Branca	GENERAL	43.26724	12.68638	Largo Unità d'Ital
 osm:w114683172	Guglielmo da Saliceto	GENERAL	45.05487	9.68115	Cantone del Cristo	Piacenza	PC	0523 301111	
 osm:w1147994109	Ospedale Santa Maria della Misericordia	GENERAL	43.07915	12.35530	Piazzale Giorgio Menghini 3	Perugia	PG	075 5781	https://www.ospedale.perugia.it/
 osm:w1150711957	Ospedale degli Infermi	GENERAL	42.51703	12.52180	Via dei Cappuccini Nuovi 3	Narni	TR	0744 7401	https://www.uslumbria2.it/pagine/ospedale-di-narni-000
-osm:w1188377095	Ospedale Civile di Chivasso	GENERAL	45.19244	7.89541	Via Paolo Regis 42	Chivasso	TO		
+osm:w1188377095	Ospedale Civile di Chivasso	GENERAL	45.19244	7.89541	Via Paolo Regis 42	Chivasso	TO	011 9176666	
 osm:w1193255695	Presidio Sanitario Gradenigo	GENERAL	45.06968	7.70588	Corso Regina Margherita 8	Torino	TO	011 8151211	https://www.gradenigo.it/
 osm:w1196653949	Ospedale Infantile Regina Margherita	PEDIATRIC	45.03448	7.67406		Torino	TO	011 6331633	
 osm:w1242487071	Ospedale di Maratea	GENERAL	39.99751	15.71902		Maratea	PZ	0971 310111	https://www.aspbasilicata.it/organizzazione/azienda/presidi-ospedalieri-distrettuali/ospedale-di-maratea/
 osm:w1248260049	Ente Ecclesiastico Ospedale Generale Regionale "Francesco Miulli"	GENERAL	40.86380	16.80271	Strada Provinciale Acquaviva - Santeramo	Acquaviva delle Fonti	BA	080 3054111	https://www.miulli.it/
-osm:w1250193983	Presidio Ospedaliero Santo Stefano	GENERAL	37.30328	14.20931	Via Dante 2	Mazzarino	CL		
-osm:w125947008	Presidio Ospedaliero Gravina e San Pietro - ospedale Gravina	GENERAL	37.22199	14.51590	Via Portosalvo 2	Caltagirone	CT	0933 39446	https://www.aspct.it/azienda/presidi-ospedalieri/caltagirone/
-osm:w127271110	Azienda Ospedaliera di Cosenza "SS. Annunziata"	GENERAL	39.29417	16.24864	Via Felice Migliori	Cosenza	CS		https://www.aocosenza.it/
+osm:w1250193983	Presidio Ospedaliero Santo Stefano	GENERAL	37.30328	14.20931	Via Dante 2	Mazzarino	CL	0934 300211	
+osm:w125947008	Presidio Ospedaliero Gravina e San Pietro - ospedale Gravina	GENERAL	37.22199	14.51590	Via Portosalvo 2	Caltagirone	CT	0933 39111	https://www.aspct.it/azienda/presidi-ospedalieri/caltagirone/
+osm:w127271110	Azienda Ospedaliera di Cosenza "SS. Annunziata"	GENERAL	39.29417	16.24864	Via Felice Migliori	Cosenza	CS	0984 6811	https://aocosenza.it/ospedali/ospedale-annunziata/
 osm:w130386501	Ospedale Maggiore Santissima Annunziata	GENERAL	44.64363	7.66174	Via Ospedali 14	Savigliano	CN	0172 719111	https://www.aslcn1.it/ospedali/ospedale-ss-annunziata-savigliano
 osm:w1380250879	Azienda Ospedaliera Universitaria San Luigi Gonzaga	GENERAL	45.02855	7.55823	Regione Gonzole 10	Orbassano	TO	011 90261	https://www.sanluigi.piemonte.it/
 osm:w141883206	Ospedale Serristori	GENERAL	43.61231	11.47627	Piazza Venticinque Aprile 10	Figline e Incisa Valdarno	FI	055 95081	https://www.uslcentro.toscana.it/index.php/ospedali/ospedale-serristori
@@ -79,51 +79,51 @@ osm:w149116211	Ospedale Molinette	GENERAL	45.04150	7.67397	Corso Bramante 88;90	
 osm:w150078142	Presidio Ospedaliero dell'Immacolata	GENERAL	40.06967	15.61790	Via Verdi	Sapri	SA	0973 609111	
 osm:w150226110	Ospedale Santa Croce	GENERAL	43.83771	13.02360	Via Vittorio Veneto 2	Fano	PU	0721 8821	
 osm:w150351059	Ospedale San Leonardo	GENERAL	40.70234	14.49007	Viale Europa	Castellammare di Stabia	NA	081 18431111	
-osm:w1510856660	Ospedale Santa Maria di Loreto Mare	GENERAL	40.84698	14.27181		Napoli	NA		
-osm:w1512943058	Ospedale San Paolo	GENERAL	40.82739	14.18199		Napoli	NA		
-osm:w153761491	Policlinico Universitario Gaetano Martino	GENERAL	38.16484	15.53342		Messina	ME		
+osm:w1510856660	Ospedale Santa Maria di Loreto Mare	GENERAL	40.84698	14.27181		Napoli	NA	081 2541111	
+osm:w1512943058	Ospedale San Paolo	GENERAL	40.82739	14.18199		Napoli	NA	081 2541111	
+osm:w153761491	Policlinico Universitario Gaetano Martino	GENERAL	38.16484	15.53342		Messina	ME	090 2211	https://www.polime.it/
 osm:w158647788	Azienda Ospedaliera Papardo	GENERAL	38.26389	15.59693	Contrada Papardo	Messina	ME	090 3991	https://www.aopapardo.it/
-osm:w159697161	Ospedale Civile Ivrea	GENERAL	45.46716	7.87241	Piazza della Credenza 2	Ivrea	TO		
+osm:w159697161	Ospedale Civile Ivrea	GENERAL	45.46716	7.87241	Piazza della Credenza 2	Ivrea	TO	0125 4141	
 osm:w160422674	Ospedale Gaetano Rummo-San Pio	GENERAL	41.12001	14.79522	Via Pacevecchia 53	Benevento	BN	0824 57111	http://ao-rummo.it/
-osm:w162433225	Ospedale pediatrico Meyer	PEDIATRIC	43.81094	11.25368	Viale Gaetano Pieraccini 24	Firenze	FI		
-osm:w167362743	Ospedale Pugliese Ciaccio	GENERAL	38.92047	16.58287		Catanzaro	CZ		
-osm:w168372182	Ospedale di Sant’Anna	GENERAL	44.43442	10.40854	Via Roma 2	Castelnovo ne' Monti	RE		
-osm:w175890726	Ospedale di Cecina	GENERAL	43.31526	10.53059		Cecina	LI		
-osm:w182256882	Ospedale San Luca	GENERAL	43.84280	10.53306	Via Guglielmo Lippi Francesconi 556	Lucca	LU	0583 9701	
+osm:w162433225	Ospedale pediatrico Meyer	PEDIATRIC	43.81094	11.25368	Viale Gaetano Pieraccini 24	Firenze	FI	055 56621	https://www.meyer.it/
+osm:w167362743	Ospedale Pugliese Ciaccio	GENERAL	38.92047	16.58287		Catanzaro	CZ	0961 883111	https://www.aourenatodulbecco.it/struttura/presidio-pugliese/
+osm:w168372182	Ospedale di Sant’Anna	GENERAL	44.43442	10.40854	Via Roma 2	Castelnovo ne' Monti	RE	0522 617111	https://www.ausl.re.it/ospedale-s-anna-di-castelnovo-ne-monti
+osm:w175890726	Ospedale di Cecina	GENERAL	43.31526	10.53059		Cecina	LI	0586 614111	https://www.uslnordovest.toscana.it/ospedali/cecina
+osm:w182256882	Ospedale San Luca	GENERAL	43.84280	10.53306	Via Guglielmo Lippi Francesconi 556	Lucca	LU	0583 9701	https://www.uslnordovest.toscana.it/ospedali/lucca
 osm:w192304630	Ospedale Busacca	GENERAL	36.79489	14.69956	Via Ospedale	Scicli	RG	0932 446511	
-osm:w19787133	Ospedale "Felice Lotti"	GENERAL	43.65920	10.63430	Via Roma 180	Pontedera	PI	0587 273111	
-osm:w200334824	Ospedale Codivilla-Putti	GENERAL	46.55798	12.13380		Cortina d'Ampezzo	BL		
-osm:w217783632	Ospedale Santa Croce	GENERAL	44.11256	10.41514	Via Dell'Ospedale 3	Castelnuovo di Garfagnana	LU		
+osm:w19787133	Ospedale "Felice Lotti"	GENERAL	43.65920	10.63430	Via Roma 180	Pontedera	PI	0587 273111	https://www.uslnordovest.toscana.it/ospedali/pontedera
+osm:w200334824	Ospedale Codivilla-Putti	GENERAL	46.55798	12.13380		Cortina d'Ampezzo	BL	0436 883355	
+osm:w217783632	Ospedale Santa Croce	GENERAL	44.11256	10.41514	Via Dell'Ospedale 3	Castelnuovo di Garfagnana	LU	0583 6691	https://www.uslnordovest.toscana.it/ospedali/castelnuovo-garfagnana
 osm:w219533532	Ospedale di Caprino Veronese	GENERAL	45.60883	10.79619		Caprino Veronese	VR	045 6207111	
 osm:w222122649	Ospedale San Luca	GENERAL	40.22581	15.26248	Via Francesco Cammarota 1	Vallo della Lucania	SA	0974 7111111	
 osm:w223551801	Ospedale "Sacra Famiglia"	GENERAL	43.89072	12.28647		Novafeltria	RN	0541 919311	https://www.auslromagna.it/luoghi/ospedali/ospedale-sacra-famiglia-novafeltria
 osm:w223659625	Ospedale Franchini di Santarcangelo di Romagna	GENERAL	44.06271	12.44924		Santarcangelo di Romagna	RN	0541 326511	https://www.auslromagna.it/luoghi/ospedali/ospedale-franchini-santarcangelo-di-romagna
-osm:w231099791	Ospedale San Giuseppe e Melorio	GENERAL	41.07655	14.26268	Via Melorio	Santa Maria Capua Vetere	CE		
-osm:w231820378	Clinica San Michele	GENERAL	41.03935	14.37473		Maddaloni	CE		
+osm:w231099791	Ospedale San Giuseppe e Melorio	GENERAL	41.07655	14.26268	Via Melorio	Santa Maria Capua Vetere	CE	0823 891111	https://portalesalute.aslcaserta.it/presidi-ospedalieri/p-o-santa-maria-capua-vetere/
+osm:w231820378	Clinica San Michele	GENERAL	41.03935	14.37473		Maddaloni	CE	0823 208111	https://www.clinicasanmichele.com/
 osm:w232982752	Ospedale Sant'Alfonso Maria de' Liguori	GENERAL	41.10533	14.50860	Strada Provinciale 117	Sant'Agata de' Goti	BN		
 osm:w233911861	Ospedale San Biagio	GENERAL	46.11673	8.28723		Domodossola	VB	0324 4911	
 osm:w236550864	Ospedale di Montecchio Maggiore	GENERAL	45.50903	11.39911		Montecchio Maggiore	VI	0444 708111	
-osm:w244419016	Ospedale Domenico Lentini	GENERAL	40.05183	15.83851	Via XXV Aprile	Lauria	PZ		
-osm:w24591478	Ospedale "Principe di Piemonte"	GENERAL	43.71351	13.20929		Senigallia	AN		
+osm:w244419016	Ospedale Domenico Lentini	GENERAL	40.05183	15.83851	Via XXV Aprile	Lauria	PZ	0973 621400	https://www.aspbasilicata.it/organizzazione/azienda/presidi-ospedalieri-distrettuali/ospedale-di-lauria/
+osm:w24591478	Ospedale "Principe di Piemonte"	GENERAL	43.71351	13.20929		Senigallia	AN	071 79091	
 osm:w248839647	Ospedale Martiri di Villa Malta	GENERAL	40.81180	14.60093	Via Sarno - Striano	Sarno	SA	081 9684111	
 osm:w249163396	Ospedale San Giovanni di Dio	GENERAL	37.35175	13.60782	Contrada Consolida	Agrigento	AG	0922 442111	
-osm:w249524224	Ospedale La Schiana	GENERAL	40.84948	14.07301	Via Domitiana Località La Schiana	Pozzuoli	NA		
+osm:w249524224	Ospedale La Schiana	GENERAL	40.84948	14.07301	Via Domitiana Località La Schiana	Pozzuoli	NA	081 8552111	
 osm:w25246038	Centro traumatologico ortopedico neuromotorio	TRAUMA	43.80447	11.24798	Largo Palagi 1	Firenze	FI	055 794111	
-osm:w25252193	Ospedale Garibaldi Nesima	GENERAL	37.51146	15.04212		Catania	CT		https://www.ao-garibaldi.catania.it/presidio-osp-nesima/
+osm:w25252193	Ospedale Garibaldi Nesima	GENERAL	37.51146	15.04212		Catania	CT	095 7591111	https://www.ao-garibaldi.ct.it/
 osm:w25293016	Azienda Ospedaliera Universitaria di Careggi	GENERAL	43.80472	11.24490	Largo Giovanni Alessandro Brambilla 3	Firenze	FI	055 794111	https://www.aou-careggi.toscana.it/
 osm:w260483555	Ospedale San Matteo degli Infermi	GENERAL	42.73262	12.72578	Via Loreto 3	Spoleto	PG	0743 2101	https://www.uslumbria2.it/pagine/ospedale-di-spoleto-000
 osm:w263834374	Presidio Ospedaliero Giovanni Paolo II	GENERAL	38.96059	16.30238	Via Senatore Arturo Perugini	Lamezia Terme	CZ	0968 2081	https://www.asp.cz.it/?q=node/120
 osm:w265932710	Ospedale Civile San Giovanni di Dio	GENERAL	39.07864	17.11757	Via Bologna	Crotone	KR	0962 924111	
-osm:w265964568	Casa di Cura Sant'Anna	GENERAL	39.06156	17.13067		Crotone	KR		
+osm:w265964568	Casa di Cura Sant'Anna	GENERAL	39.06156	17.13067		Crotone	KR	0962 23973	https://www.istitutosantanna.it/
 osm:w268069626	Ospedale di Imola "Santa Maria della Scaletta"	GENERAL	44.35935	11.68961		Imola	BO	0542 662111	
-osm:w276459678	Presidio ospedaliero di Soriano Calabro	GENERAL	38.59905	16.22227	Via Amendola	Soriano Calabro	VV		
-osm:w28914050	Spedali Riuniti	GENERAL	43.54974	10.32437	Viale Alfieri 36	Livorno	LI		
-osm:w292001206	Ospedale Tiberio Evoli	GENERAL	37.91804	15.78010	Corso Garibaldi	Melito di Porto Salvo	RC		
-osm:w292001901	Ospedali Riuniti "Bianchi Melacrino Morelli"	GENERAL	38.11311	15.65923	Via Provinciale Spirito Santo 24	Reggio di Calabria	RC		
-osm:w295029387	Ospedale Civile di Ciriè	GENERAL	45.23489	7.59818	Via Battitore 7/9	Ciriè	TO		
+osm:w276459678	Presidio ospedaliero di Soriano Calabro	GENERAL	38.59905	16.22227	Via Amendola	Soriano Calabro	VV	0963 962700	
+osm:w28914050	Spedali Riuniti	GENERAL	43.54974	10.32437	Viale Alfieri 36	Livorno	LI	0586 223111	https://www.uslnordovest.toscana.it/ospedali/livorno
+osm:w292001206	Ospedale Tiberio Evoli	GENERAL	37.91804	15.78010	Corso Garibaldi	Melito di Porto Salvo	RC	0965 774111	
+osm:w292001901	Ospedali Riuniti "Bianchi Melacrino Morelli"	GENERAL	38.11311	15.65923	Via Provinciale Spirito Santo 24	Reggio di Calabria	RC	0965 397111	https://www.ospedalerc.it/
+osm:w295029387	Ospedale Civile di Ciriè	GENERAL	45.23489	7.59818	Via Battitore 7/9	Ciriè	TO	011 92171	
 osm:w29863179	Ospedale Umberto I	GENERAL	40.74512	14.65132	Via Alfonso De Nicola 1	Nocera Inferiore	SA	081 9213111	
-osm:w300530866	Ospedale Santa Croce	GENERAL	45.00182	7.68994		Moncalieri	TO		
-osm:w304111293	Ospedale Santissimo Salvatore	GENERAL	37.57217	14.89840	Via Livorno S.	Paternò	CT		https://www.aspct.it/azienda/presidi-ospedalieri/patern/
+osm:w300530866	Ospedale Santa Croce	GENERAL	45.00182	7.68994		Moncalieri	TO	011 69301	https://progetti.aslto5.piemonte.it/l-azienda-sanitaria/ospedali/ospedale-santa-croce-di-moncalieri.html
+osm:w304111293	Ospedale Santissimo Salvatore	GENERAL	37.57217	14.89840	Via Livorno S.	Paternò	CT	095 7975111	https://www.aspct.it/azienda/presidi-ospedalieri/patern/
 osm:w305681074	Ospedale Ginecologico-Ostetrico Sant'Anna	OBSTETRIC	45.03536	7.67379		Torino	TO	011 6331633	
 osm:w307562015	Azienda Universitario-Ospedaliera "Maggiore della Carità"	GENERAL	45.44290	8.62129	Corso Giuseppe Mazzini 18	Novara	NO	0321 3731	https://www.maggioreosp.novara.it
 osm:w308918059	Presidi Ospedalieri Umberto I e Alessandro Rizza - ospedale Umberto I	GENERAL	37.07374	15.28311		Siracusa	SR	0931 724111	
@@ -134,49 +134,49 @@ osm:w324153577	Ospedale Santissima Trinità	GENERAL	45.70465	8.45891	Viale Madda
 osm:w330440591	Ospedale Emanuele Muscatello	GENERAL	37.24563	15.23451	Contrada Granatello	Augusta	SR	0931 989111	
 osm:w34332345	Ospedale Cannizzaro	GENERAL	37.54283	15.11682		Catania	CT	095 7261111	https://www.ospedale-cannizzaro.it
 osm:w345723926	Ospedale Unico Avola-Noto - presidio Raffaele Trigona	GENERAL	36.90441	15.06970	Via dei Mille 98	Noto	SR	0931 890111	
-osm:w350415335	Ospedale San Carlo	GENERAL	40.65261	15.80676	Via Potito Petrone	Potenza	PZ	0971 61111	https://www.ospedalesancarlo.it/
-osm:w369291677	Ospedale del Mare	GENERAL	40.85361	14.34261		Napoli	NA		
-osm:w37330011	Azienda Ospedaliera Universitaria Federico II	GENERAL	40.86861	14.21862	Via Gaetano Quagliarello	Napoli	NA		
+osm:w350415335	Ospedale San Carlo	GENERAL	40.65261	15.80676	Via Potito Petrone	Potenza	PZ	0971 611111	https://www.ospedalesancarlo.it/
+osm:w369291677	Ospedale del Mare	GENERAL	40.85361	14.34261		Napoli	NA	081 2541111	https://www.aslnapoli1centro.it/ospedale-del-mare
+osm:w37330011	Azienda Ospedaliera Universitaria Federico II	GENERAL	40.86861	14.21862	Via Gaetano Quagliarello	Napoli	NA	081 7461111	https://www.policlinico.unina.it/
 osm:w384777033	Ospedale Civile di Saluzzo	GENERAL	44.64209	7.49451		Saluzzo	CN	0175 215111	https://www.aslcn1.it/ospedali/ospedale-civile-saluzzo
-osm:w386791672	Ospedale di Villa d'Agri	GENERAL	40.36147	15.82569	Viale San Pio da Pietrelcina	Marsicovetere	PZ	0975 312111	https://www.aspbasilicata.it/servizi/ospedale-di-villa-dagri
-osm:w397997133	Ospedale di Lentini	GENERAL	37.28358	14.98319	Contrada Colle Roggio - S.P. Lentini-Scordia	Lentini	SR	0931 909111	
+osm:w386791672	Ospedale di Villa d'Agri	GENERAL	40.36147	15.82569	Viale San Pio da Pietrelcina	Marsicovetere	PZ	0975 325111	https://www.ospedalesancarlo.it/chi_siamo/presidio-ospedaliero-di-villa-dagri
+osm:w397997133	Ospedale di Lentini	GENERAL	37.28358	14.98319	Contrada Colle Roggio - S.P. Lentini-Scordia	Lentini	SR	095 909111	
 osm:w398910377	Ospedale Bartolomeo Eustachio	GENERAL	43.23622	13.18934	Via Glorioso 8	San Severino Marche	MC	0733 6421	
-osm:w40955701	Ospedale Civitanova Marche	GENERAL	43.30831	13.69551		Civitanova Marche	MC		
-osm:w418245484	Presidio ospedaliero Umberto I	GENERAL	37.55388	14.30197	Contrada Ferrante	Enna	EN		
+osm:w40955701	Ospedale Civitanova Marche	GENERAL	43.30831	13.69551		Civitanova Marche	MC	0733 8231	
+osm:w418245484	Presidio ospedaliero Umberto I	GENERAL	37.55388	14.30197	Contrada Ferrante	Enna	EN	0935 516111	https://www.aspenna.it/ospedale-di-enna/
 osm:w438798422	Ospedale di Norcia	GENERAL	42.78943	13.09753		Norcia	PG	0743 8151	https://www.uslumbria2.it/pagine/ospedale-di-norcia-000
 osm:w440058720	Policlinico di Modena	GENERAL	44.63507	10.94504	Via Del Pozzo 71	Modena	MO	059 4222111	https://www.aou.mo.it/
 osm:w440327025	Villa dei Fiori	GENERAL	40.93583	14.36769	Corso Italia 157	Acerra	NA	081 3190111	https://www.villadeifioriacerra.it/
 osm:w445175810	Ospedale Civile di Boscotrecase	GENERAL	40.76662	14.45221	Via Lenze	Boscotrecase	NA	081 5352111	http://www.chirurgiaboscotrecase.it
 osm:w449416709	P.O. Maresca	GENERAL	40.80182	14.38458	Via Montedoro	Torre del Greco	NA	081 18431111	
-osm:w449719957	Ospedale Santa Maria della Pietà di Camerino	GENERAL	43.12747	13.05131		Camerino	MC		
+osm:w449719957	Ospedale Santa Maria della Pietà di Camerino	GENERAL	43.12747	13.05131		Camerino	MC	0737 6391	
 osm:w45098413	Ospedale Civile di Ovada	GENERAL	44.63853	8.64042	Via Bernardo Ruffini 22	Ovada	AL	0143 8261	
-osm:w452542556	Azienda ospedaliera Sant'Elia	GENERAL	37.49060	14.03086	Via Luigi Russo 6	Caltanissetta	CL		
+osm:w452542556	Azienda ospedaliera Sant'Elia	GENERAL	37.49060	14.03086	Via Luigi Russo 6	Caltanissetta	CL	0934 559111	
 osm:w459071212	Presidio Ospedaliero Ciaccio - De Lellis	GENERAL	38.92374	16.57733		Catanzaro	CZ		
 osm:w468454241	Ospedale San Marco	GENERAL	37.48000	15.03835		Catania	CT	095 4794111	https://www.policlinicorodolicosanmarco.it
 osm:w478256482	Ospedale Santa Croce	GENERAL	44.38596	7.53615	Via Michele Coppino 26	Cuneo	CN	0171 641111	http://www.ospedale.cuneo.it/
 osm:w483009226	Ospedale Giovanni Paolo II	GENERAL	36.90494	14.68113	Contrada Cisternazzi Via Tiralongo	Ragusa	RG	0932 600111	
-osm:w491247213	San Giuliano	GENERAL	40.92309	14.19906	Via G.B. Basile	Giugliano in Campania	NA		
+osm:w491247213	San Giuliano	GENERAL	40.92309	14.19906	Via G.B. Basile	Giugliano in Campania	NA	081 8955111	https://www.aslnapoli2nord.it/strutture/presidi-ospedalieri/san-giuliano-giugliano/
 osm:w521821122	Ospedale Martini	GENERAL	45.06664	7.62795		Torino	TO	011 7095111	https://www.aslcittaditorino.it/strutture_sanitarie/ospedale-martini/
 osm:w522790898	Ospedale Antonio Cardarelli	GENERAL	40.86526	14.22430	Via Antonio Cardarelli 9	Napoli	NA	081 7471111	https://www.ospedalecardarelli.it/
 osm:w537450843	Ospedale Sant’Agostino–Estense	GENERAL	44.60582	10.87260	Via Pietro Giardini 1355	Modena	MO	059 3961111	https://www.aou.mo.it/Ospedale_Civile
-osm:w542954590	Ospedale di Maddaloni	GENERAL	41.04310	14.38037	Via della Libertà	Maddaloni	CE		
-osm:w552869614	Nuovo Ospedale Apuano	GENERAL	44.02001	10.09935	Via Enrico Mattei 21	Massa	MS		https://www.uslnordovest.toscana.it/ospedali/massa-e-carrara
+osm:w542954590	Ospedale di Maddaloni	GENERAL	41.04310	14.38037	Via della Libertà	Maddaloni	CE	0823 400111	https://portalesalute.aslcaserta.it/presidi-ospedalieri/p-o-maddaloni/
+osm:w552869614	Nuovo Ospedale Apuano	GENERAL	44.02001	10.09935	Via Enrico Mattei 21	Massa	MS	0585 4931	https://www.uslnordovest.toscana.it/ospedali/massa-e-carrara
 osm:w556617122	Ospedale San Giacomo	GENERAL	44.75763	8.79215		Novi Ligure	AL	0143 332111	https://www.aslal.it/Sezione.jsp?idSezione=24
-osm:w56132310	Ospedale Maria Santissima Addolorata	GENERAL	37.64684	14.87200	Via Cristoforo Colombo 77	Biancavilla	CT		https://www.aspct.it/azienda/presidi-ospedalieri/biancavilla/
+osm:w56132310	Ospedale Maria Santissima Addolorata	GENERAL	37.64684	14.87200	Via Cristoforo Colombo 77	Biancavilla	CT	095 8254100	https://www.aspct.it/azienda/presidi-ospedalieri/biancavilla/
 osm:w569111300	Ospedale di Pavullo	GENERAL	44.33467	10.83561		Pavullo nel Frignano	MO	0536 29111	https://www.ausl.mo.it/strutture/ospedali/ospedale-di-pavullo-nel-frignano
 osm:w576895571	Ospedale di Susa	GENERAL	45.13744	7.05097	Corso Inghilterra 66	Susa	TO	0122 621212	
-osm:w58620354	Ospedale "Costanzo e Gaetano Mazzoni"	GENERAL	42.85167	13.61914	Via degli Iris 6	Ascoli Piceno	AP		
+osm:w58620354	Ospedale "Costanzo e Gaetano Mazzoni"	GENERAL	42.85167	13.61914	Via degli Iris 6	Ascoli Piceno	AP	0736 3581	
 osm:w588214583	Ospedale Santi Benvenuto e Rocco	GENERAL	43.48514	13.48761	Via Leopardi 15	Osimo	AN	071 71301	
 osm:w62775776	Ospedale San Salvatore di Pesaro sede centrale	GENERAL	43.90759	12.90818	Piazzale Carlo Cinelli 4	Pesaro	PU	0721 3611	
 osm:w646021813	Azienda Ospedaliera Santa Maria	GENERAL	42.55627	12.65711	Viale Tristano di Joannuccio	Terni	TR	0744 20519	https://www.aospterni.it/
-osm:w659507065	Nuovo Ospedale Civile	GENERAL	44.53123	10.79327	Via Francesco Ruini 2	Sassuolo	MO		
-osm:w66239942	Ospedale Cesare Magati	GENERAL	44.59911	10.69181		Scandiano	RE		
+osm:w659507065	Nuovo Ospedale Civile	GENERAL	44.53123	10.79327	Via Francesco Ruini 2	Sassuolo	MO	0536 846111	https://www.ospedalesassuolo.it/
+osm:w66239942	Ospedale Cesare Magati	GENERAL	44.59911	10.69181		Scandiano	RE	0522 850111	https://www.ausl.re.it/ospedale-magati-di-scandiano-
 osm:w671458543	Ospedale Giovanni Paolo II	GENERAL	37.52572	13.07353	Via Pompei - Contrada Seniazza	Sciacca	AG	0925 962111	
-osm:w671759035	San Giovanni di Dio Ruggi d'Aragona	GENERAL	40.64902	14.82777	S. Leonardo	Salerno	SA		https://www.sangiovannieruggi.it/
-osm:w672487518	Ospedale Recanati Santa Lucia	GENERAL	43.39671	13.55217		Recanati	MC		
-osm:w672670967	Ospedale Macerata	GENERAL	43.29372	13.45858		Macerata	MC		
+osm:w671759035	San Giovanni di Dio Ruggi d'Aragona	GENERAL	40.64902	14.82777	S. Leonardo	Salerno	SA	089 671111	https://www.sangiovannieruggi.it/
+osm:w672487518	Ospedale Recanati Santa Lucia	GENERAL	43.39671	13.55217		Recanati	MC	071 75831	
+osm:w672670967	Ospedale Macerata	GENERAL	43.29372	13.45858		Macerata	MC	0733 2571	
 osm:w672675108	Ospedale di Cingoli	GENERAL	43.37168	13.21754		Cingoli	MC	0733 601755	https://www.agenziamedica.it/strutture/ospedale-di-cingoli-cingoli/
-osm:w69811838	Ospedale San Sebastiano	GENERAL	44.77559	10.78271		Correggio	RE		
+osm:w69811838	Ospedale San Sebastiano	GENERAL	44.77559	10.78271		Correggio	RE	0522 630111	https://www.ausl.re.it/ospedale-s-sebastiano-di-correggio
 osm:w71055587	Ospedale "Santo Spirito"	GENERAL	45.12035	8.44655		Casale Monferrato	AL	0142 434111	
 osm:w72603824	Ospedale Barone Lombardo	GENERAL	37.35289	13.83393	Contrada Giarre	Canicattì	AG	0922 733111	
 osm:w733847199	Ospedale Santa Maria della Stella	GENERAL	42.73217	12.14522	Località Ciconia	Orvieto	TR	0763 3071	https://www.uslumbria2.it/pagine/ospedale-di-orvieto
@@ -188,12 +188,12 @@ osm:w783396628	Tirrenia Hospital	GENERAL	39.62295	15.84778	Via Capo Tirone 14	Be
 osm:w786300712	Ospedale Evangelico Villa Betania	GENERAL	40.85893	14.33171	Via Argine 604	Napoli	NA	081 5912159	https://www.ospedalebetania.org/
 osm:w79232907	Presidio ospedalieri G. Castelli	GENERAL	45.92579	8.54874	Via Fiume 18	Verbania	VB	0323 5411	
 osm:w797077574	Ospedale Poveri Infermi	GENERAL	44.37767	8.03824	Via San Bernardino 4	Ceva	CN	0174 7231	https://www.aslcn1.it/ospedali/ospedale-poveri-infermi-ceva
-osm:w822403308	Polo Sanitario di Venaria	GENERAL	45.11868	7.61311		Venaria Reale	TO		
+osm:w822403308	Polo Sanitario di Venaria	GENERAL	45.11868	7.61311		Venaria Reale	TO	011 49911	
 osm:w87050186	Ospedale Civile Santi Antonio e Biagio e Cesare Arrigo	GENERAL	44.91722	8.62181		Alessandria	AL	0131 206111	https://www.ospedale.al.it/
 osm:w87050189	Ospedale Infantile Cesare Arrigo	PEDIATRIC	44.91618	8.62592	Spalto Marengo 46	Alessandria	AL	0131 206111	
-osm:w871067804	Ospedale Civile di Guastalla	GENERAL	44.91920	10.66726		Guastalla	RE		https://www.ausl.re.it/ospedali/ospedale-civile-di-guastalla
+osm:w871067804	Ospedale Civile di Guastalla	GENERAL	44.91920	10.66726		Guastalla	RE	0522 837111	https://www.ausl.re.it/ospedale-civile-di-guastalla
 osm:w92717741	Ospedale Cardinal Massaia	GENERAL	44.91230	8.19429	Corso Dante 202	Asti	AT	0141 481111	
 osm:w951916512	Responsible Research Hospital	GENERAL	41.54829	14.61322	Largo Agostino Gemelli 1	Campobasso	CB	0874 312312	
-osm:w97114150	Ospedale San Giovanni Bosco	GENERAL	40.87283	14.27709		Napoli	NA		
-osm:w975766015	Ospedale Mario Basso Ragusa	GENERAL	37.27729	14.79552	Viale Regina Margherita 25	Militello in Val di Catania	CT		https://www.aspct.it/azienda/presidi-ospedalieri/militello/
-osm:w98066993	Ospedale Engles Profili	GENERAL	43.34079	12.90653		Fabriano	AN		
+osm:w97114150	Ospedale San Giovanni Bosco	GENERAL	40.87283	14.27709		Napoli	NA	081 2541111	https://www.aslnapoli1centro.it/san-giovanni-bosco
+osm:w975766015	Ospedale Mario Basso Ragusa	GENERAL	37.27729	14.79552	Viale Regina Margherita 25	Militello in Val di Catania	CT	095 7943121	https://www.aspct.it/azienda/presidi-ospedalieri/militello/pronto-soccorso/
+osm:w98066993	Ospedale Engles Profili	GENERAL	43.34079	12.90653		Fabriano	AN	0732 7071	
