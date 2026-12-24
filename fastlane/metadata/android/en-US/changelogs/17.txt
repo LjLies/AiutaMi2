@@ -1,0 +1,2 @@
+Reads Italian health cards (TS-CNS) over NFC and keeps their details, encrypted, for when the card isn't at hand: under Settings, Health cards. On arrival at the emergency room it can show yours without unlocking the phone
+Swiped away, the arrival notification comes back only if a check of your position doesn't say that you've left the hospital

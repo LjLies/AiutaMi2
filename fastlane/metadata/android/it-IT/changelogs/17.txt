@@ -1,0 +1,2 @@
+Legge le tessere sanitarie (TS-CNS) via NFC e ne tiene i dati, cifrati, per quando non hai la tessera con te: nelle Impostazioni, Tessere sanitarie. All'arrivo al pronto soccorso può mostrare la tua senza sbloccare il telefono
+Se fai scorrere via la notifica dell'arrivo, torna solo se un controllo della posizione non dice che hai lasciato l'ospedale
