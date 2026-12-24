@@ -20,6 +20,7 @@ measure crowding.
    - **Crowding:** turn the service's own index into the app's scale (0 empty, 50 crowded, 140 very
      crowded, 200 extremely crowded), with the index as published in `reported`. If it has none, use
      `Estimate.of`.
+   - **Age:** if the service updates every few minutes, lower `aging`, so that data left behind is marked sooner.
    - **Beds:** `leaving` is for people who have been seen and wait for a bed or a transfer.
    - If the answer isn't what you expect, throw (`Read.unexpected`), so the app says that live data
      is unavailable instead of showing wrong figures.
@@ -29,10 +30,36 @@ measure crowding.
    `RegionsTest`. `./gradlew testDebugUnitTest --tests '*LiveTest*' -Plive` asks the real services.
 5. Add it to the table in the README and to the store texts.
 
-Services that were tried and didn't answer from outside Italy, so may be worth another look from there:
-Friuli Venezia Giulia (servizionline.sanita.fvg.it/psonline), Puglia (sanita.puglia.it), Sardinia
-(monitorps.sardegnasalute.it), Molise (asrem.molise.it), Cosenza (aspcs.it/ps), Catanzaro
-(aourenatodulbecco.it), Caserta, Abruzzo's ASLs, Messina and Siena's hospital.
+## Through prontosoccorsi.it
+
+[prontosoccorsi.it](https://prontosoccorsi.it/) is an independent site that collects what
+18 areas publish and offers it as a [public JSON API](https://prontosoccorsi.it/llms.txt). Its `robots.txt` asks
+crawlers to stay out of `/api/`, so don't harvest it: the app only asks for the area being looked at.
+`ProntoSoccorsi.kt` uses it for:
+
+- **areas whose own service hasn't been seen answering** (Cosenza) or gives
+  more than an app should fetch (Vercelli). To replace one with a plugin of its own, remove it from
+  `ProntoSoccorsi.areas`; bookmarks find their emergency room again by its place;
+- **every other area it has, while its own service doesn't answer** or leaves out a hospital, and Lombardy
+  without credentials. `Backup.kt` has tables from the site's ids to each service's. `ToscanaSudEst`,
+  `Siena`, `Teramo`, `Pescara`, `Abruzzo`, `Molise`, `Puglia`, `Messina` and `Sardegna` have no backup. After a failure the service is left alone for five minutes.
+
+The services come first because they are fresher and say more. `LiveTest` prints the two side by side. The site also
+has Catanzaro, but stuck at 16 November 2026.
+
+## Only from Italy
+
+`Friuli`, `Siena`, `Teramo`, `Pescara`, `Abruzzo`, `Molise`, `Caserta`, `Puglia`, `Messina` and `Sardegna` don't
+answer outside Italy, so `LiveTest` fails for them there, on GitHub too. They were written from answers of 23 December
+2026, asked from Italy. Also worth a look from there: Cosenza (aspcs.it/ps) and Catanzaro (aocz.it,
+whose certificate had expired).
+
+Two servers, ASL 2 Abruzzo's and Molise's, leave out the certificate that links their own to a trusted one.
+Browsers fetch it, Android doesn't: the app carries both in `res/raw` and names the servers in
+`res/xml/network_security.xml`. If a server changes its certificate's issuer, that has to follow.
+
+## Others
+
 [emergency-room-italy-api](https://github.com/maxgallo/emergency-room-italy-api) lists more,
 and so do [prontosoccorsi.it](https://prontosoccorsi.it/) and [mappasalute.it](https://mappasalute.it/fonti/).
 
@@ -40,6 +67,7 @@ Left out on purpose:
 
 - Vercelli and Borgosesia (psmonitor-verc.hitech-sanita.it): it answers with one record per patient,
   with the time of arrival and what was done to them, which is more than an app should go and fetch.
+  The app gets the totals from prontosoccorsi.it.
 - The hospitals of Turin (listeps.cittadellasalute.to.it): the page is there, with no figures in it.
 - Lazio's data set on dati.lazio.it: it stopped in July 2021. `Lazio.kt` uses the region's Power BI report.
 
@@ -53,7 +81,7 @@ region, so they aren't in this repository. The build takes them, as the base64 t
 - from `lombardyClient=…` in `~/.gradle/gradle.properties`, or
 - from the environment variable `LOMBARDY_CLIENT`; on GitHub, from the Actions secret of that name.
 
-Without them the app builds and works, with no live data for Lombardy.
+Without them the app builds and works, with estimates from prontosoccorsi.it for Lombardy.
 
 ## The catalogue
 

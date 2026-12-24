@@ -26,22 +26,25 @@ Android 8.0 or later is needed.
 ## Using it
 
 The list starts from the closest emergency room, and ends where there's enough to choose from: 10 km
-in a large city, up to 60 where they are sparse. The magnifying glass searches all of Italy by hospital
+in a large city, up to 60 where they are sparse. **More distant** at the end adds further ones, and **Nearby** goes back to the
+start. The magnifying glass searches all of Italy by hospital
 or town. On each one:
 
 - **the arrow** turns with the phone to point at it; tap it to go there with your navigation app. The
   address, in an open card, does the same;
 - **the bar, the percentage and the coloured label** say how crowded it is: 100% is an overcrowded
   emergency room, and there can be more. With ≈ it's the app's own estimate;
-- **a red strip** says that its data is more than an hour and a half old;
+- **grey figures** are older than they should be: 45 minutes or an hour and a half, depending on how often
+  the service updates. A strip says how old, in red when they are too old to go by;
 - **the star** adds it to Bookmarks, the first of the buttons above the list;
 - **tap the card** to see how many people are waiting and in care for each triage code, notices such
   as closures, the address and the phone number;
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
-  it to jump there and open its card.
+  it to jump there and open its card; Back returns to the one you came from.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
-you'd travel to find an empty emergency room instead of a full one (5, 10 or 20); the less crowded ones
+you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
+apart they are where you are; the less crowded ones
 in between are worth a proportional part of that.
 
 **General** and **Specialised** show or hide each sort. Specialised ones (paediatric, obstetric, eyes…)
@@ -62,16 +65,37 @@ system's "App languages" page on Android 13 and later.
 | Fatebenefratelli hospitals of Naples and Benevento | index | waiting, in care |
 | Lazio | estimated | waiting, in care, under observation |
 | Veneto | estimated | waiting, in care |
+| Friuli Venezia Giulia | estimated | waiting, in care |
 | Province of Bologna | estimated, sometimes index | waiting, in care, under observation |
 | Romagna, province of Ferrara | estimated | waiting, in care |
 | Florence, Empoli, Prato, Pistoia (not Careggi and Meyer) | estimated | waiting, in care, under observation |
 | Provinces of Arezzo, Grosseto and Siena | estimated | total |
+| University hospital of Siena | estimated | waiting, in care |
+| Provinces of Teramo and Pescara | estimated | waiting, in care |
+| Provinces of L'Aquila and Chieti | estimated | waiting; total in care |
+| Molise (public hospitals) | estimated | waiting, in care, under observation |
+| Puglia (public hospitals) | estimated | waiting, in care |
+| Province of Messina (not the city) | estimated | waiting, in care |
+| Sardinia | estimated | waiting, in care |
 | Trentino | estimated | waiting, in care, under observation |
 | South Tyrol | estimated | total |
 | Aosta Valley | estimated | waiting, in care |
+| Vercelli and Borgosesia ¹ | estimated | waiting, in care |
+| Hospital of Caserta | estimated | in care |
+| Province of Cosenza ¹ (some hospitals) | estimated | waiting, in care |
 
-Lombardy's needs credentials that aren't in this repository, so a build made without them has no
-live data there: see [docs/REGIONS.md](docs/REGIONS.md).
+¹ Through [prontosoccorsi.it](https://prontosoccorsi.it/), an independent site that collects what health
+services publish.
+
+Lombardy's index needs credentials that aren't in this repository ([docs/REGIONS.md](docs/REGIONS.md)).
+A build made without them gets the number of people from prontosoccorsi.it and estimates the crowding, and
+so does any build while the region's service doesn't answer. The index, notices and closures are
+missing then.
+
+The other services have the same backup when they don't answer, except those of Arezzo, Grosseto,
+Siena, Abruzzo, Molise, Puglia, Messina and Sardinia.
+
+Many of the services don't answer outside Italy.
 
 Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made from
 OpenStreetMap.
@@ -80,7 +104,7 @@ OpenStreetMap.
 
 - **Crowding is a rough guide.** Regions measure it differently, and the app puts them on one scale,
   that of the NEDOCS index, where 200 is 100%. Where there's no index, the estimate comes from the number of people
-  alone: compared with Lombardy's index, it gives the right level 7 times in 10.
+  alone: compared with Lombardy's index, it gives the right level 6 or 7 times in 10.
 - **Being crowded says little about your own wait**, which depends on how urgent your case is.
 - **The catalogue can be wrong**: an emergency room may be missing, closed, or only open by day.
 - **Live data comes from the services' public websites and systems**, which aren't all meant for other
@@ -89,7 +113,7 @@ OpenStreetMap.
 - **Permissions:** location, to find what's near; it stays on the phone. Live services are asked for a
   whole region or province at a time (in Lombardy, also for each emergency room you see in the
   list), which tells them roughly which area you're interested in. Lazio's data comes from Microsoft's
-  servers (Power BI). The navigation app you open gets the
+  servers (Power BI), and some from prontosoccorsi.it, also when a service doesn't answer. The navigation app you open gets the
   emergency room's position.
 
 ## Building

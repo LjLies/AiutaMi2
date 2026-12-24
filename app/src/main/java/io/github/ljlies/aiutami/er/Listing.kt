@@ -45,25 +45,30 @@ data class Entry(
 object Listing {
     /** The most to show at once */
     const val MOST = 30
+    /** How many further ones are added each time, when asked for */
+    const val FURTHER = 10
     private const val ENOUGH = 8
     private const val FEW = 3
     private const val AT_LEAST = 10_000.0
     private const val AT_MOST = 60_000.0
 
-    fun closest(entries: List<Entry>): List<Entry> = entries.sortedWith(compareBy(nullsLast()) { it.metres })
+    /** The general one goes first where a hospital has others in the same place. */
+    fun closest(entries: List<Entry>): List<Entry> = entries.sortedWith(compareBy<Entry, Double?>(nullsLast()) { it.metres }.thenBy { !it.facility.general })
 
     /**
      * The ones near enough to be of use, closest first: up to the [ENOUGH]th, but at least those
      * within 10 km and none over 60, unless there would be fewer than [FEW]. The specialised ones
      * that nobody asked for don't count, or a city's would leave out the next general one.
+     * After those, [further] times as many more as [FURTHER].
      */
-    fun nearby(entries: List<Entry>): List<Entry> {
+    fun nearby(entries: List<Entry>, further: Int = 0): List<Entry> {
         val sorted = closest(entries).filter { it.metres != null }
         val main = sorted.filter { !it.minor }.map { it.metres!! }.ifEmpty { sorted.map { it.metres!! } }
         if (main.isEmpty()) return emptyList()
         fun upTo(n: Int) = main[minOf(n, main.size) - 1]
         val radius = maxOf(upTo(ENOUGH).coerceIn(AT_LEAST, AT_MOST), upTo(FEW))
-        return sorted.takeWhile { it.metres!! <= radius }.take(MOST)
+        val near = sorted.takeWhile { it.metres!! <= radius }.take(MOST)
+        return sorted.take(near.size + further * FURTHER)
     }
 
     fun arrange(entries: List<Entry>, sort: Sort, worth: Int, now: Instant = Instant.now()): List<Entry> {

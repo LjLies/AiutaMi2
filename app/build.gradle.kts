@@ -20,7 +20,7 @@ val releaseStoreFile = signingSetting("releaseStoreFile", "RELEASE_STORE_FILE")
 
 // The credentials that Lombardy's live service asks of its own app (docs/REGIONS.md). They aren't
 // in the repository: Gradle takes them from ~/.gradle/gradle.properties (lombardyClient) or, on CI,
-// from the environment (LOMBARDY_CLIENT). Without them, that region has no live data.
+// from the environment (LOMBARDY_CLIENT). Without them, that region's data comes from prontosoccorsi.it.
 val lombardyClient = signingSetting("lombardyClient", "LOMBARDY_CLIENT").orEmpty().trim()
     .also { require(it.matches(Regex("[A-Za-z0-9+/=]*"))) { "lombardyClient isn't in base64" } }
 
@@ -36,8 +36,8 @@ android {
         applicationId = "io.github.ljlies.aiutami2"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "0.2.0-beta2"
+        versionCode = 8
+        versionName = "0.3.0-beta5"
         buildConfigField("String", "LOMBARDY_CLIENT", "\"$lombardyClient\"")
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/AiutaMi2\"")
     }

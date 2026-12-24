@@ -3,6 +3,8 @@
 
 package io.github.ljlies.aiutami.er
 
+import kotlin.math.ceil
+
 /**
  * Weighing distance against crowding, with a single exchange rate: [worth], the extra kilometres
  * one would travel to find an empty emergency room instead of an overcrowded one. As the crow
@@ -29,7 +31,7 @@ class Balance(private val worth: Int) {
                 val o = options[i]
                 val other = o.crowding ?: return@filter false
                 o.open && o.kinds.containsAll(here.kinds) && o.km - here.km <= worth &&
-                    load - other.load >= NOTICEABLE && other.level < here.crowding.level && cost(o) < cost(here)
+                    load - other.load >= (if (other.estimated == here.crowding.estimated) NOTICEABLE else ROUGHLY) && other.level < here.crowding.level && cost(o) < cost(here)
             }
             .minByOrNull { cost(options[it]) }
     }
@@ -41,6 +43,17 @@ class Balance(private val worth: Int) {
         const val USUAL = 140
         /** A difference worth mentioning, considering how rough the figures are */
         const val NOTICEABLE = 40
-        val WORTH_CHOICES = listOf(5, 10, 20)
+        /** The same between an index and an estimate, which is off by 40 on average */
+        const val ROUGHLY = 80
+        /** Depending on how far apart emergency rooms are */
+        const val AUTOMATIC = 0
+        val WORTH_CHOICES = listOf(AUTOMATIC, 5, 10, 20)
+
+        /**
+         * What [AUTOMATIC] means where the general emergency rooms are at these [distances], in
+         * metres: as far as the third closest. In a city there are others at hand and going 10 km
+         * past them makes no sense, in the country that may be the way to the next one.
+         */
+        fun worth(distances: List<Double>): Int = distances.sorted().getOrNull(2)?.let { ceil(it / 1000).toInt().coerceIn(5, 20) } ?: 20
     }
 }

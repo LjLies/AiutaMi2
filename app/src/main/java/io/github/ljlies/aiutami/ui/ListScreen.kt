@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -58,15 +59,18 @@ import androidx.compose.material3.TopAppBarState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -105,6 +109,8 @@ class ListActions(
     val onOpen: (String) -> Unit = {},
     val onBookmark: (Entry) -> Unit = {},
     val onRefresh: () -> Unit = {},
+    /** Show further ones, or only the nearby ones again */
+    val onFurther: (Boolean) -> Unit = {},
 )
 
 private const val UNFOLDING_MS = 450L
@@ -130,14 +136,41 @@ fun ListScreen(
     val scope = rememberCoroutineScope()
     var jump by remember { mutableStateOf<Job?>(null) }
     var pointedOut by remember { mutableStateOf<String?>(null) }
+    /** The card whose suggestion was followed: going back leads there */
+    var cameFrom by rememberSaveable(state.saved, searching, state.sort, state.filter) { mutableStateOf<String?>(null) }
+    val warned = isReady(state, hasPermission) && state.silent.isNotEmpty()
+    fun place(key: String?) = state.entries.indexOfFirst { it.key == key }.takeIf { it >= 0 }?.plus(if (warned) 1 else 0)
+    BackHandler(place(cameFrom) != null) {
+        val origin = cameFrom
+        cameFrom = null
+        jump?.cancel()
+        jump = scope.launch {
+            pointedOut = origin
+            place(origin)?.let { listState.animateScrollToItem(it) }
+            delay(POINTED_OUT_MS)
+            pointedOut = null
+        }
+    }
     val controls = rememberTopAppBarState()
     val behavior = TopAppBarDefaults.enterAlwaysScrollBehavior(controls, canScroll = {
         controls.heightOffset < 0 || listState.canScrollForward || listState.canScrollBackward
     })
-    // Another list starts from its top
-    LaunchedEffect(state.saved, searching) {
-        listState.scrollToItem(0)
-        controls.heightOffset = 0f
+    // Another list starts from its top, but the same one stays where it was when the app changes
+    // language or one comes back from another screen
+    val which = "${state.saved} $searching ${state.sort} ${state.filter}"
+    var shown by rememberSaveable { mutableStateOf(which) }
+    LaunchedEffect(which, state.ready) {
+        if (state.ready && shown != which) {
+            shown = which
+            listState.scrollToItem(0)
+            controls.heightOffset = 0f
+        }
+    }
+    // The list follows its first card when others get before it. At the top, that would hide them
+    // instead: a warning, or the closest ones as soon as there's a position.
+    DisposableEffect(warned, state.entries.firstOrNull()?.key) {
+        if (listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset == 0) listState.requestScrollToItem(0)
+        onDispose {}
     }
     Scaffold(
         contentWindowInsets = WindowInsets.safeDrawing,
@@ -150,8 +183,7 @@ fun ListScreen(
         ) {
             if (!searching) Collapsing(controls) { Controls(state, actions) }
             PullToRefreshBox(state.refreshing, actions.onRefresh, Modifier.weight(1f).fillMaxWidth()) {
-                val ready = state.ready && (state.saved || searching || hasPermission && state.location != null)
-                val warned = ready && state.silent.isNotEmpty()
+                val ready = isReady(state, hasPermission)
                 LazyColumn(
                     Modifier.fillMaxSize(), state = listState, verticalArrangement = Arrangement.spacedBy(12.dp),
                     contentPadding = PaddingValues(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 16.dp + padding.calculateBottomPadding()),
@@ -186,9 +218,8 @@ fun ListScreen(
                             e, heading, e.key in state.expanded,
                             onToggle = { actions.onToggle(e.key) }, onBookmark = { actions.onBookmark(e) },
                             onSuggestion = { key ->
-                                val i = state.entries.indexOfFirst { it.key == key }
-                                if (i >= 0) {
-                                    val item = i + if (warned) 1 else 0
+                                place(key)?.let { item ->
+                                    cameFrom = e.key
                                     actions.onOpen(key)
                                     jump?.cancel()
                                     jump = scope.launch {
@@ -212,7 +243,29 @@ fun ListScreen(
                                 stringResource(R.string.end_of_list, km), textAlign = TextAlign.Center,
                                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            TextButton(onClick = { actions.onQuery("") }) { Text(stringResource(R.string.search_others)) }
+                            Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                FilledTonalButton(
+                                    onClick = {
+                                        jump?.cancel()
+                                        jump = scope.launch {
+                                            pointedOut = null
+                                            listState.animateScrollToItem(0)
+                                            controls.heightOffset = 0f
+                                            actions.onFurther(false)
+                                        }
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                ) {
+                                    Icon(Icons.Filled.Navigation, null, Modifier.size(18.dp))
+                                    Spacer(Modifier.width(8.dp))
+                                    Text(stringResource(R.string.list_nearby))
+                                }
+                                if (state.further) FilledTonalButton(onClick = { actions.onFurther(true) }, modifier = Modifier.weight(1f)) {
+                                    Text(stringResource(R.string.list_further))
+                                    Spacer(Modifier.width(8.dp))
+                                    Icon(Icons.Filled.Navigation, null, Modifier.size(18.dp).rotate(180f))
+                                }
+                            }
                         }
                     }
                 }
@@ -220,6 +273,9 @@ fun ListScreen(
         }
     }
 }
+
+/** Whether there's what it takes to show a list. */
+private fun isReady(s: ListState, hasPermission: Boolean) = s.ready && (s.saved || s.query != null || hasPermission && s.location != null)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

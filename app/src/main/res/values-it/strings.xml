@@ -66,10 +66,12 @@
     <string name="crowding_estimated">Affollamento stimato dall\'app dal numero di persone, senza sapere quanti siano il personale e i letti.</string>
     <string name="source_live">Fonte: %1$s, %2$s</string>
     <string name="source_service">Fonte: %1$s</string>
+    <string name="source_via">%1$s, tramite %2$s</string>
     <string name="source_osm">Da OpenStreetMap: telefona per verificare che il pronto soccorso sia aperto.</string>
     <string name="open_website">Sito del servizio</string>
     <string name="settings_worth">Quanta strada fare per meno affollamento</string>
     <string name="settings_worth_value">Fino a %1$d km in più</string>
+    <string name="settings_worth_auto">Automatico: meno in città, di più dove sono radi</string>
     <string name="settings_worth_desc">Vale per il miglior equilibrio e per quelli meno affollati suggeriti più avanti</string>
     <string name="settings_language">Lingua</string>
     <string name="language_system">Lingua di sistema</string>
@@ -78,13 +80,13 @@
     <string name="about_version">Versione %1$s</string>
     <string name="about_summary">I pronto soccorso intorno a te, quanto sono affollati e da che parte andare.</string>
     <string name="about_crowding_title">Affollamento</string>
-    <string name="about_crowding" formatted="false">La percentuale va con la barra: 100% è un pronto soccorso sovraffollato, e può essere di più. Le regioni misurano l\'affollamento in modi diversi, o pubblicano solo quante persone ci sono. L\'app le riporta a una scala sola, quella dell\'indice NEDOCS, dove 200 è il 100%. Fino al 25% è non affollato, fino al 70% affollato, fino al 100% molto affollato, poi estremamente affollato. (L\'app della Lombardia dice estremamente affollato dal 70%.) Una scheda aperta riporta anche il valore del servizio. Dove non c\'è un indice, l\'app lo stima dal numero di persone e lo segna con ≈: a confronto con l\'indice della Lombardia, la stima dà il livello giusto 7 volte su 10.</string>
+    <string name="about_crowding" formatted="false">La percentuale va con la barra: 100% è un pronto soccorso sovraffollato, e può essere di più. Le regioni misurano l\'affollamento in modi diversi, o pubblicano solo quante persone ci sono. L\'app le riporta a una scala sola, quella dell\'indice NEDOCS, dove 200 è il 100%. Fino al 25% è non affollato, fino al 70% affollato, fino al 100% molto affollato, poi estremamente affollato. (L\'app della Lombardia dice estremamente affollato dal 70%.) Una scheda aperta riporta anche il valore del servizio. Dove non c\'è un indice, l\'app lo stima dal numero di persone e lo segna con ≈: a confronto con l\'indice della Lombardia, la stima dà il livello giusto 6 o 7 volte su 10.</string>
     <string name="about_live_title">Dati in tempo reale</string>
-    <string name="about_live">Pubblicati dai servizi qui sotto, su siti e sistemi non sempre pensati per altre app: possono essere in ritardo, sbagliati o smettere di funzionare.</string>
+    <string name="about_live">Pubblicati dai servizi qui sotto, su siti e sistemi non sempre pensati per altre app: possono essere in ritardo, sbagliati o smettere di funzionare. Alcuni passano da prontosoccorsi.it, un sito indipendente che li raccoglie; sostituisce anche quasi tutti gli altri servizi quando non rispondono.</string>
     <string name="about_data_title">Elenco dei pronto soccorso</string>
     <string name="about_data">Contenuto nell\'app, dai servizi qui sopra e, altrove, da OpenStreetMap: © i contributori di OpenStreetMap, con licenza Open Database License (openstreetmap.org/copyright). Alcuni possono mancare, essere chiusi o non avere affatto un pronto soccorso.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI). L\'app di navigazione che apri riceve la posizione del pronto soccorso.</string>
+    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI), e alcuni da prontosoccorsi.it anziché dal servizio sanitario. L\'app di navigazione che apri riceve la posizione del pronto soccorso.</string>
     <string name="about_independent_title">Progetto indipendente</string>
     <string name="about_independent">AiutaMi non è affiliata, approvata o collegata a nessuna regione, azienda sanitaria o ospedale.</string>
     <string name="about_license_title">Licenza</string>
@@ -94,8 +96,10 @@
     <string name="old_data">Dati non aggiornati: sono di %1$s</string>
     <string name="silent">Nessuna risposta da: %1$s. I dati in tempo reale mancano o non sono aggiornati.</string>
     <string name="end_of_list">Questi sono i pronto soccorso entro %1$d km.</string>
-    <string name="search_others">Cercane altri</string>
+    <string name="list_nearby">Più vicini</string>
+    <string name="list_further">Più lontani</string>
     <string name="triage_unassigned">Da valutare</string>
+    <string name="triage_unstated">Codice non indicato</string>
     <string name="emergency_button">112 Emergenza</string>
     <string name="emergency_title">Chi chiamare</string>
     <string name="emergency_112_title">112, per ogni emergenza</string>
@@ -123,6 +127,11 @@
         <item quantity="one">%1$d presente</item>
         <item quantity="many">%1$d presenti</item>
         <item quantity="other">%1$d presenti</item>
+    </plurals>
+    <plurals name="usual">
+        <item quantity="one">Di solito a quest\'ora: %1$d in attesa</item>
+        <item quantity="many">Di solito a quest\'ora: %1$d in attesa</item>
+        <item quantity="other">Di solito a quest\'ora: %1$d in attesa</item>
     </plurals>
     <plurals name="leaving">
         <item quantity="one">%1$d altra persona già visitata aspetta un letto o un trasferimento</item>

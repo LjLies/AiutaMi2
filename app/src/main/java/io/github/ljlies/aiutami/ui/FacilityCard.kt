@@ -118,7 +118,7 @@ fun FacilityCard(
                     )
                     Text(where(e), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
-                if (!quiet) IconButton(onClick = onBookmark) {
+                if (!quiet || e.bookmarked) IconButton(onClick = onBookmark) {
                     Icon(
                         if (e.bookmarked) Icons.Filled.Star else Icons.Outlined.StarBorder,
                         stringResource(if (e.bookmarked) R.string.bookmark_remove else R.string.bookmark_add),
@@ -128,7 +128,7 @@ fun FacilityCard(
                 Arrow(e, heading, quiet)
             }
             Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.stale(now)) }
+                if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.aged(now)) }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) { Status(e, now, percent = !quiet) }
                     Icon(if (expanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(20.dp), tint = colors.outline)
@@ -198,7 +198,7 @@ private fun Status(e: Entry, now: Instant, percent: Boolean) {
     }
     if (!r.open) Pill(stringResource(R.string.closed), LevelColours.of(Level.EXTREME))
     else r.crowding?.let { c ->
-        Pill((if (c.estimated && !percent) "≈ " else "") + stringResource(levelName(c.level)), if (r.stale(now)) LevelColours.old() else LevelColours.of(c.level))
+        Pill((if (c.estimated && !percent) "≈ " else "") + stringResource(levelName(c.level)), if (r.aged(now)) LevelColours.old() else LevelColours.of(c.level))
     }
     val waiting = r.waiting
     val total = r.total
@@ -223,14 +223,17 @@ private fun Age(e: Entry, now: Instant) {
         r.aged(now) || e.service == Service.FAILED -> stringResource(R.string.updated, age)
         else -> return
     }
-    val colors = MaterialTheme.colorScheme
+    // The figures of somewhat old data are paler already: this only has to say why
+    val (container, content) = with(MaterialTheme.colorScheme) {
+        if (r.stale(now) || e.service == Service.FAILED) errorContainer to onErrorContainer else surfaceContainerHighest to onSurfaceVariant
+    }
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(colors.errorContainer).padding(horizontal = 10.dp, vertical = 5.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(container).padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = colors.onErrorContainer)
+        Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = content)
         Spacer(Modifier.width(8.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, color = colors.onErrorContainer)
+        Text(text, style = MaterialTheme.typography.labelMedium, color = content)
     }
 }
 
@@ -309,6 +312,7 @@ private fun Details(e: Entry, now: Instant) {
         if (r != null && r.counts.isNotEmpty()) CountTable(r.counts)
         else if (r != null && e.service == Service.LOADING) Text(stringResource(R.string.live_loading), style = small, color = dim)
         r?.leaving?.takeIf { it > 0 }?.let { Text(pluralStringResource(R.plurals.leaving, it, it), style = small, color = dim) }
+        r?.usual?.takeIf { !r.stale(now) }?.let { Text(pluralStringResource(R.plurals.usual, it, it), style = small, color = dim) }
         r?.crowding?.let { c ->
             Text(
                 if (c.estimated) stringResource(R.string.crowding_estimated) else stringResource(R.string.crowding_reported, c.reported!!, e.publisher.orEmpty()),
@@ -341,8 +345,10 @@ private fun Details(e: Entry, now: Instant) {
 @Composable
 private fun source(e: Entry, r: Reading?, now: Instant): String = when {
     e.publisher == null -> stringResource(R.string.source_osm)
-    r?.at != null -> stringResource(R.string.source_live, e.publisher, agoText(r.at, now))
-    else -> stringResource(R.string.source_service, e.publisher)
+    else -> {
+        val publisher = r?.via?.let { stringResource(R.string.source_via, e.publisher, it) } ?: e.publisher
+        if (r?.at != null) stringResource(R.string.source_live, publisher, agoText(r.at, now)) else stringResource(R.string.source_service, publisher)
+    }
 }
 
 /** People by triage code, in the columns that the service tells apart; the ones waiting, which matter most, stand out. */
@@ -370,7 +376,7 @@ private fun CountTable(counts: List<Count>) {
                 Box(Modifier.size(14.dp).background(Color(c.code.colour), CircleShape).border(1.dp, MaterialTheme.colorScheme.outline, CircleShape))
                 Spacer(Modifier.width(10.dp))
                 val label = stringResource(labelName(c.code.label))
-                Text(if (c.code.label == Label.UNASSIGNED) label else stringResource(R.string.code_label, codeName(c.code.id), label), style = MaterialTheme.typography.bodyMedium)
+                Text(if (c.code.label == Label.UNASSIGNED || c.code.label == Label.UNSTATED) label else stringResource(R.string.code_label, codeName(c.code.id), label), style = MaterialTheme.typography.bodyMedium)
             }
         }, columns.map { (name, value) -> { Number(value(c), if (name == R.string.column_waiting) FontWeight.Bold else FontWeight.Normal) } })
         line({ Text(stringResource(R.string.total), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold) },
@@ -404,6 +410,7 @@ private fun labelName(l: Label) = when (l) {
     Label.MINOR -> R.string.triage_minor
     Label.NOT_URGENT -> R.string.triage_not_urgent
     Label.UNASSIGNED -> R.string.triage_unassigned
+    Label.UNSTATED -> R.string.triage_unstated
 }
 
 private fun levelName(l: Level) = when (l) {
@@ -422,7 +429,7 @@ private object LevelColours {
         Level.EXTREME -> Color(0xFFF6C6C2) to Color(0xFF5F1410)
     }
 
-    /** For data too old to go by */
+    /** For data that isn't recent */
     @Composable
     fun old() = MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurfaceVariant
 

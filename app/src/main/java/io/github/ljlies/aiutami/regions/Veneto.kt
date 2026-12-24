@@ -21,6 +21,7 @@ object Veneto : Region {
     override val id = "veneto"
     override val publisher = "Regione del Veneto"
     override val website = "https://salute.regione.veneto.it/servizi/situazione-nei-pronto-soccorso"
+    override val aging = 45L
 
     private const val PER_PAGE = 5
     private const val QUERY = "?p_p_id=PRONTOSOCCORSO_WAR_portalprontosoccorso_INSTANCE_o0QZ&p_p_lifecycle=1&p_p_state=normal&p_p_mode=view&p_p_col_id=column-1&p_p_col_count=1&page="

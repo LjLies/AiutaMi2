@@ -1,0 +1,8 @@
+Dati in tempo reale per Friuli Venezia Giulia, Vercelli e Borgosesia, Caserta e parte della provincia di Cosenza, tramite prontosoccorsi.it
+Quasi tutte le altre zone prendono i dati da lì quando il loro servizio non risponde
+L'Istituto Clinico Sant'Anna di Brescia ora è nel posto giusto
+Indietro riporta al pronto soccorso che ne suggeriva uno meno affollato
+I dati vecchi sono segnalati prima, dove i servizi si aggiornano spesso, e diventano grigi
+La distanza a cui ne viene suggerito uno meno affollato dipende da quanto sono radi intorno a te
+I preferiti che il filtro esclude restano in fondo all'elenco
+In fondo all'elenco se ne possono aggiungere di più lontani

@@ -16,6 +16,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2015 the original author or authors"
 SPDX-License-Identifier = "Apache-2.0"
 
+# Public intermediate certificates of Sectigo's and GoDaddy's
+[[annotations]]
+path = "app/src/main/res/raw/ca_*.pem"
+precedence = "override"
+SPDX-FileCopyrightText = "NONE"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
 # The offline catalogue, derived from OpenStreetMap (see NOTICE.md)
 [[annotations]]
 path = "app/src/main/assets/*.tsv"

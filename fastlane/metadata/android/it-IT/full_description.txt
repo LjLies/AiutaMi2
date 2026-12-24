@@ -10,10 +10,10 @@
 <li>Preferiti, e una ricerca in tutta Italia per ospedale o comune.</li>
 </ul>
 
-<b>I dati in tempo reale</b> coprono Lombardia, Lazio, Veneto, Liguria, Trentino, Alto Adige, Valle d'Aosta, le province di Bologna e Ferrara, la Romagna, gran parte della Toscana (non Careggi e il Meyer a Firenze, né il nord-ovest), le province di Palermo e Trapani e gli ospedali Fatebenefratelli di Napoli e Benevento. Altrove l'app mostra solo dove sono i pronto soccorso, da OpenStreetMap; quell'elenco funziona senza rete e può contenere errori.
+<b>I dati in tempo reale</b> coprono Lombardia, Lazio, Veneto, Friuli Venezia Giulia, Liguria, Trentino, Alto Adige, Valle d'Aosta, Abruzzo, Sardegna, gli ospedali pubblici di Puglia e Molise, Vercelli e Borgosesia, le province di Bologna e Ferrara, la Romagna, gran parte della Toscana (non Careggi e il Meyer a Firenze, né il nord-ovest), le province di Palermo e Trapani, quella di Messina esclusa la città, l'ospedale di Caserta, quelli Fatebenefratelli di Napoli e Benevento e alcuni della provincia di Cosenza. Molti dei servizi che li pubblicano non rispondono fuori dall'Italia. Altrove l'app mostra solo dove sono i pronto soccorso, da OpenStreetMap; quell'elenco funziona senza rete e può contenere errori.
 
 L'affollamento è un'indicazione approssimativa: le regioni lo misurano in modi diversi, e dove pubblicano solo il numero di persone l'app lo stima, e lo dice. Si viene visitati secondo l'urgenza, quindi non dice quanto aspetteresti. I dati vengono da siti e sistemi delle aziende sanitarie, non tutti pensati per altre app, quindi possono essere in ritardo o smettere di funzionare.
 
-La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI).
+La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI). Per alcune zone, e quando un servizio non risponde, l'app chiede a prontosoccorsi.it, un sito indipendente che raccoglie i dati delle aziende sanitarie.
 
 AiutaMi non è affiliata a nessuna regione, azienda sanitaria o ospedale.

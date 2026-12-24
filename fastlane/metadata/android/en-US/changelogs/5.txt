@@ -1,0 +1,8 @@
+Live data for Friuli Venezia Giulia, Vercelli and Borgosesia, Caserta and part of the province of Cosenza, through prontosoccorsi.it
+Almost all other areas have data from there when their own service doesn't answer
+Istituto Clinico Sant'Anna in Brescia is now in the right place
+Back returns to the emergency room that suggested a less crowded one
+Old data is marked sooner where services update often, and its figures turn grey
+How far a less crowded one may be now depends on how sparse emergency rooms are around you
+Bookmarked ones that the filter leaves out stay at the end of the list
+More distant ones can be added at the end of the list

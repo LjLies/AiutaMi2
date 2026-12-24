@@ -15,14 +15,15 @@ import io.github.ljlies.aiutami.er.Request
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
+import java.io.IOException
 
 /**
  * The service behind Regione Lombardia's app (SALUTILE Pronto Soccorso).
  *
  * One request lists every emergency room with its crowding index; how many people there are, by
  * code, takes a request for each. Both need a token, obtained with the app's own client credentials
- * rather than anyone's account. Those aren't in the source code: a build without them
- * (LOMBARDY_CLIENT, see docs/REGIONS.md) leaves this service out.
+ * rather than anyone's account. Those aren't in the source code. A build without them
+ * (LOMBARDY_CLIENT, see docs/REGIONS.md) gets how many people there are from [Backup] only.
  *
  * The index is worked out like NEDOCS. The official app says not crowded up to 50, crowded up to
  * 140, extremely crowded above, and stops at 180; the service doesn't, and more than 300 isn't rare.
@@ -31,8 +32,11 @@ object Lombardia : Region {
     override val id = "lombardia"
     override val publisher = "Regione Lombardia"
     override val website = "https://www.fascicolosanitario.regione.lombardia.it/"
-    override val enabled get() = BuildConfig.LOMBARDY_CLIENT.isNotEmpty()
-    override val hasDetails = true
+    override val aging = 45L
+    /** Tests put one of their own here, to go through all this in builds without it. */
+    @Volatile internal var client: String = BuildConfig.LOMBARDY_CLIENT
+    private val direct get() = client.isNotEmpty()
+    override val hasDetails get() = direct
 
     private const val HOST = "https://api.servizirl.it"
     private const val LIST = "/c/servizi.rl/siss/euol/v2.0.0/v2/lista-pronto-soccorso"
@@ -44,11 +48,19 @@ object Lombardia : Region {
 
     @Volatile private var token: Pair<String, Long>? = null
 
-    override fun fetch(wanted: List<Facility>, http: Http): List<Live> =
-        parseList(call(LIST, JSONObject().put("sigla", "").put("lat", "0").put("lon", "0").put("distance", "false"), http))
+    // Known for having the wrong position, that of another hospital 3.7 km away: the catalogue's is right
+    private val MISPLACED = setOf("33697437")
 
-    override fun details(key: String, http: Http): Live =
-        parseDetail(key, call(DETAIL, JSONObject().put("id", key.substringAfter(':')), http))
+    override fun fetch(wanted: List<Facility>, http: Http): List<Live> {
+        if (!direct) throw IOException("This build has no credentials for it")
+        return parseList(call(LIST, JSONObject().put("sigla", "").put("lat", "0").put("lon", "0").put("distance", "false"), http))
+    }
+
+    override fun details(key: String, http: Http): Live {
+        return parseDetail(key, call(DETAIL, JSONObject().put("id", key.substringAfter(':')), http))
+    }
+
+    private fun seconds() = System.nanoTime() / 1_000_000_000
 
     private fun call(path: String, body: JSONObject, http: Http): String {
         val headers = { fresh: Boolean -> mapOf("Authorization" to "Bearer " + token(http, fresh), "Content-Type" to "application/json") }
@@ -62,10 +74,10 @@ object Lombardia : Region {
 
     @Synchronized
     private fun token(http: Http, fresh: Boolean): String {
-        val now = System.nanoTime() / 1_000_000_000
+        val now = seconds()
         token?.let { (t, until) -> if (!fresh && now < until) return t }
         val answer = JSONObject(http.send(Request(HOST + TOKEN, "", mapOf(
-            "Authorization" to "Basic " + BuildConfig.LOMBARDY_CLIENT, "Content-Type" to "application/x-www-form-urlencoded",
+            "Authorization" to "Basic " + client, "Content-Type" to "application/x-www-form-urlencoded",
         ))))
         val t = answer.text("access_token").ifEmpty { Read.unexpected("no token") }
         token = t to now + answer.optLong("expires_in", 300) - 60
@@ -79,7 +91,7 @@ object Lombardia : Region {
             Live(
                 Facility(
                     "$id:" + r.text("id"), Read.tidy(name.removeSuffix("PS Generale")), Kind.guess(name),
-                    r.text("lat").toDoubleOrNull(), r.text("lon").toDoubleOrNull(), Read.tidy(r.text("indirizzo")),
+                    position(r, "lat"), position(r, "lon"), Read.tidy(r.text("indirizzo")),
                     Read.tidy(r.text("comune")),
                 ),
                 Reading(time(r), index(r), open = r.text("aperto") != "false"),
@@ -98,7 +110,7 @@ object Lombardia : Region {
         return Live(
             Facility(
                 key, Read.tidy(name.removeSuffix("PS Generale")), Kind.guess(name),
-                r.text("lat").toDoubleOrNull(), r.text("lon").toDoubleOrNull(), Read.tidy(r.text("indirizzo")),
+                position(r, "lat", key.substringAfter(':')), position(r, "lon", key.substringAfter(':')), Read.tidy(r.text("indirizzo")),
                 Read.tidy(r.text("comune")), phone = r.text("telefono"),
             ),
             Reading(time(r), index(r), counts, r.text("aperto") != "false", notices(r)),
@@ -122,6 +134,8 @@ object Lombardia : Region {
     } catch (e: JSONException) {
         Read.unexpected("not JSON")
     }
+
+    private fun position(r: JSONObject, axis: String, room: String = r.text("id")) = if (room in MISPLACED) null else r.text(axis).toDoubleOrNull()
 
     private fun index(r: JSONObject) = r.int("indAff")?.let { Crowding(it.coerceAtLeast(0), it.toString()) }
 

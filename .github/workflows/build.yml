@@ -95,7 +95,7 @@ jobs:
       - name: Unit tests and APKs
         env:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
-          # Optional: Lombardy's live data (docs/REGIONS.md). Without it that region has none.
+          # Optional: Lombardy's own index (docs/REGIONS.md). Without it there's only how many people there are.
           LOMBARDY_CLIENT: ${{ secrets.LOMBARDY_CLIENT }}
         run: ./gradlew --no-daemon testDebugUnitTest assembleDebug assembleRelease lintDebug -ProbolectricRepoUrl=https://maven-central.storage-download.googleapis.com/maven2
       - name: Remove the release key

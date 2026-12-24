@@ -97,6 +97,16 @@ class ListingTest {
         assertNull(list[3].suggestion)
     }
 
+    /** An estimate is too rough to make much of a small difference from a published index. */
+    @Test
+    fun suggestsAcrossMeasures() {
+        fun suggested(load: Int) = Listing.arrange(listOf(
+            entry("index", 1.0, 200), entry("estimate", 3.0, null).copy(reading = Reading(now, Crowding(load, null))),
+        ), Sort.CLOSEST, 20, now)[0].suggestion?.key
+        assertNull(suggested(130))
+        assertEquals("estimate", suggested(110))
+    }
+
     @Test
     fun suggestsLikeForLike() {
         val eyes = setOf(Kind.EYE)
@@ -119,6 +129,15 @@ class ListingTest {
         assertEquals(Balance(20).cost(Balance.Option(5.0, Crowding(400, ""), general)), 25.0, 0.001)
     }
 
+    /** Milan, Crema, and the mountains */
+    @Test
+    fun worthDependsOnDensity() {
+        assertEquals(5, Balance.worth(listOf(3000.0, 1300.0, 1600.0)))
+        assertEquals(18, Balance.worth(listOf(500.0, 17_600.0, 16_000.0, 30_000.0)))
+        assertEquals(20, Balance.worth(listOf(1000.0, 34_000.0, 60_000.0)))
+        assertEquals(20, Balance.worth(listOf(1000.0)))
+    }
+
     /** As many as are of use, wherever one is: a city's within 10 km, the country's nearest ones, never an endless list. */
     @Test
     fun nearbyDependsOnDensity() {
@@ -131,6 +150,10 @@ class ListingTest {
         assertEquals(1, shown(300.0))
         assertEquals(0, shown())
         assertEquals(Listing.MOST, shown(*DoubleArray(80) { 0.1 * it }))
+        // Further ones only when asked for
+        val sparse = List(40) { entry("$it", 5.0 * it, null) }
+        assertEquals(18, Listing.nearby(sparse, 1).size)
+        assertEquals(40, Listing.nearby(sparse, 9).size)
         // Specialised ones that weren't asked for don't make up the number
         val mixed = List(10) { entry("e$it", 11.0 + it, null, eyes).copy(minor = true) } + entry("g1", 12.0, null) + entry("g2", 25.0, null) + entry("g3", 40.0, null)
         assertTrue(Listing.nearby(mixed).any { it.key == "g3" })
@@ -141,6 +164,9 @@ class ListingTest {
         fun reading(minutes: Long) = Reading(null, received = now.minusSeconds(minutes * 60))
         assertEquals(listOf(false, true, true), listOf(80L, 100L, 200L).map { reading(it).aged(now) })
         assertEquals(listOf(false, false, true), listOf(80L, 100L, 200L).map { reading(it).stale(now) })
+        // Sooner for the services that update every few minutes
+        assertTrue(reading(50).copy(aging = 45).aged(now))
+        assertTrue(reading(100).copy(aging = 45).stale(now))
         // What the service says goes before when it was received
         assertTrue(Reading(now.minusSeconds(5 * 3600), received = now).stale(now))
         assertFalse(Reading(null).stale(now))

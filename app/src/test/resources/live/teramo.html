@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="./static/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="icon" href="./static/img/asl_teramo_f.png" type="image/png" sizes="50x50">
+    <style>
+        body {
+            background-color: #fff;
+            color: #000;
+        }
+        .logo {
+            max-width: 11%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            float: none;
+            margin: auto;
+        }
+        .separator {
+            border-bottom: 1px solid #D3D3D3;
+            margin-top: 10px;
+            margin-bottom: 10px;
+           }
+    </style>
+</head>
+<body>
+           <table class="table table-bordered table-striped table-hover d-none d-sm-table">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PRESIDIO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" class="text-center" >TERAMO</th>
+                          <td class="text-center">0</td>
+                         <td class="text-center">5</td>
+                         <td class="text-center">9</td>
+                         <td class="text-center">3</td>
+                         <td class="text-center">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">GIULIANOVA</th>
+                          <td class="text-center">0</td>
+                         <td class="text-center">4</td>
+                         <td class="text-center">2</td>
+                         <td class="text-center">1</td>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">ATRI</th>
+                          <td class="text-center">0</td>
+                          <td class="text-center">0</td>
+                         <td class="text-center">2</td>
+                         <td class="text-center">1</td>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">SANT'OMERO</th>
+                          <td class="text-center">0</td>
+                          <td class="text-center">0</td>
+                         <td class="text-center">2</td>
+                         <td class="text-center">4</td>
+                         <td class="text-center">2</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <div class="col-md-12 d-none d-sm-table">
+					<div class="text-center">
+						<i class="fa fa-stethoscope fa-2x mr-3"></i><span class="h3">  Situazione Pazienti in Visita al Pronto Soccorso</span>
+					</div>
+           </div>
+           <br>
+           <table class="table table-bordered table-striped table-hover d-none d-sm-table">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PRESIDIO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="row" class="text-center" >TERAMO</th>
+                         <td class="text-center">1</td>
+                         <td class="text-center">12</td>
+                         <td class="text-center">9</td>
+                         <td class="text-center">2</td>
+                         <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">GIULIANOVA</th>
+                          <td class="text-center">0</td>
+                         <td class="text-center">5</td>
+                         <td class="text-center">7</td>
+                         <td class="text-center">3</td>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">ATRI</th>
+                          <td class="text-center">0</td>
+                         <td class="text-center">4</td>
+                         <td class="text-center">2</td>
+                         <td class="text-center">3</td>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="row" class="text-center">SANT'OMERO</th>
+                          <td class="text-center">0</td>
+                         <td class="text-center">1</td>
+                         <td class="text-center">4</td>
+                         <td class="text-center">4</td>
+                         <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">TERAMO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">5</td>
+                    </tr>
+                    <tr>
+                       <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">9</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">3</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                         <td class="text-center">1</td>
+                   </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">GIULIANOVA</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                    <tr>
+                       <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">ATRI</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">SANT'OMERO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                         <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <div class="col-md-12 d-sm-none">
+					<div class="text-center">
+						<i class="fa fa-stethoscope fa-2x mr-3"></i><span class="h3">  Situazione Pazienti in Visita al Pronto Soccorso</span>
+					</div>
+           </div>
+           <br>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">TERAMO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                         <td class="text-center">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">12</td>
+                    </tr>
+                    <tr>
+                       <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">9</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                         <td class="text-center">0</td>
+                   </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">GIULIANOVA</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">5</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">7</td>
+                    </tr>
+                    <tr>
+                       <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">3</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">ATRI</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">2</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">3</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+           <table class="table table-bordered table-striped table-hover d-sm-none">
+                <thead class="bg-light">
+                    <tr class="table-secondary">
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">SANT'OMERO</span></h5></th>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-secondary">PAZIENTI</span></h5></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                         <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-danger">EMERGENZA</span></h5></th>
+                          <td class="text-center">0</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-warning ">URGENZA INDIFFERIBILE</span></h5></th>
+                         <td class="text-center">1</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-primary">URGENZA DIFFERIBILE</span></h5></th>
+                         <td class="text-center">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-success">URGENZA MINORE</span></h5></th>
+                         <td class="text-center">4</td>
+                    </tr>
+                    <tr>
+                        <th scope="col" class="text-center"> <h5><span class="badge rounded-pill bg-light text-dark">NON URGENZA</span></h5></th>
+                         <td class="text-center">0</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr >
+                        <td colspan="7" class="text-xs text-center bg-light "> 23/12/2026 19:59:44 </td>
+                    </tr>
+                </tfoot>
+            </table>
+     <script src="./static/js/bootstrap.bundle.min.js"></script>
+     <script>
+       setInterval(function() {
+       location.reload();
+      }, 30000);
+     </script>
+</body>
+</html>

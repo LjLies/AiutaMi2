@@ -7,6 +7,7 @@ import android.app.Application
 import android.location.Location
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import io.github.ljlies.aiutami.er.Balance
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Facility
@@ -41,7 +42,12 @@ data class ListState(
     val location: Location? = null,
     val sort: Sort = Sort.CLOSEST,
     val filter: Filter = Filter(),
+    /** In kilometres, whether chosen or worked out */
     val worth: Int = 10,
+    /** As in the settings, where it may be [Balance.AUTOMATIC] */
+    val worthChoice: Int = Balance.AUTOMATIC,
+    /** Whether there are more, beyond the ones nearby */
+    val further: Boolean = false,
     /** null when not searching */
     val query: String? = null,
     val expanded: Set<String> = emptySet(),
@@ -57,7 +63,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** What the user has chosen; [now] only changes to have the list worked out again. */
     private data class Choice(
         val sort: Sort, val filter: Filter, val worth: Int, val bookmarks: List<Facility>, val saved: Boolean = false, val query: String? = null,
-        val expanded: Set<String> = emptySet(), val now: Long = 0,
+        val expanded: Set<String> = emptySet(), val further: Int = 0, val now: Long = 0,
     )
 
     private val choice = MutableStateFlow(Choice(settings.sort, settings.filter, settings.worth, settings.bookmarks))
@@ -114,15 +120,29 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 region?.publisher, region?.website, minor, f.key in savedKeys,
             )
         }
+        val shown = if (here == null) emptyList() else facilities.filter { it.placed && c.filter.shows(it) }
+        // Whatever the filter, or it would change with it
+        val worth = when {
+            c.worth != Balance.AUTOMATIC -> c.worth
+            here == null -> 10
+            else -> Balance.worth(facilities.filter { it.placed && it.general }.map { Geo.distance(here.latitude, here.longitude, it.lat!!, it.lon!!) })
+        }
         val listed = when {
             c.query != null -> if (c.query.isBlank()) emptyList() else
                 Listing.closest(facilities.filter { Listing.matches(it, c.query) }.map { entry(it, false) }).take(Listing.MOST)
-            c.saved -> saved.sortedBy { it.name }.map { entry(it, false) }.let { if (here == null) it else Listing.arrange(it, c.sort, c.worth) }
+            c.saved -> saved.sortedBy { it.name }.map { entry(it, false) }.let { if (here == null) it else Listing.arrange(it, c.sort, worth) }
             here == null -> emptyList()
-            else -> Listing.arrange(Listing.nearby(facilities.filter { it.placed && c.filter.shows(it) }.map { entry(it, c.filter.minor(it)) }), c.sort, c.worth)
+            else -> {
+                val near = Listing.nearby(shown.map { entry(it, c.filter.minor(it)) }, c.further)
+                val radius = near.maxOfOrNull { it.metres!! } ?: 0.0
+                // The bookmarked ones that the filter leaves out may have been left out by mistake
+                val others = Listing.closest(saved.filter { !c.filter.shows(it) }.map { entry(it, true) }.filter { it.metres != null && it.metres <= radius })
+                Listing.arrange(near, c.sort, worth) + others
+            }
         }
         val silent = listed.filter { it.service == Service.FAILED }.mapNotNull { it.publisher }.distinct()
-        return ListState(listed, c.saved, silent, here, c.sort, c.filter, c.worth, c.query, c.expanded, refreshing, true)
+        val further = !c.saved && c.query == null && listed.count { c.filter.shows(it.facility) } < shown.size
+        return ListState(listed, c.saved, silent, here, c.sort, c.filter, worth, c.worth, further, c.query, c.expanded, refreshing, true)
     }
 
     /** While the app is on screen: follows the position, if allowed, and keeps the live data fresh. */
@@ -191,7 +211,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setSort(sort: Sort) { settings.sort = sort; choice.update { it.copy(sort = sort) } }
-    fun setFilter(filter: Filter) { settings.filter = filter; choice.update { it.copy(filter = filter) } }
+    fun setFilter(filter: Filter) { settings.filter = filter; choice.update { it.copy(filter = filter, further = 0) } }
+    /** Shows further ones, or only the nearby ones again. */
+    fun setFurther(more: Boolean) = choice.update { it.copy(further = if (more) it.further + 1 else 0) }
     fun setSaved(saved: Boolean) = choice.update { it.copy(saved = saved) }
     fun setWorth(km: Int) { settings.worth = km; choice.update { it.copy(worth = km) } }
     fun search(query: String?) {

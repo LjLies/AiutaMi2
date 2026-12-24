@@ -18,13 +18,16 @@ import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
@@ -33,10 +36,11 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.WebHttp
+import io.github.ljlies.aiutami.regions.Backup
+import io.github.ljlies.aiutami.regions.Lombardia
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -59,8 +63,8 @@ class AppTest {
 
     @Before
     fun setUp() {
-        // Without its credentials the build leaves Lombardy's service out
-        assumeTrue(BuildConfig.LOMBARDY_CLIENT.isNotEmpty())
+        Lombardia.client = "test"
+        Backup.reset()
         WebHttp.current = io.github.ljlies.aiutami.er.Http { q ->
             when {
                 "token" in q.url -> """{"access_token":"t","expires_in":1611}"""
@@ -90,7 +94,12 @@ class AppTest {
      */
     private lateinit var kept: Application
 
+    private lateinit var back: () -> Unit
+    private lateinit var scenario: ActivityScenario<MainActivity>
+
     private fun run(test: () -> Unit) = ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+        this.scenario = scenario
+        back = { scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() } }
         scenario.onActivity { kept = ViewModelProvider(it)[AppViewModel::class.java].getApplication() }
         test()
     }
@@ -98,11 +107,16 @@ class AppTest {
     @After
     fun tearDown() {
         WebHttp.current = WebHttp
+        Lombardia.client = BuildConfig.LOMBARDY_CLIENT
         if (::kept.isInitialized) kept.getSharedPreferences("settings", Context.MODE_PRIVATE).edit().clear().commit()
     }
 
     /** The list is worked out in the background. */
     private fun waitFor(what: SemanticsMatcher) = compose.waitUntil(20_000) { compose.onAllNodes(what).fetchSemanticsNodes().isNotEmpty() }
+    /** The list keeps some cards that have scrolled away, and those may come last, so it goes by the position. */
+    private fun lowestSuggestion() = compose.onAllNodesWithText("Less crowded", substring = true).let { all ->
+        all[all.fetchSemanticsNodes().let { nodes -> nodes.indices.maxBy { nodes[it].boundsInRoot.top } }]
+    }
     private fun waitFor(text: String) = waitFor(hasText(text, substring = true))
 
     @Test
@@ -145,6 +159,25 @@ class AppTest {
         // And it's still there next time
         assertEquals(1, Settings(kept).bookmarks.size)
     }
+
+    /** Far from here, the service is asked all the same; and if it doesn't answer, the card says that, not that there's none. */
+    @Test
+    fun searchAsksFarServices() {
+        val others = WebHttp.current
+        WebHttp.current = io.github.ljlies.aiutami.er.Http { q -> if ("sardegnasalute" in q.url) recentSardinia() else others.send(q) }
+        run {
+            waitFor("157%")
+            compose.onNodeWithContentDescription("Search emergency rooms").performClick()
+            compose.onNode(hasSetTextAction()).performTextInput("annunziata sassari")
+            waitFor("30 waiting")
+            compose.onNode(hasSetTextAction()).performTextReplacement("cardarelli campobasso")
+            waitFor("No answer")
+            compose.onAllNodesWithText("No live data here").assertCountEquals(0)
+        }
+    }
+
+    private fun recentSardinia() = fixture("sardegna.html").replace(Regex("alle ore [\\d:]+ del [\\d/]+"),
+        LocalDateTime.now(ZoneId.of("Europe/Rome")).format(DateTimeFormatter.ofPattern("'alle ore' HH:mm:ss 'del' dd/MM/yyyy")))
 
     @Test
     fun emergencyNumbers() {
@@ -196,14 +229,57 @@ class AppTest {
             waitFor("157%")
             compose.onNodeWithText("Specialised").performClick()
             compose.waitUntil(20_000) { compose.onAllNodesWithText("Paediatric").fetchSemanticsNodes().isEmpty() }
-            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Search for others"))
+            compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("More distant"))
             val address = hasText(last.getString("indirizzo"), substring = true)
             compose.onAllNodes(address).assertCountEquals(0)
-            compose.onAllNodesWithText("Less crowded", substring = true).onLast().performClick()
+            lowestSuggestion().performClick()
             waitFor(address)
             compose.mainClock.advanceTimeBy(3_000)
             compose.onNode(address).assertIsDisplayed()
             compose.onAllNodesWithText(last.getString("nome").removeSuffix(" PS Generale")).onLast().assertIsDisplayed()
+            // Going back leads to the card that suggested it, and the app stays open
+            back()
+            compose.mainClock.advanceTimeBy(3_000)
+            lowestSuggestion().assertIsDisplayed()
+        }
+    }
+
+    /** Further ones only when asked for, and back to the start. */
+    @Test
+    fun moreDistantAndBack() {
+        run {
+            waitFor("157%")
+            val list = compose.onNode(hasScrollToIndexAction())
+            val end = hasText("These are the emergency rooms within 10 km.")
+            list.performScrollToNode(end)
+            list.performScrollToNode(hasText("More distant"))
+            compose.onNodeWithText("More distant").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodes(end).fetchSemanticsNodes().isEmpty() }
+            list.performScrollToNode(hasText("Nearby"))
+            compose.onNodeWithText("Nearby").performClick()
+            waitFor("Policlinico Milano")
+            compose.onNodeWithText("Policlinico Milano").assertIsDisplayed()
+            compose.onNodeWithText("Best balance").assertIsDisplayed()
+            list.performScrollToNode(end)
+        }
+    }
+
+    /** A bookmarked one doesn't disappear for a filter, and the list for another language stays where it was. */
+    @Test
+    fun bookmarkOutsideFilter() {
+        run {
+            waitFor("157%")
+            val list = compose.onNode(hasScrollToIndexAction())
+            compose.onAllNodesWithContentDescription("Add to bookmarks").onFirst().performClick()
+            waitFor(hasContentDescription("Remove from bookmarks"))
+            val name = Settings(kept).bookmarks.single().name
+            compose.onNodeWithText("General").performClick()
+            compose.waitUntil(20_000) { compose.onAllNodesWithText("157%").fetchSemanticsNodes().isEmpty() }
+            list.performScrollToNode(hasText(name))
+            compose.onNodeWithContentDescription("Remove from bookmarks").assertIsDisplayed()
+            scenario.recreate()
+            waitFor(hasText(name))
+            compose.onNodeWithText(name).assertIsDisplayed()
         }
     }
 
