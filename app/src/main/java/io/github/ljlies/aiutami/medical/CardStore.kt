@@ -34,8 +34,9 @@ class CardStore(private val context: Context) {
     val any get() = file.baseFile.exists()
 
     /** null if they're there, but can't be read */
-    @Synchronized
-    fun load(): List<HealthCard>? {
+    fun load(): List<HealthCard>? = synchronized(LOCK) { read() }
+
+    private fun read(): List<HealthCard>? {
         if (!any) return emptyList()
         return try {
             val all = file.readFully()
@@ -49,8 +50,9 @@ class CardStore(private val context: Context) {
     }
 
     /** Whether it could */
-    @Synchronized
-    fun save(cards: List<HealthCard>): Boolean {
+    fun save(cards: List<HealthCard>): Boolean = synchronized(LOCK) { write(cards) }
+
+    private fun write(cards: List<HealthCard>): Boolean {
         if (cards.isEmpty()) {
             file.delete()
             return true
@@ -76,6 +78,8 @@ class CardStore(private val context: Context) {
     }
 
     companion object {
+        /** For all the stores: reading with an [AtomicFile] while another one writes undoes the writing. */
+        private val LOCK = Any()
         private const val CIPHER = "AES/GCM/NoPadding"
         private const val ALIAS = "cards"
         private const val IV = 12

@@ -280,9 +280,13 @@ class CardTest {
         }
     }
 
-    /** One after the other, quicker than they're saved */
+    /** One after the other, quicker than they're saved, whatever the time that the keystore takes */
     @Test
-    fun twoAtOnce() {
+    fun twoAtOnce() = repeat(12) { round ->
+        CardStore.key = {
+            Thread.sleep(round * 3L)
+            SecretKeySpec(ByteArray(32) { 7 }, "AES")
+        }
         CardStore(app).save(listOf(anna.copy(expires = null), ugo.copy(expires = null)))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.scans {

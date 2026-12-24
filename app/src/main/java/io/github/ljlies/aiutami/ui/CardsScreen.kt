@@ -117,6 +117,8 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     fun load() {
         scope.launch {
             val all = withContext(Dispatchers.IO) { store.load() }
+            // Unlocked twice, for two cards: a late answer must not undo what has changed since
+            if (cards != null) return@launch
             unreadable = all == null
             cards = all
         }
