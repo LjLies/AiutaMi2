@@ -50,7 +50,7 @@ private fun patientName(p: Patient) = when (p) {
 }
 
 @Composable
-fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, arrival: ArrivalSettings? = null) {
+fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, arrival: ArrivalSettings? = null, onCards: (() -> Unit)? = null) {
     val context = LocalContext.current
     var dialog by remember { mutableStateOf<String?>(null) }
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
@@ -69,6 +69,7 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
                     context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none)
                 }
             }
+            onCards?.let { Row2(stringResource(R.string.cards), stringResource(R.string.settings_cards_desc), it) }
             Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
         }

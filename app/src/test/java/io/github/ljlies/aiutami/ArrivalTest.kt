@@ -26,6 +26,9 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardShown
+import io.github.ljlies.aiutami.medical.CardStore
+import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -44,6 +47,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
+import javax.crypto.spec.SecretKeySpec
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -301,6 +305,33 @@ class ArrivalTest {
         move(onTheWay, 1_500.0, 800, LocationManager.NETWORK_PROVIDER)
         assertFalse(following())
         service.destroy()
+    }
+
+    /** The owner's health card too, until one leaves or removes it */
+    @Test
+    fun healthCard() {
+        installMedicalInfo()
+        val key = CardStore.key
+        CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
+        try {
+            CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
+            val service = follow()
+            assertEquals("not on the way", CardShown.NONE, ArrivalService.card.value)
+            arrive()
+            for (i in 1..100) {
+                shadowOf(Looper.getMainLooper()).idle()
+                if (ArrivalService.card.value != CardShown.NONE) break
+                Thread.sleep(10)
+            }
+            assertEquals(CardShown.MINE, ArrivalService.card.value)
+            assertNotNull(shadowOf(notifications).getNotification(ArrivalService.CARD_ID))
+            ArrivalService.stop(app)
+            service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 2)
+            assertEquals(CardShown.NONE, ArrivalService.card.value)
+            assertNull(shadowOf(notifications).getNotification(ArrivalService.CARD_ID))
+        } finally {
+            CardStore.key = key
+        }
     }
 
     @Test

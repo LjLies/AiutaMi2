@@ -8,6 +8,7 @@
 <li>I pronto soccorso specialistici (pediatrici, ostetrici, oculistici e altri) si possono nascondere o scegliere per specialità.</li>
 <li>Una pagina dice chi chiamare in un'emergenza, e quando non lo è.</li>
 <li>Se il paziente sei tu, il telefono può mostrare i dati medici salvati in Android quando arrivi al pronto soccorso, anche se è bloccato, e annunciarli ad alta voce in italiano. Serve un telefono con la schermata delle informazioni di emergenza di Android.</li>
+<li>Può leggere le tessere sanitarie (TS-CNS) via NFC, senza PIN, e tenere nome, codice fiscale e numero per quando non hai la tessera con te. Non tutte le tessere si possono leggere senza contatto.</li>
 <li>Preferiti, e una ricerca in tutta Italia per ospedale o comune.</li>
 </ul>
 
@@ -17,6 +18,6 @@ L'elenco dei pronto soccorso funziona senza rete, con l'indirizzo della maggior 
 
 L'affollamento è un'indicazione approssimativa: le regioni lo misurano in modi diversi, e dove pubblicano solo il numero di persone l'app lo stima, e lo dice. Si viene visitati secondo l'urgenza, quindi non dice quanto aspetteresti. I dati vengono da siti e sistemi delle aziende sanitarie, non tutti pensati per altre app, quindi possono essere in ritardo o smettere di funzionare.
 
-La tua posizione resta sul telefono. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI). Per alcune zone, e quando un servizio non risponde, l'app chiede a prontosoccorsi.it, un sito indipendente che raccoglie i dati delle aziende sanitarie.
+La tua posizione resta sul telefono, e così le tessere sanitarie, cifrate: si vedono dopo averlo sbloccato oppure, la tua e solo se vuoi, all'arrivo al pronto soccorso. Ai servizi in tempo reale l'app chiede una regione o una provincia intera, e in Lombardia anche ogni pronto soccorso che vedi nell'elenco. I dati del Lazio arrivano dai server di Microsoft (Power BI). Per alcune zone, e quando un servizio non risponde, l'app chiede a prontosoccorsi.it, un sito indipendente che raccoglie i dati delle aziende sanitarie.
 
 AiutaMi non è affiliata a nessuna regione, azienda sanitaria o ospedale.

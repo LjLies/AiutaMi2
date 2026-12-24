@@ -55,6 +55,13 @@ Fill in the info beforehand and try it all from Settings. There you can also let
 locked phone, which needs Android's permission for full-screen notifications. All this only appears on phones
 that have Android's own emergency info screen.
 
+**Health cards**, in Settings, reads Italian health cards (TS-CNS) over NFC: hold one against the back of the
+phone, and its holder's name, codice fiscale, date of birth, card number and expiry date stay in the app for when the
+card isn't at hand. You can add the family doctor's name and phone number. The page asks for your fingerprint or
+the phone's PIN; once there's a card, it also opens from **112 Emergency**. If you say that a card is yours, a
+second notification shows it on arrival, together with the medical info, without unlocking the phone. Trying it
+out from Settings shows an invented card.
+
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
 apart they are where you are; the less crowded ones
@@ -136,6 +143,9 @@ number of nearly all of them, usually the hospital's switchboard.
   then, without GPS, whether you've left the hospital. AiutaMi can't read
   the info, or tell whether it's filled in. Whoever holds the phone can see it, as from the lock screen's
   emergency button.
+- **Health cards** are read without their PIN, which the app never asks for, and only if they can be read without
+  contact: older ones can't. They are kept encrypted on the phone, with a key in its secure hardware, and
+  aren't in backups, so on a new phone you scan them again. What the app shows isn't a valid health card.
 
 ## Building
 

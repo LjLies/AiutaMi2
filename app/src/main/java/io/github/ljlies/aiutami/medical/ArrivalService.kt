@@ -59,6 +59,9 @@ import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
+/** What the health card's screen may show without unlocking; an [EXAMPLE] when only trying out */
+enum class CardShown { NONE, MINE, EXAMPLE }
+
 /**
  * Follows the way to an emergency room, while another app navigates or the screen is off, and on
  * arrival shows the phone's medical information and says so aloud. Only the patient's own phone has
@@ -93,6 +96,7 @@ class ArrivalService : Service() {
                 following = null
                 _destination.value = null
                 _kept.value = false
+                hideCard()
                 ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
                 for (id in listOf(ARRIVED_ID, AGAIN_ID)) notifications.cancel(id)
                 endIfIdle()
@@ -232,14 +236,50 @@ class ArrivalService : Service() {
             opens = false
         }
         val since = SystemClock.elapsedRealtime()
-        screenOffs().collect {
-            // Until the system considers it off
-            delay(SCREEN_OFF_MS)
-            val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this)
-            opens = false
-            if (open) shown = AGAIN_ID
-            foreground(shown, arrivedNotification(trial, again = !open))
+        var card = false
+        try {
+            coroutineScope {
+                launch {
+                    card = withContext(Dispatchers.IO) { CardStore(this@ArrivalService).load() }?.any { it.mine } == true
+                    if (card) showCard(trial)
+                }
+                screenOffs().collect {
+                    // Until the system considers it off
+                    delay(SCREEN_OFF_MS)
+                    val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this@ArrivalService)
+                    opens = false
+                    if (open) shown = AGAIN_ID
+                    foreground(shown, arrivedNotification(trial, again = !open))
+                    if (card) showCard(trial)
+                }
+            }
+        } finally {
+            hideCard()
         }
+    }
+
+    /**
+     * A notification of its own: a button in the other one would ask to unlock the phone. It opens the
+     * app's screen for the card, which shows over the lock screen for as long as this lasts.
+     */
+    private fun showCard(trial: Boolean) {
+        _card.value = if (trial) CardShown.EXAMPLE else CardShown.MINE
+        try {
+            notifications.notify(CARD_ID, builder(ARRIVED)
+                .setContentTitle(words.getString(R.string.card_notification))
+                .setContentText(words.getString(R.string.card_notification_text))
+                .setContentIntent(PendingIntent.getActivity(this, 5, CardActivity.intent(this), PendingIntent.FLAG_IMMUTABLE))
+                .setSilent(true)
+                .setOngoing(true)
+                .build())
+        } catch (e: SecurityException) {
+            // Notifications aren't allowed
+        }
+    }
+
+    private fun hideCard() {
+        _card.value = CardShown.NONE
+        notifications.cancel(CARD_ID)
     }
 
     private fun screenOffs(): Flow<Unit> = callbackFlow {
@@ -319,6 +359,7 @@ class ArrivalService : Service() {
         scope.cancel()
         _destination.value = null
         _kept.value = false
+        hideCard()
         if (awake.isHeld) awake.release()
         super.onDestroy()
     }
@@ -327,6 +368,7 @@ class ArrivalService : Service() {
         const val FOLLOWING_ID = 1
         const val ARRIVED_ID = 2
         const val AGAIN_ID = 3
+        const val CARD_ID = 4
         private const val FOLLOWING = "following"
         private const val ARRIVED = "arrived"
         private const val FOLLOW = "follow"
@@ -361,6 +403,10 @@ class ArrivalService : Service() {
         private val _kept = MutableStateFlow(false)
         /** Whether one has arrived, and the notification is there to stay */
         val kept: StateFlow<Boolean> = _kept
+
+        private val _card = MutableStateFlow(CardShown.NONE)
+        /** Whether the owner's health card may be shown without unlocking */
+        val card: StateFlow<CardShown> = _card
 
         /**
          * The notification on arrival. Its button is only drawn, and a tap on it is one on the notification: Android asks to unlock the

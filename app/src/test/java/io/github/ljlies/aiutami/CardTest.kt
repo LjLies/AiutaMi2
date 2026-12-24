@@ -1,0 +1,222 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package io.github.ljlies.aiutami
+
+import android.app.Application
+import android.app.KeyguardManager
+import android.app.NotificationManager
+import android.content.Context
+import android.os.Looper
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.lifecycle.Lifecycle
+import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
+import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardActivity
+import io.github.ljlies.aiutami.medical.CardReader
+import io.github.ljlies.aiutami.medical.CardShown
+import io.github.ljlies.aiutami.medical.CardStore
+import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.replaced
+import io.github.ljlies.aiutami.medical.with
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import java.io.File
+import java.io.IOException
+import java.time.Duration
+import java.time.LocalDate
+import javax.crypto.SecretKey
+import javax.crypto.spec.SecretKeySpec
+
+/** Health cards of invented people */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "w411dp-h891dp-xhdpi")
+class CardTest {
+    @get:Rule
+    val compose = createEmptyComposeRule()
+    private val app: Application = ApplicationProvider.getApplicationContext()
+    private val file get() = File(app.noBackupFilesDir, "cards")
+    private lateinit var hardware: (Context) -> SecretKey
+
+    private val id = "6030123456789008"
+    private val anna = HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), mine = true)
+    private val ugo = HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "", LocalDate.of(2020, 1, 1))
+
+    @Before
+    fun softwareKey() {
+        hardware = CardStore.key
+        CardStore.key = { SecretKeySpec(ByteArray(32) { 7 }, "AES") }
+    }
+
+    @After
+    fun hardwareKey() { CardStore.key = hardware }
+
+    private fun personal(vararg fields: String) = fields.joinToString("") { "%02X".format(it.length) + it }
+        .let { "%06X".format(it.length + 6) + it }.toByteArray(Charsets.ISO_8859_1).copyOf(400)
+
+    private val data = personal("6030", "01022025", "01022031", "ROSSI", "ANNA", "01011980", "F", "", "RSSNNA80A41F205X", "", "F205", "", "", "F205", "VIA ROMA 1", "")
+
+    /** Answers like the cards that were tried: files are selected one step at a time from the root. */
+    private fun card(files: Map<Int, ByteArray>, lostAfter: Int = 100): (ByteArray) -> ByteArray {
+        var at = 0
+        var sent = 0
+        return { c ->
+            if (sent++ == lostAfter) throw IOException()
+            fun status(s: Int) = byteArrayOf((s shr 8).toByte(), s.toByte())
+            val p = (c[2].toInt() and 0xFF shl 8) or (c[3].toInt() and 0xFF)
+            when (c[1].toInt() and 0xFF) {
+                0xA4 -> {
+                    at = (c[5].toInt() and 0xFF shl 8) or (c[6].toInt() and 0xFF)
+                    status(if (at in files || at in listOf(0x3F00, 0x1000, 0x1100)) 0x9000 else 0x6A82)
+                }
+                0xB0 -> files.getValue(at).let { it.copyOfRange(p, minOf(it.size, p + (c[4].toInt() and 0xFF))) } + status(0x9000)
+                else -> throw AssertionError("Only reading: " + c.joinToString(" "))
+            }
+        }
+    }
+
+    @Test
+    fun reads() {
+        val files = mapOf(0x1003 to id.toByteArray(), 0x1102 to data)
+        assertEquals(anna.copy(mine = false), CardReader.read(card(files)))
+        // Long names, in more than one piece
+        val long = "MARIA ANTONIETTA".padEnd(86, 'A')
+        val more = personal("6030", "01022025", "01022031", "B".repeat(80), long, "01011980", "F", "", "RSSNNA80A41F205X", "", "", "", "", "", "", "")
+        assertEquals(long, CardReader.read(card(files + (0x1102 to more))).name)
+        assertThrows(IOException::class.java) { CardReader.read(card(files, lostAfter = 5)) }
+        assertThrows("a bank card", CardReader.NotAHealthCard::class.java) { CardReader.read(card(emptyMap())) }
+        assertThrows("blank", CardReader.NotAHealthCard::class.java) { CardReader.read(card(files + (0x1102 to ByteArray(400)))) }
+    }
+
+    @Test
+    fun printedNumber() {
+        val number = HealthCard.printedNumber(id)
+        assertEquals(20, number.length)
+        assertEquals("8038000" + id.substring(1, 13), number.dropLast(1))
+        // Luhn's sum, all the digits included
+        assertEquals(0, number.reversed().mapIndexed { i, c -> (c - '0').let { if (i % 2 == 1) (it * 2).let { d -> d / 10 + d % 10 } else it } }.sum() % 10)
+        for (other in listOf("6030123456789009", "5030123456789008", "", "603012345678900X")) assertEquals("", HealthCard.printedNumber(other))
+    }
+
+    @Test
+    fun kept() {
+        val store = CardStore(app)
+        assertEquals(emptyList<HealthCard>(), store.load())
+        val all = listOf(anna.copy(doctor = "Dott. Bianchi", doctorPhone = "02 1234"), ugo)
+        assertTrue(store.save(all))
+        assertEquals(all, CardStore(app).load())
+        val saved = String(file.readBytes(), Charsets.ISO_8859_1)
+        for (word in listOf("ROSSI", anna.taxCode, "Bianchi")) assertFalse(word in saved)
+        // With another key, as if the phone had lost it
+        CardStore.key = { SecretKeySpec(ByteArray(32) { 8 }, "AES") }
+        assertNull(store.load())
+        assertTrue(store.any)
+        store.save(emptyList())
+        assertFalse(store.any)
+    }
+
+    @Test
+    fun scannedAgain() {
+        val before = listOf(anna.copy(doctor = "Bianchi"), ugo)
+        val renewed = anna.copy(mine = false, expires = LocalDate.of(2037, 1, 1))
+        assertEquals(listOf(renewed.copy(mine = true, doctor = "Bianchi"), ugo), before.with(renewed))
+        assertEquals("only one owner", listOf(false, true), before.replaced(ugo, ugo.copy(mine = true)).map { it.mine })
+        assertEquals(listOf(false, true), listOf(anna).with(ugo.copy(mine = true)).map { it.mine })
+    }
+
+    private fun trial() = Robolectric.buildService(ArrivalService::class.java).create().also {
+        ArrivalService.tryOut(app)
+        it.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
+        for (i in 1..100) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (ArrivalService.card.value != CardShown.NONE) break
+            Thread.sleep(10)
+        }
+    }
+
+    private val notification get() = shadowOf(app.getSystemService(NotificationManager::class.java)).getNotification(ArrivalService.CARD_ID)
+
+    /** Trying out doesn't show the real card, as it asks for no unlocking. */
+    @Test
+    fun onTrial() {
+        CardStore(app).save(listOf(ugo, anna))
+        val service = trial()
+        assertEquals(CardShown.EXAMPLE, ArrivalService.card.value)
+        assertEquals(CardActivity::class.java.name, shadowOf(notification.contentIntent).savedIntent.component!!.className)
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { scenario ->
+            compose.waitUntil(5_000) { compose.onAllNodes(hasText(CardActivity.EXAMPLE.taxCode)).fetchSemanticsNodes().isNotEmpty() }
+            compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
+            // Once it's over, the screen closes too
+            service.destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+            assertNull(notification)
+            scenario.onActivity { assertTrue(it.isFinishing) }
+        }
+    }
+
+    @Test
+    fun nobodysCard() {
+        CardStore(app).save(listOf(ugo))
+        val service = trial()
+        assertEquals(CardShown.NONE, ArrivalService.card.value)
+        assertNull(notification)
+        service.destroy()
+    }
+
+    /** Nothing opens it elsewhere. */
+    @Test
+    fun notAtTheHospital() {
+        CardStore(app).save(listOf(anna))
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { assertEquals(Lifecycle.State.DESTROYED, it.state) }
+    }
+
+    private fun openCards() {
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("112 Emergency", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("112 Emergency").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Health cards")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Health cards").performClick()
+    }
+
+    @Test
+    fun lockedInTheApp() {
+        CardStore(app).save(listOf(anna))
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setIsDeviceSecure(true)
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setIsKeyguardSecure(true)
+        ActivityScenario.launch(MainActivity::class.java).use {
+            openCards()
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("Unlock")).fetchSemanticsNodes().isNotEmpty() }
+            assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
+            assertNotNull("asked at once", shadowOf(app).nextStartedActivity)
+        }
+    }
+
+    @Test
+    fun shownInTheApp() {
+        CardStore(app).save(listOf(anna))
+        ActivityScenario.launch(MainActivity::class.java).use {
+            openCards()
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText(anna.taxCode)).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText(anna.number).assertIsDisplayed()
+        }
+    }
+}
