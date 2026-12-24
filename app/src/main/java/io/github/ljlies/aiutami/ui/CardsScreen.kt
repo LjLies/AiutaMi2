@@ -13,6 +13,7 @@ import android.os.Build
 import android.os.CancellationSignal
 import android.provider.Settings
 import android.view.WindowManager
+import android.widget.Toast
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -85,6 +87,8 @@ import io.github.ljlies.aiutami.medical.replaced
 import io.github.ljlies.aiutami.medical.with
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -95,6 +99,7 @@ private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 @Composable
 fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     /** null while locked */
     var cards by remember { mutableStateOf(if (store.any) null else emptyList<HealthCard>()) }
@@ -102,7 +107,10 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     var failed by remember { mutableStateOf(false) }
     var asking by remember { mutableStateOf(false) }
     val scan by scans.state.collectAsStateWithLifecycle()
-    val read by scans.card.collectAsStateWithLifecycle()
+    val waiting by scans.cards.collectAsStateWithLifecycle()
+    val read = waiting.firstOrNull()
+    val count by scans.count.collectAsStateWithLifecycle()
+    val saving = remember { Mutex() }
     val on by scans.on.collectAsStateWithLifecycle()
 
     Secret()
@@ -114,9 +122,12 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
         }
     }
     fun save(all: List<HealthCard>) {
+        // Shown at once, as another change can come before it's saved
+        val before = cards
+        cards = all
         scope.launch {
-            failed = !withContext(Dispatchers.IO) { store.save(all) }
-            if (!failed) cards = all
+            saving.withLock { failed = !withContext(Dispatchers.IO) { store.save(all) } }
+            if (failed && cards != null) cards = before
         }
     }
     val unlock = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == Activity.RESULT_OK) load() }
@@ -146,11 +157,13 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
         }
     }
     // Not while reading: touching the phone could move the card. If that fails, it's for another try first.
-    LaunchedEffect(read, scan) { if (cards == null && !unreadable && scan == Scan.WAITING) unlock() }
+    LaunchedEffect(count, scan) { if (cards == null && !unreadable && scan == Scan.WAITING) unlock() }
     fun keep(card: HealthCard) {
         val all = cards ?: return
-        scans.clear()
+        read?.let(scans::done)
         save(all.with(card))
+        // It may be there already, or out of sight
+        Toast.makeText(context, resources.getString(R.string.card_kept, card.name + " " + card.surname), Toast.LENGTH_SHORT).show()
     }
     val known = read?.let { card -> cards.orEmpty().any { it.taxCode == card.taxCode } } == true
     LaunchedEffect(read, cards != null) { read?.let { if (!arrival || known) keep(it) } }
@@ -174,7 +187,7 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     )
     read?.takeIf { cards != null && arrival && !known }?.let { card ->
         AlertDialog(
-            onDismissRequest = scans::clear,
+            onDismissRequest = { scans.done(card) },
             title = { Text(stringResource(R.string.card_whose, card.name + " " + card.surname)) },
             text = { Text(stringResource(R.string.card_whose_text)) },
             confirmButton = { Button(onClick = { keep(card.copy(mine = true)) }) { Text(stringResource(R.string.patient_yes)) } },
