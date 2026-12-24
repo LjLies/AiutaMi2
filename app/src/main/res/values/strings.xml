@@ -159,7 +159,7 @@
     <string name="settings_locked_on">Allowed: the info opens by itself. Without this permission, a notification shows and a tap on it opens the info, also without unlocking.</string>
     <string name="cards">Health cards</string>
     <string name="settings_cards_desc">Scan the family\'s cards beforehand, to have the codice fiscale and card number at hand</string>
-    <string name="cards_intro">Hold an Italian health card against the phone once, and the name, codice fiscale and card number stay here for when the card isn\'t at hand. It works with cards that can be read without contact (NFC). The PIN isn\'t needed.</string>
+    <string name="cards_intro">The name, codice fiscale and card number then stay here, for when the card isn\'t at hand. It works with Italian health cards that can be read without contact (NFC). The PIN isn\'t needed.</string>
     <string name="cards_privacy">Kept encrypted on this phone only, and not in backups. This isn\'t a valid health card: keep carrying the real one.</string>
     <string name="cards_unlock">Unlock</string>
     <string name="cards_unlock_title">Show the health cards</string>
