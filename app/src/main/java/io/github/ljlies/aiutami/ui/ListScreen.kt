@@ -91,6 +91,7 @@ import io.github.ljlies.aiutami.er.Entry
 import io.github.ljlies.aiutami.er.Filter
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Sort
+import io.github.ljlies.aiutami.medical.ArrivalService
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -111,6 +112,9 @@ class ListActions(
     val onRefresh: () -> Unit = {},
     /** Show further ones, or only the nearby ones again */
     val onFurther: (Boolean) -> Unit = {},
+    val onNavigate: (Entry) -> Unit = {},
+    /** No longer show the medical information on arrival */
+    val onNoArrival: () -> Unit = {},
 )
 
 private const val UNFOLDING_MS = 450L
@@ -181,6 +185,10 @@ fun ListScreen(
             Modifier.padding(start = padding.calculateStartPadding(direction), top = padding.calculateTopPadding(), end = padding.calculateEndPadding(direction))
                 .fillMaxSize().nestedScroll(behavior.nestedScrollConnection),
         ) {
+            val medical = if (state.arrived) R.string.arrived_kept else if (state.destination == ArrivalService.ANYWHERE) R.string.arrival_any else null
+            if (medical != null) Box(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+                MedicalInfoStrip(stringResource(medical), stringResource(if (state.arrived) R.string.arrived_remove else R.string.cancel), actions.onNoArrival)
+            }
             if (!searching) Collapsing(controls) { Controls(state, actions) }
             PullToRefreshBox(state.refreshing, actions.onRefresh, Modifier.weight(1f).fillMaxWidth()) {
                 val ready = isReady(state, hasPermission)
@@ -217,6 +225,7 @@ fun ListScreen(
                         FacilityCard(
                             e, heading, e.key in state.expanded,
                             onToggle = { actions.onToggle(e.key) }, onBookmark = { actions.onBookmark(e) },
+                            onNavigate = { actions.onNavigate(e) }, arrival = e.key == state.destination, onNoArrival = actions.onNoArrival,
                             onSuggestion = { key ->
                                 place(key)?.let { item ->
                                     cameFrom = e.key

@@ -3,6 +3,7 @@
 
 package io.github.ljlies.aiutami.ui
 
+import android.os.Build
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -28,19 +29,46 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import io.github.ljlies.aiutami.Patient
 import io.github.ljlies.aiutami.R
 import io.github.ljlies.aiutami.er.Balance
+import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.MedicalInfo
+
+/** Only on phones whose medical information can be shown */
+class ArrivalSettings(val patient: Patient, val onTry: () -> Unit, val onPatient: (Patient) -> Unit)
+
+private fun patientName(p: Patient) = when (p) {
+    Patient.ASK -> R.string.patient_ask
+    Patient.ALWAYS -> R.string.patient_always
+    Patient.NEVER -> R.string.patient_never
+}
 
 @Composable
-fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit) {
+fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbout: () -> Unit, arrival: ArrivalSettings? = null) {
+    val context = LocalContext.current
     var dialog by remember { mutableStateOf<String?>(null) }
     val language = AppCompatDelegate.getApplicationLocales().toLanguageTags().take(2)
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings), onBack) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp)) {
             Row2(stringResource(R.string.settings_worth), worthText(worth) + "\n" + stringResource(R.string.settings_worth_desc)) { dialog = "worth" }
+            arrival?.let {
+                Row2(stringResource(R.string.settings_patient), stringResource(patientName(it.patient)) + "\n" + stringResource(R.string.settings_patient_desc)) { dialog = "patient" }
+                remember { MedicalInfo.editor(context) }?.let { editor ->
+                    Row2(stringResource(R.string.settings_fill), stringResource(R.string.settings_fill_desc)) { context.open(editor, R.string.settings_locked_none) }
+                }
+                Row2(stringResource(R.string.settings_arrival), stringResource(R.string.settings_arrival_desc), it.onTry)
+                if (Build.VERSION.SDK_INT >= 34) Row2(
+                    stringResource(R.string.settings_locked), stringResource(if (opensWhenLocked()) R.string.settings_locked_on else R.string.settings_locked_desc),
+                ) {
+                    context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none)
+                }
+            }
             Row2(stringResource(R.string.settings_language), languageName(language)) { dialog = "language" }
             Row2(stringResource(R.string.about_title), stringResource(R.string.settings_about_desc), onAbout)
         }
@@ -50,11 +78,27 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
             onWorth(it)
             dialog = null
         }
+        "patient" -> ChoiceDialog(stringResource(R.string.settings_patient), Patient.entries, arrival!!.patient, { stringResource(patientName(it)) }) {
+            arrival.onPatient(it)
+            dialog = null
+        }
         "language" -> ChoiceDialog(stringResource(R.string.settings_language), listOf("", "en", "it"), language, { languageName(it) }) {
             dialog = null
             AppCompatDelegate.setApplicationLocales(if (it.isEmpty()) LocaleListCompat.getEmptyLocaleList() else LocaleListCompat.forLanguageTags(it))
         }
     }
+}
+
+/** Looked at again on coming back from the system's settings */
+@Composable
+private fun opensWhenLocked(): Boolean {
+    val context = LocalContext.current
+    var opens by remember { mutableStateOf(ArrivalService.opensWhenLocked(context)) }
+    LifecycleResumeEffect(Unit) {
+        opens = ArrivalService.opensWhenLocked(context)
+        onPauseOrDispose {}
+    }
+    return opens
 }
 
 @Composable

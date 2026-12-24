@@ -12,6 +12,9 @@ import io.github.ljlies.aiutami.er.Filter
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Sort
 
+/** Whether this phone is the patient's, on setting off to an emergency room */
+enum class Patient { ASK, ALWAYS, NEVER }
+
 class Settings(context: Context) {
     private val prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
@@ -34,6 +37,10 @@ class Settings(context: Context) {
     var worth: Int
         get() = prefs.getInt("worth_km", Balance.AUTOMATIC)
         set(v) = prefs.edit { putInt("worth_km", v) }
+
+    var patient: Patient
+        get() = Patient.entries.find { it.name == prefs.getString("patient", null) } ?: Patient.ASK
+        set(v) = prefs.edit { putString("patient", v.name) }
 
     /**
      * Kept whole, in the catalogue's format: a later version may know the same place under another

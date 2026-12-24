@@ -5,8 +5,12 @@ package io.github.ljlies.aiutami
 
 import android.Manifest
 import android.app.Application
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
 import android.location.Location
 import android.location.LocationManager
 import androidx.compose.ui.test.SemanticsMatcher
@@ -36,11 +40,14 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Geo
 import io.github.ljlies.aiutami.er.WebHttp
+import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.MedicalInfo
 import io.github.ljlies.aiutami.regions.Backup
 import io.github.ljlies.aiutami.regions.Lombardia
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -190,6 +197,53 @@ class AppTest {
             // It only fills in the number: calling is up to the person
             assertEquals(Intent.ACTION_DIAL, intent.action)
             assertEquals("tel:112", intent.dataString)
+        }
+    }
+
+    @Test
+    fun medicalInfoOnArrival() {
+        val name = ComponentName("com.android.emergency", "com.android.emergency.view.ViewInfoActivity")
+        shadowOf(app.packageManager).addOrUpdateActivity(ActivityInfo().apply {
+            packageName = name.packageName
+            this.name = name.className
+            exported = true
+            applicationInfo = ApplicationInfo().apply { packageName = name.packageName; flags = ApplicationInfo.FLAG_SYSTEM }
+        })
+        shadowOf(app.packageManager).addIntentFilterForActivity(name, IntentFilter(MedicalInfo.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) })
+        shadowOf(app).grantPermissions(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.POST_NOTIFICATIONS)
+        run {
+            waitFor("157%")
+            compose.onNodeWithText("Policlinico Milano").performClick()
+            val go = compose.onNodeWithContentDescription("Navigate to Policlinico Milano")
+            go.performClick()
+            compose.onNodeWithText("No").performClick()
+            assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
+            assertNull(shadowOf(app).nextStartedService)
+
+            go.performClick()
+            compose.onNodeWithText("Yes, it's me").performClick()
+            compose.waitForIdle()
+            assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
+            assertEquals(Intent.ACTION_VIEW, shadowOf(app).nextStartedActivity.action)
+
+            // An ambulance may go anywhere
+            compose.onNodeWithText("112 Emergency").performClick()
+            waitFor("Call 112")
+            compose.onNodeWithText("Call 112").performClick()
+            assertEquals(Intent.ACTION_DIAL, shadowOf(app).nextStartedActivity.action)
+            assertNull(shadowOf(app).nextStartedService)
+            compose.onNodeWithText("Yes, it's me").performClick()
+            compose.waitForIdle()
+            assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
+            assertNull(shadowOf(app).nextStartedActivity)
+            back()
+            waitFor(hasContentDescription("Settings"))
+
+            compose.onNodeWithContentDescription("Settings").performClick()
+            waitFor("Try the medical info on arrival")
+            compose.onNodeWithText("Try the medical info on arrival").performClick()
+            compose.waitForIdle()
+            assertEquals(ArrivalService::class.java.name, shadowOf(app).nextStartedService.component!!.className)
         }
     }
 

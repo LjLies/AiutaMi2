@@ -34,6 +34,7 @@ import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.MedicalInformation
 import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.outlined.WarningAmber
 import androidx.compose.material3.Card
@@ -93,6 +94,10 @@ fun FacilityCard(
     modifier: Modifier = Modifier,
     /** For a moment, to show that this is the one */
     highlighted: Boolean = false,
+    onNavigate: () -> Unit = {},
+    /** Whether the medical information will be shown on arrival here */
+    arrival: Boolean = false,
+    onNoArrival: () -> Unit = {},
     now: Instant = Instant.now(),
 ) {
     val colors = MaterialTheme.colorScheme
@@ -125,7 +130,7 @@ fun FacilityCard(
                         tint = if (e.bookmarked) colors.tertiary else colors.outline,
                     )
                 }
-                Arrow(e, heading, quiet)
+                Arrow(e, heading, quiet, onNavigate)
             }
             Column(Modifier.padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 if (!quiet) e.reading?.crowding?.let { Meter(it, e.reading.aged(now)) }
@@ -137,19 +142,18 @@ fun FacilityCard(
                 if (!quiet) e.reading?.notices?.takeIf { !expanded }?.firstOrNull()?.let { Notice(it, maxLines = 1) }
             }
             if (!quiet) e.suggestion?.let { SuggestionRow(it) { onSuggestion(it.key) } }
-            AnimatedVisibility(expanded) { Details(e, now) }
+            AnimatedVisibility(expanded) { Details(e, onNavigate, arrival, onNoArrival, now) }
         }
     }
 }
 
 /** Points at the place, turning with the phone, and opens a navigation app to go there. */
 @Composable
-private fun Arrow(e: Entry, heading: Float?, quiet: Boolean) {
-    val context = LocalContext.current
+private fun Arrow(e: Entry, heading: Float?, quiet: Boolean, onNavigate: () -> Unit) {
     val container = if (quiet) Color.Transparent else MaterialTheme.colorScheme.primaryContainer
     val content = if (quiet) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onPrimaryContainer
     FilledTonalIconButton(
-        onClick = { context.navigateTo(e.facility) }, modifier = Modifier.size(48.dp),
+        onClick = onNavigate, modifier = Modifier.size(48.dp),
         colors = IconButtonDefaults.filledTonalIconButtonColors(container, content),
     ) {
         val description = stringResource(R.string.navigate_to, e.facility.name)
@@ -174,7 +178,7 @@ private fun where(e: Entry): String {
     return (listOf(e.metres?.let(::distanceText), town) + kinds).filterNotNull().joinToString(" · ")
 }
 
-private fun distanceText(metres: Double) = if (metres < 995) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000)
+internal fun distanceText(metres: Double) = if (metres < 995) "${(metres / 10).roundToInt() * 10} m" else "%.1f km".format(metres / 1000)
 
 /**
  * The level in words and how many people are waiting, the same whether the card is open or not; or
@@ -301,7 +305,7 @@ private fun Notice(text: String, maxLines: Int = Int.MAX_VALUE) {
 }
 
 @Composable
-private fun Details(e: Entry, now: Instant) {
+private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArrival: () -> Unit, now: Instant) {
     val context = LocalContext.current
     val r = e.reading
     val small = MaterialTheme.typography.bodySmall
@@ -322,7 +326,7 @@ private fun Details(e: Entry, now: Instant) {
         val f = e.facility
         val address = listOf(f.address, f.municipality).filter { it.isNotEmpty() }.joinToString(", ") + if (f.province.length == 2) " (${f.province})" else ""
         if (address.isNotBlank()) Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.navigate_to, f.name)) { context.navigateTo(f) }
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(onClickLabel = stringResource(R.string.navigate_to, f.name)) { onNavigate() }
                 .padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -330,6 +334,7 @@ private fun Details(e: Entry, now: Instant) {
             Spacer(Modifier.width(10.dp))
             Text(address, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
         }
+        if (arrival) MedicalInfoStrip(stringResource(R.string.arrival_on), stringResource(R.string.cancel), onNoArrival)
         Text(source(e, r, now), style = small, color = dim)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (f.phone.isNotEmpty()) FilledTonalButton(onClick = { context.dial(f.phone.substringBefore(';')) }) {
@@ -340,6 +345,19 @@ private fun Details(e: Entry, now: Instant) {
             e.website?.let { url -> TextButton(onClick = { context.browse(url) }) { Text(stringResource(R.string.open_website)) } }
         }
     }
+}
+
+/** What this phone does, or will do on arrival, and how to call it off. */
+@Composable
+internal fun MedicalInfoStrip(text: String, cancel: String, onCancel: () -> Unit) = Row(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    val colour = MaterialTheme.colorScheme.onSecondaryContainer
+    Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
+    Spacer(Modifier.width(10.dp))
+    Text(text, Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
+    TextButton(onClick = onCancel) { Text(cancel) }
 }
 
 @Composable

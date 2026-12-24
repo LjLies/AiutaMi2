@@ -36,8 +36,8 @@ android {
         applicationId = "io.github.ljlies.aiutami2"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "0.3.0-beta5"
+        versionCode = 12
+        versionName = "0.3.0-beta9"
         buildConfigField("String", "LOMBARDY_CLIENT", "\"$lombardyClient\"")
         buildConfigField("String", "SOURCE_URL", "\"https://github.com/LjLies/AiutaMi2\"")
     }

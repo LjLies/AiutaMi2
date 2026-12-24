@@ -33,7 +33,7 @@ object Locations {
     }
 
     @SuppressLint("MissingPermission")
-    fun updates(context: Context, intervalMs: Long = 3_000, minMetres: Float = 5f): Flow<Location> = callbackFlow {
+    fun updates(context: Context, intervalMs: Long = 3_000, minMetres: Float = 5f, only: List<String>? = null): Flow<Location> = callbackFlow {
         val lm = context.getSystemService(LocationManager::class.java)
         var best: Location? = null
         // Not a lambda: before Android 11 the other methods have no default, and calling them crashes
@@ -44,11 +44,11 @@ object Locations {
             @Deprecated("Still called before Android 10")
             override fun onStatusChanged(provider: String?, status: Int, extras: Bundle?) {}
         }
-        val providers = buildList {
+        val providers = (only ?: buildList {
             if (Build.VERSION.SDK_INT >= 31 && lm.allProviders.contains(LocationManager.FUSED_PROVIDER)) add(LocationManager.FUSED_PROVIDER)
             add(LocationManager.GPS_PROVIDER)
             add(LocationManager.NETWORK_PROVIDER)
-        }.filter { lm.allProviders.contains(it) }
+        }).filter { lm.allProviders.contains(it) }
         for (p in providers) {
             try {
                 lm.getLastKnownLocation(p)?.let { listener.onLocationChanged(it) }

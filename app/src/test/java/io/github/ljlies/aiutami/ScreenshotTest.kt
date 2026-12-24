@@ -6,13 +6,21 @@ package io.github.ljlies.aiutami
 import android.graphics.Bitmap
 import android.location.Location
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import io.github.ljlies.aiutami.er.Balance
 import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Entry
@@ -24,6 +32,7 @@ import io.github.ljlies.aiutami.er.Reading
 import io.github.ljlies.aiutami.er.Service
 import io.github.ljlies.aiutami.er.Sort
 import io.github.ljlies.aiutami.regions.Abruzzo
+import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Friuli
 import io.github.ljlies.aiutami.regions.Live
@@ -33,6 +42,7 @@ import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
+import io.github.ljlies.aiutami.ui.ArrivalSettings
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
 import io.github.ljlies.aiutami.ui.SettingsScreen
@@ -112,6 +122,18 @@ class ScreenshotTest {
     fun nearbyItalianSmall() = shoot("nearby-it-small") { List(milan()) }
     @Test fun balance() = shoot("balance") { List(milan(Sort.BALANCE), heading = null) }
     @Test fun pediatric() = shoot("pediatric") { List(milan(filter = Filter(general = false, kinds = setOf(Kind.PEDIATRIC)))) }
+    /** As drawn by the app; the system puts its own header above and the button to repeat below */
+    @Test @Config(qualifiers = "it-rIT-w360dp-h400dp-xhdpi")
+    fun notification() = shoot("notification") {
+        Column(Modifier.background(Color.White).padding(16.dp), Arrangement.spacedBy(24.dp)) {
+            for (l in listOf(R.layout.arrived_small, R.layout.arrived_big)) AndroidView({ ArrivalService.arrivedViews(it, l).apply(it, null) })
+        }
+    }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
+    fun arrivedList() = shoot("arrived-list") { List(milan().copy(arrived = true)) }
+    @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(destination = it.entries[0].key) }) }
+    @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
+    fun settingsArrival() = shoot("settings-arrival") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, ArrivalSettings(Patient.ASK, {}) {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
@@ -139,8 +161,8 @@ class ScreenshotTest {
         List(s.copy(entries = aged + other, further = true), scroll = aged.size)
     }
     @Test @Config(qualifiers = "it-rIT-w411dp-h1500dp-xhdpi")
-    fun emergencyItalian() = shoot("emergency-it") { EmergencyScreen {} }
-    @Test fun emergency() = shoot("emergency", dark = true) { EmergencyScreen {} }
+    fun emergencyItalian() = shoot("emergency-it") { EmergencyScreen(onBack = {}) }
+    @Test fun emergency() = shoot("emergency", dark = true) { EmergencyScreen(onBack = {}) }
     @Test fun about() = shoot("about") { AboutScreen {} }
     @Test @Config(qualifiers = "it-rIT-w411dp-h2400dp-xhdpi")
     fun aboutItalian() = shoot("about-it") { AboutScreen {} }

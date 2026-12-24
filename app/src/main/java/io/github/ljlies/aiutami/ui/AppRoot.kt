@@ -5,6 +5,8 @@ package io.github.ljlies.aiutami.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +24,13 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.MedicalInformation
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,11 +40,19 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ljlies.aiutami.AppViewModel
+import io.github.ljlies.aiutami.Patient
+import io.github.ljlies.aiutami.R
+import io.github.ljlies.aiutami.Settings
+import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Compass
+import io.github.ljlies.aiutami.er.Facility
+import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -51,6 +68,7 @@ enum class Screen {
     val parent get() = when (this) { MAIN, EMERGENCY, SETTINGS -> MAIN; ABOUT -> SETTINGS }
 }
 
+private const val TRIAL = "trial"
 private val LOCATION = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 
 @Composable
@@ -61,6 +79,56 @@ fun AppRoot(vm: AppViewModel) {
     var hasPermission by remember { mutableStateOf(granted()) }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { hasPermission = granted() }
 
+    val destination by ArrivalService.destination.collectAsStateWithLifecycle()
+    val arrived by ArrivalService.kept.collectAsStateWithLifecycle()
+    val medicalInfo = remember { MedicalInfo.screen(context) != null }
+    /** Where one is about to go, while asking who the patient is; then, while asking for permissions, [TRIAL] too. [ArrivalService.ANYWHERE] if an ambulance decides. */
+    var asking by rememberSaveable { mutableStateOf<String?>(null) }
+    var goingTo by rememberSaveable { mutableStateOf<String?>(null) }
+    // Arriving has to be told precisely, and shown with a notification
+    val askArrival = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
+        hasPermission = granted()
+        val f = goingTo?.takeIf { it != TRIAL && it != ArrivalService.ANYWHERE }?.let(Catalogue::parse)
+        if (!ArrivalService.allowed(context)) Toast.makeText(context, R.string.arrival_needs_precise, Toast.LENGTH_LONG).show()
+        else if (goingTo == TRIAL) ArrivalService.tryOut(context)
+        else if (goingTo != null) ArrivalService.follow(context, f)
+        goingTo = null
+        f?.let(context::navigateTo)
+    }
+    fun askArrival(where: String) {
+        goingTo = where
+        askArrival.launch(if (Build.VERSION.SDK_INT >= 33) LOCATION + Manifest.permission.POST_NOTIFICATIONS else LOCATION)
+    }
+    val settings = remember { Settings(context) }
+    var patient by remember { mutableStateOf(settings.patient) }
+    fun navigate(f: Facility) = when {
+        !medicalInfo || !f.placed || f.key == destination || patient == Patient.NEVER -> context.navigateTo(f)
+        patient == Patient.ALWAYS -> askArrival(Catalogue.format(f))
+        else -> asking = Catalogue.format(f)
+    }
+    /** Just before a call for an ambulance: the question waits behind the phone app, for when the call is over. */
+    fun ambulance() {
+        if (!medicalInfo || patient == Patient.NEVER || destination != null) return
+        if (patient == Patient.ALWAYS && ArrivalService.allowed(context)) ArrivalService.follow(context, null)
+        else asking = ArrivalService.ANYWHERE
+    }
+    asking?.let { where ->
+        PatientDialog(
+            stringResource(if (where == ArrivalService.ANYWHERE) R.string.patient_text_any else R.string.patient_text),
+            onYes = {
+                asking = null
+                askArrival(where)
+            },
+            onNo = {
+                asking = null
+                // It was for another emergency room
+                if (destination != null) ArrivalService.stop(context)
+                if (where != ArrivalService.ANYWHERE) context.navigateTo(Catalogue.parse(where))
+            },
+            onDismiss = { asking = null },
+        )
+    }
+
     // Position, live data and compass only while the app is actually seen
     LifecycleStartEffect(hasPermission) {
         // It may have been granted meanwhile, in the system's settings
@@ -69,7 +137,7 @@ fun AppRoot(vm: AppViewModel) {
         onStopOrDispose { vm.stop() }
     }
     val query by vm.query.collectAsStateWithLifecycle()
-    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query)
+    val state = vm.state.collectAsStateWithLifecycle().value.copy(query = query, destination = destination, arrived = arrived)
     val heading by remember { Compass.headings(context) }.collectAsStateWithLifecycle(initialValue = null)
     val declination = remember(state.location?.latitude?.roundToInt(), state.location?.longitude?.roundToInt()) {
         state.location?.let(Compass::declination) ?: 0f
@@ -81,20 +149,38 @@ fun AppRoot(vm: AppViewModel) {
         when (s) {
             Screen.MAIN -> ListScreen(
                 state, hasPermission, heading?.let { it + declination }, list,
-                remember(vm) {
+                remember(vm, destination) {
                     ListActions(
                         onEmergency = { screen = Screen.EMERGENCY }, onSettings = { screen = Screen.SETTINGS }, onAskPermission = { ask.launch(LOCATION) },
                         onSort = vm::setSort, onFilter = vm::setFilter, onSaved = vm::setSaved, onQuery = vm::search,
                         onToggle = vm::toggle, onOpen = vm::open, onBookmark = vm::bookmark, onRefresh = vm::refresh, onFurther = vm::setFurther,
+                        onNavigate = { navigate(it.facility) }, onNoArrival = { ArrivalService.stop(context) },
                     )
                 },
             )
-            Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN })
-            Screen.SETTINGS -> SettingsScreen(state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT })
+            Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN }, onAmbulance = { ambulance() })
+            Screen.SETTINGS -> SettingsScreen(
+                state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT },
+                arrival = if (!medicalInfo) null else ArrivalSettings(patient, onTry = { askArrival(TRIAL) }) {
+                    settings.patient = it
+                    patient = it
+                },
+            )
             Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
         }
     }
 }
+
+/** Asked on the way out, when it's of use: only the patient's own phone has the right medical information. */
+@Composable
+internal fun PatientDialog(text: String, onYes: () -> Unit, onNo: () -> Unit, onDismiss: () -> Unit) = AlertDialog(
+    onDismissRequest = onDismiss,
+    icon = { Icon(Icons.Outlined.MedicalInformation, null) },
+    title = { Text(stringResource(R.string.patient_title)) },
+    text = { Text(text) },
+    confirmButton = { Button(onClick = onYes) { Text(stringResource(R.string.patient_yes)) } },
+    dismissButton = { FilledTonalButton(onClick = onNo) { Text(stringResource(R.string.patient_no)) } },
+)
 
 /** Tells the model which cards are on screen, and when to keep still. */
 @OptIn(FlowPreview::class)

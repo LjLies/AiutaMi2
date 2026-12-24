@@ -53,6 +53,10 @@ data class ListState(
     val expanded: Set<String> = emptySet(),
     val refreshing: Boolean = false,
     val ready: Boolean = false,
+    /** Key of the emergency room where the phone's medical information will be shown on arrival */
+    val destination: String? = null,
+    /** Whether it has been reached, and the information is in a notification */
+    val arrived: Boolean = false,
 )
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {

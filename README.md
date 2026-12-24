@@ -42,6 +42,19 @@ or town. On each one:
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
   it to jump there and open its card; Back returns to the one you came from.
 
+**Are you the patient?** The app asks this as you set off to an emergency room, or call 112 or 118 from it. In
+Settings it can also take it for granted, or never ask. If you are, and this is your phone, on arrival a
+notification opens the emergency info kept in Android (allergies, medications, blood type, contacts), without
+unlocking the phone, and a voice says in Italian, loudly and once, that it's there. The notification can repeat
+that, if you need to call the staff's attention, and stays until you leave the hospital, for three days at most.
+To remove it before, open the app. A strip there also says when this is on, and cancels it.
+
+You have arrived after a minute and a half near the emergency room you chose, or standing still at any other.
+If you then move on from another one, the one you chose still counts.
+Fill in the info beforehand and try it all from Settings. There you can also let the info open by itself on a
+locked phone, which needs Android's permission for full-screen notifications. All this only appears on phones
+that have Android's own emergency info screen.
+
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far
 apart they are where you are; the less crowded ones
@@ -115,6 +128,11 @@ OpenStreetMap.
   list), which tells them roughly which area you're interested in. Lazio's data comes from Microsoft's
   servers (Power BI), and some from prontosoccorsi.it, also when a service doesn't answer. The navigation app you open gets the
   emergency room's position.
+- **Medical info on arrival** uses your precise location, also while the app isn't on screen, until you
+  arrive, you cancel it or four hours pass, and notifications to open the info. After that it checks now and
+  then, without GPS, whether you've left the hospital. AiutaMi can't read
+  the info, or tell whether it's filled in. Whoever holds the phone can see it, as from the lock screen's
+  emergency button.
 
 ## Building
 
