@@ -16,7 +16,14 @@ import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +34,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -54,6 +62,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -63,6 +72,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -203,6 +213,8 @@ internal fun CardList(
             Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            val none = cards?.isEmpty() == true
+            if (none) ScanPrompt(nfc, scan, big = true)
             if (failed) SoftCard(container = MaterialTheme.colorScheme.errorContainer) { Text(stringResource(R.string.cards_not_saved)) }
             when {
                 unreadable -> SoftCard(container = MaterialTheme.colorScheme.errorContainer) {
@@ -232,7 +244,7 @@ internal fun CardList(
                     }
                 }
             }
-            ScanPrompt(nfc, scan)
+            if (!none) ScanPrompt(nfc, scan, big = false)
             Text(stringResource(R.string.cards_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -329,22 +341,39 @@ private fun DoctorDialog(card: HealthCard, onDismiss: () -> Unit, onDone: (Healt
     )
 }
 
-/** Cards are read as long as the page is open, so there's nothing to tap. */
+/** Cards are read as long as the page is open, so there's nothing to tap. [big], with a circle that breathes, if none has been read yet. */
 @Composable
-private fun ScanPrompt(nfc: Boolean?, scan: Scan) = SoftCard {
+private fun ScanPrompt(nfc: Boolean?, scan: Scan, big: Boolean) = SoftCard {
     val context = LocalContext.current
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+    val text = stringResource(when {
+        nfc == null -> R.string.card_no_nfc
+        !nfc -> R.string.card_nfc_off
+        scan == Scan.READING -> R.string.card_reading
+        scan == Scan.LOST -> R.string.card_lost
+        scan == Scan.OTHER_CARD -> R.string.card_other
+        else -> R.string.card_hold
+    })
+    val spoken = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+    if (big && nfc == true) Column(
+        Modifier.fillMaxWidth().padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        val breath by rememberInfiniteTransition(label = "breath").animateFloat(1f, 1.08f, infiniteRepeatable(tween(1400), RepeatMode.Reverse), label = "size")
+        Box(
+            // Only drawn again, not laid out
+            Modifier.size(140.dp).graphicsLayer {
+                scaleX = breath
+                scaleY = breath
+            }.background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) { Icon(Icons.Outlined.Contactless, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer) }
+        Text(stringResource(R.string.card_scan), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(text, spoken, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+    } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Outlined.Contactless, null, tint = MaterialTheme.colorScheme.primary)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(stringResource(R.string.card_scan), style = MaterialTheme.typography.titleMedium)
-            Text(stringResource(when {
-                nfc == null -> R.string.card_no_nfc
-                !nfc -> R.string.card_nfc_off
-                scan == Scan.READING -> R.string.card_reading
-                scan == Scan.LOST -> R.string.card_lost
-                scan == Scan.OTHER_CARD -> R.string.card_other
-                else -> R.string.card_hold
-            }), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            Text(text, spoken)
         }
     }
     if (nfc == false) FilledTonalButton(onClick = { context.open(Intent(Settings.ACTION_NFC_SETTINGS), R.string.settings_locked_none) }) { Text(stringResource(R.string.card_nfc_settings)) }

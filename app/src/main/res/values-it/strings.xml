@@ -157,7 +157,7 @@
     <string name="settings_locked_on">Consentito: i dati si aprono da soli. Senza questo permesso compare una notifica, e toccandola si aprono, anche così senza sbloccare.</string>
     <string name="cards">Tessere sanitarie</string>
     <string name="settings_cards_desc">Leggi prima quelle di famiglia, per avere a portata di mano codice fiscale e numero della tessera</string>
-    <string name="cards_intro">Appoggia una volta la tessera sanitaria al telefono: nome, codice fiscale e numero restano qui per quando non hai la tessera con te. Funziona con le tessere leggibili senza contatto (NFC). Il PIN non serve.</string>
+    <string name="cards_intro">Nome, codice fiscale e numero restano poi qui, per quando non hai la tessera con te. Funziona con le tessere sanitarie italiane leggibili senza contatto (NFC). Il PIN non serve.</string>
     <string name="cards_privacy">Salvate solo su questo telefono, cifrate, e non nei backup. Non sostituiscono la tessera: portala comunque con te.</string>
     <string name="cards_unlock">Sblocca</string>
     <string name="cards_unlock_title">Mostra le tessere sanitarie</string>

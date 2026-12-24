@@ -145,7 +145,7 @@ class ScreenshotTest {
     )
     @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
     fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}) }
-    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.READING, {}) }
+    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.WAITING, {}) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun cardArrived() = shoot("card-arrived", dark = true) { ArrivedCard(cards[0], false) {} }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
