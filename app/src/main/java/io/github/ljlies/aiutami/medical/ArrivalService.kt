@@ -43,6 +43,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
@@ -54,6 +55,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -119,31 +121,18 @@ class ArrivalService : Service() {
         _destination.value = if (trial) null else f?.key ?: ANYWHERE
         following?.cancel()
         following = scope.launch {
-            var reached: Facility? = null
             if (trial) {
                 awake.acquire(AWAKE_MS)
                 delay(TRIAL_MS)
-            } else reached = withTimeoutOrNull(LONGEST_MS) {
-                val all = withContext(Dispatchers.IO) { Catalogue.get(this@ArrivalService) }.filter { it.placed }
-                Arrival(f, all).await(positions(f, all)) { awake.acquire(NEAR_AWAKE_MS) }
-            }
-            _destination.value = null
-            if (trial || reached != null) {
-                _kept.value = !trial
                 say()
-                coroutineScope {
-                    val showing = launch { show(trial) }
-                    speaking?.join()
-                    // As long as one is there: more people may have to see it
-                    if (reached != null) withTimeoutOrNull(KEPT_MS) { Arrival.left(roughPositions(), reached) }
-                    else {
-                        // Asleep, the wait would be longer
-                        awake.acquire(TRIAL_KEPT_MS + POST_AWAKE_MS)
-                        delay(TRIAL_KEPT_MS)
-                    }
-                    showing.cancel()
-                }
-            }
+                val showing = launch { show(trial = true) }
+                speaking?.join()
+                // Asleep, the wait would be longer
+                awake.acquire(TRIAL_KEPT_MS + POST_AWAKE_MS)
+                delay(TRIAL_KEPT_MS)
+                showing.cancel()
+            } else arrivals(f)
+            _destination.value = null
             following = null
             _kept.value = false
             if (awake.isHeld) awake.release()
@@ -152,9 +141,55 @@ class ArrivalService : Service() {
         }
     }
 
+    /**
+     * To [f], or any without it. Another one on the way may be a false alarm, for instance in a queue
+     * of cars, so after moving on [f] still counts. Until then it costs nothing more: it only listens
+     * to what the navigation app, or the check whether one has left, ask for anyway.
+     */
+    private suspend fun arrivals(f: Facility?) {
+        val until = SystemClock.elapsedRealtime() + LONGEST_MS
+        val all = withContext(Dispatchers.IO) { Catalogue.get(this@ArrivalService) }.filter { it.placed }
+        var others = all
+        suspend fun next() = withTimeoutOrNull(until - SystemClock.elapsedRealtime()) {
+            Arrival(f, others).await(positions(f, all)) { awake.acquire(NEAR_AWAKE_MS) }
+        }
+
+        var reached = next()
+        while (reached != null) {
+            val at = reached
+            others = others.filter { !Arrival.sameArea(it, at) }
+            _destination.value = null
+            _kept.value = true
+            say()
+            coroutineScope {
+                val showing = launch { show(trial = false) }
+                speaking?.join()
+                // As long as one is there: more people may have to see it
+                val gone = launch { withTimeoutOrNull(KEPT_MS) { Arrival.left(roughPositions(), at) } }
+                val moved = launch {
+                    if (f == null || f.key == at.key) awaitCancellation()
+                    withTimeoutOrNull(until - SystemClock.elapsedRealtime()) { Arrival.left(passivePositions(), at, forMs = MOVED_MS) } ?: awaitCancellation()
+                }
+                select {
+                    gone.onJoin { reached = null }
+                    moved.onJoin {}
+                }
+                for (job in listOf(gone, moved, showing)) job.cancel()
+            }
+            if (reached == null) return
+            _kept.value = false
+            _destination.value = f?.key
+            foreground(FOLLOWING_ID, followingNotification(f))
+            for (id in listOf(ARRIVED_ID, AGAIN_ID)) notifications.cancel(id)
+            reached = next()
+        }
+    }
+
     /** Now and then, without GPS: from the network, or whatever other apps ask for */
     private fun roughPositions() =
         Locations.updates(this, ROUGH_INTERVAL_MS, 0f, listOf(LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER))
+
+    private fun passivePositions() = Locations.updates(this, MOVED_MS, 0f, listOf(LocationManager.PASSIVE_PROVIDER))
 
     /** More often when closer, and less with a low battery: the patient may have no charger in hospital. */
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -307,6 +342,8 @@ class ArrivalService : Service() {
         private const val KEPT_MS = 3 * 24 * 3600_000L
         private const val TRIAL_KEPT_MS = 2 * 60_000L
         private const val ROUGH_INTERVAL_MS = 15 * 60_000L
+        /** Not a single position: the network's can be wrong */
+        private const val MOVED_MS = 60_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
         private const val POST_AWAKE_MS = 5_000L

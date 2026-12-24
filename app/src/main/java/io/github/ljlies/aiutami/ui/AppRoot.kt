@@ -108,7 +108,7 @@ fun AppRoot(vm: AppViewModel) {
     }
     /** Just before a call for an ambulance: the question waits behind the phone app, for when the call is over. */
     fun ambulance() {
-        if (!medicalInfo || patient == Patient.NEVER || destination != null || arrived) return
+        if (!medicalInfo || patient == Patient.NEVER || destination != null) return
         if (patient == Patient.ALWAYS && ArrivalService.allowed(context)) ArrivalService.follow(context, null)
         else asking = ArrivalService.ANYWHERE
     }

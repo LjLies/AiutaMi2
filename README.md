@@ -50,6 +50,7 @@ that, if you need to call the staff's attention, and stays until you leave the h
 To remove it before, open the app. A strip there also says when this is on, and cancels it.
 
 You have arrived after a minute and a half near the emergency room you chose, or standing still at any other.
+If you then move on from another one, the one you chose still counts.
 Fill in the info beforehand and try it all from Settings. There you can also let the info open by itself on a
 locked phone, which needs Android's permission for full-screen notifications. All this only appears on phones
 that have Android's own emergency info screen.

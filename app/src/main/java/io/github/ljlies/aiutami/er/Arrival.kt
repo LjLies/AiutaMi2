@@ -84,15 +84,18 @@ class Arrival(private val to: Facility?, others: List<Facility>, private val sta
         private const val LEFT = 1_000.0
         private const val LEFT_MS = 10 * 60_000L
 
+        /** Whether being away from [a], as far as [left] can tell, is also being away from [b] */
+        fun sameArea(a: Facility, b: Facility) = Geo.distance(a.lat!!, a.lon!!, b.lat!!, b.lon!!) <= LEFT
+
         /** Returns once [positions], which may be rough ones, have been away from [f] for a while. */
-        suspend fun left(positions: Flow<Location>, f: Facility, from: Long = System.currentTimeMillis()) {
+        suspend fun left(positions: Flow<Location>, f: Facility, from: Long = System.currentTimeMillis(), forMs: Long = LEFT_MS) {
             var since: Long? = null
             // The first ones may be of long before
             positions.filter { it.time >= from }.first { at ->
                 val metres = metres(at, f)
                 if (metres <= LEFT) since = null
                 else if (metres - at.accuracy > LEFT && since == null) since = at.time
-                metres - at.accuracy > LEFT && at.time - since!! >= LEFT_MS
+                metres - at.accuracy > LEFT && at.time - since!! >= forMs
             }
         }
 
