@@ -68,6 +68,7 @@
     <string name="source_service">Fonte: %1$s</string>
     <string name="source_via">%1$s, tramite %2$s</string>
     <string name="source_osm">Da OpenStreetMap: telefona per verificare che il pronto soccorso sia aperto.</string>
+    <string name="hospital_website">Sito dell\'ospedale</string>
     <string name="open_website">Sito del servizio</string>
     <string name="settings_worth">Quanta strada fare per meno affollamento</string>
     <string name="settings_worth_value">Fino a %1$d km in più</string>

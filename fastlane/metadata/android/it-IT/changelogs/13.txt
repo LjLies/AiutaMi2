@@ -1,3 +1,4 @@
 Alla partenza, o quando chiami il 112 dall'app, chiede se il paziente sei tu (nelle Impostazioni può essere sempre o mai): se sì, al pronto soccorso una notifica apre i dati medici del telefono, anche se è bloccato, e una voce lo dice
 La notifica resta finché non lasci l'ospedale
 Dalle Impostazioni si possono compilare i dati e fare una prova
+I numeri di telefono di quasi tutti i pronto soccorso, e altri collegamenti ai siti degli ospedali, ora disponibili anche senza rete

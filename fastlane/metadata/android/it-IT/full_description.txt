@@ -11,7 +11,9 @@
 <li>Preferiti, e una ricerca in tutta Italia per ospedale o comune.</li>
 </ul>
 
-<b>I dati in tempo reale</b> coprono Lombardia, Lazio, Veneto, Friuli Venezia Giulia, Liguria, Trentino, Alto Adige, Valle d'Aosta, Abruzzo, Sardegna, gli ospedali pubblici di Puglia e Molise, Vercelli e Borgosesia, le province di Bologna e Ferrara, la Romagna, gran parte della Toscana (non Careggi e il Meyer a Firenze, né il nord-ovest), le province di Palermo e Trapani, quella di Messina esclusa la città, l'ospedale di Caserta, quelli Fatebenefratelli di Napoli e Benevento e alcuni della provincia di Cosenza. Molti dei servizi che li pubblicano non rispondono fuori dall'Italia. Altrove l'app mostra solo dove sono i pronto soccorso, da OpenStreetMap; quell'elenco funziona senza rete e può contenere errori.
+<b>I dati in tempo reale</b> coprono Lombardia, Lazio, Veneto, Friuli Venezia Giulia, Liguria, Trentino, Alto Adige, Valle d'Aosta, Abruzzo, Sardegna, gli ospedali pubblici di Puglia e Molise, Vercelli e Borgosesia, le province di Bologna e Ferrara, la Romagna, gran parte della Toscana (non Careggi e il Meyer a Firenze, né il nord-ovest), le province di Palermo e Trapani, quella di Messina esclusa la città, l'ospedale di Caserta, quelli Fatebenefratelli di Napoli e Benevento e alcuni della provincia di Cosenza. Molti dei servizi che li pubblicano non rispondono fuori dall'Italia. Altrove l'app mostra solo dove sono i pronto soccorso, per lo più da OpenStreetMap.
+
+L'elenco dei pronto soccorso funziona senza rete, con l'indirizzo della maggior parte e il numero di telefono di quasi tutti. Può contenere errori.
 
 L'affollamento è un'indicazione approssimativa: le regioni lo misurano in modi diversi, e dove pubblicano solo il numero di persone l'app lo stima, e lo dice. Si viene visitati secondo l'urgenza, quindi non dice quanto aspetteresti. I dati vengono da siti e sistemi delle aziende sanitarie, non tutti pensati per altre app, quindi possono essere in ritardo o smettere di funzionare.
 

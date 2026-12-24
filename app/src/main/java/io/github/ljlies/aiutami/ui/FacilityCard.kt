@@ -342,7 +342,11 @@ private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArri
                 Spacer(Modifier.width(8.dp))
                 Text(f.phone.substringBefore(';'))
             }
-            e.website?.let { url -> TextButton(onClick = { context.browse(url) }) { Text(stringResource(R.string.open_website)) } }
+            // One item, so that two websites stay side by side, under the number if they don't fit beside it
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (f.website.isNotEmpty()) TextButton(onClick = { context.browse(f.website) }) { Text(stringResource(R.string.hospital_website)) }
+                e.website?.let { url -> TextButton(onClick = { context.browse(url) }) { Text(stringResource(R.string.open_website)) } }
+            }
         }
     }
 }

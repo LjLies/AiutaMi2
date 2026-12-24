@@ -38,7 +38,7 @@ or town. On each one:
   the service updates. A strip says how old, in red when they are too old to go by;
 - **the star** adds it to Bookmarks, the first of the buttons above the list;
 - **tap the card** to see how many people are waiting and in care for each triage code, notices such
-  as closures, the address and the phone number;
+  as closures, the address, the phone number and the hospital's website;
 - **"Less crowded (57%), at 1.4 km"**: one further down the list, near enough to be worth the way. Tap
   it to jump there and open its card; Back returns to the one you came from.
 
@@ -110,8 +110,11 @@ Siena, Abruzzo, Molise, Puglia, Messina and Sardinia.
 
 Many of the services don't answer outside Italy.
 
-Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made from
+Elsewhere the app shows where the emergency rooms are, from a catalogue it carries, made mostly from
 OpenStreetMap.
+
+The catalogue works without a network everywhere. It has the address of most emergency rooms, and the phone
+number of nearly all of them, usually the hospital's switchboard.
 
 ## Good to know
 

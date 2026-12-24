@@ -70,6 +70,7 @@
     <string name="source_service">Source: %1$s</string>
     <string name="source_via">%1$s, through %2$s</string>
     <string name="source_osm">From OpenStreetMap: call to check that the emergency room is open.</string>
+    <string name="hospital_website">Hospital\'s website</string>
     <string name="open_website">Service\'s website</string>
     <string name="settings_worth">How far to go for less crowding</string>
     <string name="settings_worth_value">Up to %1$d km more</string>
