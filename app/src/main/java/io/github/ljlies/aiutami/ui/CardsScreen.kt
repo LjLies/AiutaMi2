@@ -65,6 +65,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -98,6 +99,7 @@ private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 @Composable
 fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     /** null while locked */
     var cards by remember { mutableStateOf(if (store.any) null else emptyList<HealthCard>()) }
@@ -161,7 +163,7 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
         read?.let(scans::done)
         save(all.with(card))
         // It may be there already, or out of sight
-        Toast.makeText(context, context.getString(R.string.card_kept, card.name + " " + card.surname), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, resources.getString(R.string.card_kept, card.name + " " + card.surname), Toast.LENGTH_SHORT).show()
     }
     val known = read?.let { card -> cards.orEmpty().any { it.taxCode == card.taxCode } } == true
     LaunchedEffect(read, cards != null) { read?.let { if (!arrival || known) keep(it) } }

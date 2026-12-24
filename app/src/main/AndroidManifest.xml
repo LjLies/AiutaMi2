@@ -51,10 +51,11 @@
         android:theme="@style/Theme.AiutaMi"
         tools:targetApi="33">
 
+        <!-- One only: opened from Android's list of NFC apps, it would otherwise be a second one, in that list's task -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

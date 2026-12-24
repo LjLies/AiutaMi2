@@ -4,12 +4,14 @@
 package io.github.ljlies.aiutami.medical
 
 import android.app.Activity
+import android.app.ActivityOptions
 import android.app.PendingIntent
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.nfc.Tag
 import android.nfc.tech.IsoDep
 import android.os.Build
+import android.os.Bundle
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -65,17 +67,27 @@ class CardScanner(private val activity: Activity, private val scans: Scans) {
         // Android adds the card to the intent
         val intent = Intent(activity, activity.javaClass).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(IN_FRONT, true)
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
-        val pending = PendingIntent.getActivity(activity, 0, intent, flags)
+        val pending = PendingIntent.getActivity(activity, 0, intent, flags, allowed())
         this.pending = pending
         service { nfc.enableForegroundDispatch(activity, pending, null, arrayOf(arrayOf(IsoDep::class.java.name))) }
     }
+
+    /**
+     * It's the NFC service that opens this activity, in the background. Apps for Android 15 have to agree
+     * to that, or it's blocked, unless the activity is on top of the task that would be used.
+     */
+    @Suppress("DEPRECATION") // The newer mode is only there from Android 16
+    private fun allowed(): Bundle? = if (Build.VERSION.SDK_INT < 34) null else ActivityOptions.makeBasic().setPendingIntentCreatorBackgroundActivityStartMode(
+        if (Build.VERSION.SDK_INT >= 36) ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOW_IF_VISIBLE
+        else ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED,
+    ).toBundle()
 
     /** From the activity's onPause() */
     fun pause() {
         if (nfc == null) return
         service { nfc.disableForegroundDispatch(activity) }
-        // The NFC service pays no attention to an app that it takes for one in the background. It would go on
-        // sending the cards here, where nothing opens any more; if it can't, they go their usual way.
+        // The NFC service can miss that, if it already takes the app for one in the background. It then goes on
+        // sending the cards here, where nothing may open any more; if it can't, they go their usual way.
         pending?.cancel()
         pending = null
     }
