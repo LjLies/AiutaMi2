@@ -55,6 +55,8 @@ import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.MedicalInfo
+import io.github.ljlies.aiutami.medical.Scan
+import io.github.ljlies.aiutami.medical.Scans
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -74,7 +76,7 @@ private const val TRIAL = "trial"
 private val LOCATION = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 
 @Composable
-fun AppRoot(vm: AppViewModel) {
+fun AppRoot(vm: AppViewModel, scans: Scans) {
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
     fun granted() = LOCATION.any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
@@ -148,7 +150,28 @@ fun AppRoot(vm: AppViewModel) {
     val list = rememberLazyListState()
     WatchList(vm, list)
 
-    ScreenHost(screen, { screen = screen.parent }) { s ->
+    // A health card can be held to the phone on any screen
+    val onCards = screen == Screen.CARDS || screen == Screen.EMERGENCY_CARDS
+    val scanned by scans.card.collectAsStateWithLifecycle()
+    val wanted by scans.wanted.collectAsStateWithLifecycle()
+    val scan by scans.state.collectAsStateWithLifecycle()
+    LaunchedEffect(scanned != null, wanted) {
+        if ((scanned != null || wanted) && !onCards) screen = Screen.CARDS
+        scans.wanted.value = false
+    }
+    LaunchedEffect(scan) {
+        // The cards' page says it by itself
+        if (!onCards && !scans.wanted.value) when (scan) {
+            Scan.LOST -> R.string.card_lost
+            Scan.OTHER_CARD -> R.string.card_other
+            else -> null
+        }?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+    }
+
+    ScreenHost(screen, {
+        if (onCards) scans.clear()
+        screen = screen.parent
+    }) { s ->
         when (s) {
             Screen.MAIN -> ListScreen(
                 state, hasPermission, heading?.let { it + declination }, list,
@@ -173,7 +196,10 @@ fun AppRoot(vm: AppViewModel) {
                 },
                 onCards = if (cards.any || NfcAdapter.getDefaultAdapter(context) != null) ({ screen = Screen.CARDS }) else null,
             )
-            Screen.CARDS, Screen.EMERGENCY_CARDS -> CardsScreen(cards, arrival = medicalInfo, onBack = { screen = s.parent })
+            Screen.CARDS, Screen.EMERGENCY_CARDS -> CardsScreen(cards, scans, arrival = medicalInfo, onBack = {
+                scans.clear()
+                screen = s.parent
+            })
             Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
         }
     }
