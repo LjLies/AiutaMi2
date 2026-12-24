@@ -4,14 +4,17 @@
 package io.github.ljlies.aiutami
 
 import android.app.Activity
+import android.app.PendingIntent
+import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
-import android.os.Bundle
 import android.os.DeadObjectException
-import android.os.Looper
 import io.github.ljlies.aiutami.medical.CardScanner
 import io.github.ljlies.aiutami.medical.Scans
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,44 +25,70 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowNfcAdapter
-import java.util.concurrent.atomic.AtomicInteger
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], shadows = [CardScannerTest.HangingNfc::class])
+@Config(sdk = [35], shadows = [CardScannerTest.Nfc::class])
 class CardScannerTest {
-    /** Switching the reader on can hang until the system kills the NFC service. The app has to go on, and try again. */
-    @Test
-    fun nfcServiceHangs() {
+    private val scans = Scans()
+
+    private fun scanner(): CardScanner {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         shadowOf(activity.packageManager).setSystemFeature(PackageManager.FEATURE_NFC, true)
-        val scanner = CardScanner(activity, Scans())
-        val start = System.nanoTime()
+        return CardScanner(activity, scans)
+    }
+
+    /** Transport tickets are left to their app: they have no IsoDep. */
+    @Test
+    fun onlyChipCards() {
+        Nfc.dead = false
+        val scanner = scanner()
         scanner.resume()
-        while (HangingNfc.calls.get() == 0 && System.nanoTime() - start < 5e9) Thread.sleep(10)
-        val pausing = System.nanoTime()
+        assertNull(Nfc.filters)
+        assertEquals(listOf(listOf("android.nfc.tech.IsoDep")), Nfc.techs!!.map { it.toList() })
+        // What Android does with it
+        val intent = Intent(shadowOf(Nfc.intent).savedIntent)
+        assertNull(intent.action)
+        intent.fillIn(Intent(NfcAdapter.ACTION_TECH_DISCOVERED).putExtra(NfcAdapter.EXTRA_TAG, ShadowNfcAdapter.createMockTag()), 0)
+        assertTrue(scanner.open(intent))
+        assertFalse("in front already", scans.wanted.value)
         scanner.pause()
-        assertTrue("not waited for", System.nanoTime() - pausing < 1e9)
-        scanner.resume()
-        while (HangingNfc.calls.get() < 3 && System.nanoTime() - start < 15e9) Thread.sleep(10)
-        scanner.pause()
+        assertNull(Nfc.techs)
+        assertFalse(scanner.open(Intent(Intent.ACTION_MAIN)))
         scanner.close()
-        assertTrue("tried again", HangingNfc.calls.get() >= 3)
-        assertFalse("never on the main thread", HangingNfc.onMain)
+    }
+
+    /** The system may have just killed the NFC service. */
+    @Test
+    fun serviceGone() {
+        Nfc.dead = true
+        scanner().run {
+            resume()
+            pause()
+            close()
+        }
     }
 
     @Implements(NfcAdapter::class)
-    class HangingNfc : ShadowNfcAdapter() {
+    class Nfc : ShadowNfcAdapter() {
         @Implementation
-        override fun enableReaderMode(activity: Activity?, callback: NfcAdapter.ReaderCallback?, flags: Int, extras: Bundle?) {
-            if (Looper.myLooper() == Looper.getMainLooper()) onMain = true
-            calls.incrementAndGet()
-            Thread.sleep(2_000)
-            throw RuntimeException(DeadObjectException())
+        override fun enableForegroundDispatch(activity: Activity?, intent: PendingIntent?, filters: Array<IntentFilter>?, techLists: Array<Array<String>>?) {
+            if (dead) throw RuntimeException(DeadObjectException())
+            Nfc.intent = intent
+            Nfc.filters = filters
+            techs = techLists
+        }
+
+        @Implementation
+        override fun disableForegroundDispatch(activity: Activity?) {
+            if (dead) throw RuntimeException(DeadObjectException())
+            techs = null
         }
 
         companion object {
-            val calls = AtomicInteger()
-            @Volatile var onMain = false
+            var dead = false
+            var intent: PendingIntent? = null
+            var filters: Array<IntentFilter>? = null
+            var techs: Array<Array<String>>? = null
         }
     }
 }
