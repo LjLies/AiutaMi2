@@ -7,6 +7,9 @@ import android.app.Application
 import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
+import android.content.Intent
+import android.nfc.NfcAdapter
+import android.os.Build
 import android.os.Looper
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
@@ -15,20 +18,23 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.platform.app.InstrumentationRegistry
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.CardActivity
 import io.github.ljlies.aiutami.medical.CardReader
 import io.github.ljlies.aiutami.medical.CardShown
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.Scan
+import io.github.ljlies.aiutami.medical.Scans
 import io.github.ljlies.aiutami.medical.replaced
 import io.github.ljlies.aiutami.medical.with
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -40,6 +46,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNfcAdapter
 import java.io.File
 import java.io.IOException
 import java.time.Duration
@@ -197,7 +204,9 @@ class CardTest {
         compose.onNodeWithText("Health cards").performClick()
     }
 
+    /** Before Android 11 another screen asks; from then on Android's own prompt, above this one. */
     @Test
+    @Config(sdk = [29, 35])
     fun lockedInTheApp() {
         CardStore(app).save(listOf(anna))
         shadowOf(app.getSystemService(KeyguardManager::class.java)).setIsDeviceSecure(true)
@@ -206,7 +215,7 @@ class CardTest {
             openCards()
             compose.waitUntil(10_000) { compose.onAllNodes(hasText("Unlock")).fetchSemanticsNodes().isNotEmpty() }
             assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
-            assertNotNull("asked at once", shadowOf(app).nextStartedActivity)
+            assertEquals("asked at once", Build.VERSION.SDK_INT < 30, shadowOf(app).nextStartedActivity != null)
         }
     }
 
@@ -218,5 +227,37 @@ class CardTest {
             compose.waitUntil(10_000) { compose.onAllNodes(hasText(anna.taxCode)).fetchSemanticsNodes().isNotEmpty() }
             compose.onNodeWithText(anna.number).assertIsDisplayed()
         }
+    }
+
+    private fun <T> ActivityScenario<MainActivity>.scans(use: (Scans) -> T): T {
+        var result: T? = null
+        onActivity { result = use(ViewModelProvider(it)[Scans::class.java]) }
+        return result!!
+    }
+
+    /** A card held to the phone on any screen, of somebody already there and then of somebody new */
+    @Test
+    fun heldToThePhone() {
+        CardStore(app).save(listOf(anna.copy(expires = null)))
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.scans { it.card.value = anna.copy(mine = false) }
+            compose.waitUntil(10_000) { CardStore(app).load() == listOf(anna) }
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText(anna.taxCode)).fetchSemanticsNodes().isNotEmpty() }
+            assertNull(scenario.scans { listOf(it.card.value) }.single())
+        }
+    }
+
+    @Test
+    fun openedByACard() {
+        val intent = Intent(app, MainActivity::class.java).setAction(NfcAdapter.ACTION_TECH_DISCOVERED)
+            .putExtra(NfcAdapter.EXTRA_TAG, ShadowNfcAdapter.createMockTag())
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.onActivity { InstrumentationRegistry.getInstrumentation().callActivityOnNewIntent(it, intent) }
+            // Not a chip card at all
+            compose.waitUntil(10_000) { scenario.scans { it.state.value } == Scan.OTHER_CARD }
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("Health cards")).fetchSemanticsNodes().isNotEmpty() }
+            scenario.onActivity { assertEquals("not again", Intent.ACTION_MAIN, it.intent.action) }
+        }
+        assertTrue(app.packageManager.queryIntentActivities(Intent(NfcAdapter.ACTION_TECH_DISCOVERED), 0).any { it.activityInfo.name == MainActivity::class.java.name })
     }
 }

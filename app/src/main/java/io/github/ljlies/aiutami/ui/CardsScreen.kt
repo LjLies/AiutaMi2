@@ -6,9 +6,11 @@ package io.github.ljlies.aiutami.ui
 import android.app.Activity
 import android.app.KeyguardManager
 import android.content.Intent
+import android.hardware.biometrics.BiometricManager
+import android.hardware.biometrics.BiometricPrompt
 import android.nfc.NfcAdapter
-import android.nfc.Tag
-import android.os.Bundle
+import android.os.Build
+import android.os.CancellationSignal
 import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.compose.LocalActivity
@@ -54,23 +56,26 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.github.ljlies.aiutami.R
-import io.github.ljlies.aiutami.medical.CardReader
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.Scan
+import io.github.ljlies.aiutami.medical.Scans
 import io.github.ljlies.aiutami.medical.replaced
 import io.github.ljlies.aiutami.medical.with
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.IOException
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -78,14 +83,17 @@ private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /** The family's health cards, after the phone's own unlocking. With [arrival], this phone can show its owner's at the emergency room. */
 @Composable
-fun CardsScreen(store: CardStore, arrival: Boolean, onBack: () -> Unit) {
+fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     /** null while locked */
     var cards by remember { mutableStateOf(if (store.any) null else emptyList<HealthCard>()) }
     var unreadable by remember { mutableStateOf(false) }
     var failed by remember { mutableStateOf(false) }
-    var scanning by remember { mutableStateOf(false) }
+    var asking by remember { mutableStateOf(false) }
+    val scan by scans.state.collectAsStateWithLifecycle()
+    val read by scans.card.collectAsStateWithLifecycle()
+    val on by scans.on.collectAsStateWithLifecycle()
 
     Secret()
     fun load() {
@@ -106,21 +114,44 @@ fun CardsScreen(store: CardStore, arrival: Boolean, onBack: () -> Unit) {
     fun unlock() {
         @Suppress("DEPRECATION") // The replacement needs a library before Android 11; this shows the same screen
         val ask = context.getSystemService(KeyguardManager::class.java).createConfirmDeviceCredentialIntent(title, null)
-        // Without a screen lock there's nothing to ask for
-        if (ask == null) load() else unlock.launch(ask)
+        when {
+            // Without a screen lock there's nothing to ask for
+            ask == null -> load()
+            // It stays above this screen, instead of taking its place: the reader stays on
+            Build.VERSION.SDK_INT >= 30 -> if (!asking) {
+                asking = true
+                BiometricPrompt.Builder(context).setTitle(title)
+                    .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+                    .build().authenticate(CancellationSignal(), context.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
+                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                            asking = false
+                            load()
+                        }
+
+                        override fun onAuthenticationError(code: Int, message: CharSequence) { asking = false }
+                    })
+            }
+            else -> unlock.launch(ask)
+        }
     }
-    LaunchedEffect(Unit) { if (cards == null) unlock() }
+    LaunchedEffect(read) { if (cards == null && !unreadable) unlock() }
+    fun keep(card: HealthCard) {
+        val all = cards ?: return
+        scans.clear()
+        save(all.with(card))
+    }
+    val known = read?.let { card -> cards.orEmpty().any { it.taxCode == card.taxCode } } == true
+    LaunchedEffect(read, cards != null) { read?.let { if (!arrival || known) keep(it) } }
     LifecycleStartEffect(Unit) {
         onStopOrDispose {
-            scanning = false
             if (store.any) cards = null
         }
     }
 
     CardList(
-        cards, unreadable, failed, arrival, NfcAdapter.getDefaultAdapter(context) != null, onBack,
+        cards, unreadable, failed, arrival, if (NfcAdapter.getDefaultAdapter(context) == null) null else on != false, scan, onBack,
         CardActions(
-            onUnlock = ::unlock, onScan = { scanning = true },
+            onUnlock = ::unlock,
             onForget = {
                 unreadable = false
                 save(emptyList())
@@ -129,15 +160,19 @@ fun CardsScreen(store: CardStore, arrival: Boolean, onBack: () -> Unit) {
             onRemove = { card -> cards?.let { save(it - card) } },
         ),
     )
-    if (scanning) ScanDialog(arrival, onDone = { card ->
-        scanning = false
-        cards?.let { save(it.with(card)) }
-    }, known = { card -> cards.orEmpty().any { it.taxCode == card.taxCode } }, onDismiss = { scanning = false })
+    read?.takeIf { cards != null && arrival && !known }?.let { card ->
+        AlertDialog(
+            onDismissRequest = scans::clear,
+            title = { Text(stringResource(R.string.card_whose, card.name + " " + card.surname)) },
+            text = { Text(stringResource(R.string.card_whose_text)) },
+            confirmButton = { Button(onClick = { keep(card.copy(mine = true)) }) { Text(stringResource(R.string.patient_yes)) } },
+            dismissButton = { FilledTonalButton(onClick = { keep(card) }) { Text(stringResource(R.string.patient_no)) } },
+        )
+    }
 }
 
 class CardActions(
     val onUnlock: () -> Unit = {},
-    val onScan: () -> Unit = {},
     /** Remove cards that can no longer be read */
     val onForget: () -> Unit = {},
     val onChange: (HealthCard, HealthCard) -> Unit = { _, _ -> },
@@ -154,10 +189,10 @@ private fun Secret() {
     }
 }
 
-/** [cards] is null while they're locked, or if they're [unreadable]. */
+/** [cards] is null while they're locked, or if they're [unreadable]; [nfc] if there's none, and false if it's off. */
 @Composable
 internal fun CardList(
-    cards: List<HealthCard>?, unreadable: Boolean, failed: Boolean, arrival: Boolean, nfc: Boolean, onBack: () -> Unit, actions: CardActions = CardActions(),
+    cards: List<HealthCard>?, unreadable: Boolean, failed: Boolean, arrival: Boolean, nfc: Boolean?, scan: Scan, onBack: () -> Unit, actions: CardActions = CardActions(),
 ) {
     var editing by remember { mutableStateOf<HealthCard?>(null) }
     var removing by remember { mutableStateOf<HealthCard?>(null) }
@@ -193,14 +228,10 @@ internal fun CardList(
                             TextButton(onClick = { removing = card }) { Text(stringResource(R.string.arrived_remove)) }
                         }
                     }
-                    if (nfc) FilledTonalButton(onClick = actions.onScan, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Outlined.Contactless, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.card_scan))
-                    } else Text(stringResource(R.string.card_no_nfc))
-                    Text(stringResource(R.string.cards_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
+            ScanPrompt(nfc, scan)
+            Text(stringResource(R.string.cards_privacy), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     editing?.let { card ->
@@ -296,67 +327,24 @@ private fun DoctorDialog(card: HealthCard, onDismiss: () -> Unit, onDone: (Healt
     )
 }
 
-private enum class Scan { WAITING, READING, LOST, OTHER_CARD }
-
-/** Waits for a card. Of one that isn't [known] yet it asks whose it is, if this phone can show it on [arrival]. */
+/** Cards are read as long as the page is open, so there's nothing to tap. */
 @Composable
-private fun ScanDialog(arrival: Boolean, known: (HealthCard) -> Boolean, onDone: (HealthCard) -> Unit, onDismiss: () -> Unit) {
-    val activity = LocalActivity.current ?: return
+private fun ScanPrompt(nfc: Boolean?, scan: Scan) = SoftCard {
     val context = LocalContext.current
-    val nfc = NfcAdapter.getDefaultAdapter(context) ?: return
-    var on by remember { mutableStateOf(nfc.isEnabled) }
-    var scan by remember { mutableStateOf(Scan.WAITING) }
-    var read by remember { mutableStateOf<HealthCard?>(null) }
-    LifecycleResumeEffect(Unit) {
-        on = nfc.isEnabled
-        nfc.enableReaderMode(activity, { tag: Tag ->
-            // On a thread of its own
-            if (read == null) {
-                scan = Scan.READING
-                try {
-                    val card = CardReader.read(tag)
-                    activity.runOnUiThread { if (!arrival || known(card)) onDone(card) else read = card }
-                } catch (e: CardReader.NotAHealthCard) {
-                    scan = Scan.OTHER_CARD
-                } catch (e: IOException) {
-                    scan = Scan.LOST
-                } catch (e: SecurityException) {
-                    // The card was taken away and another one came
-                    scan = Scan.LOST
-                }
-            }
-        }, NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK, Bundle())
-        onPauseOrDispose { nfc.disableReaderMode(activity) }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.Contactless, null, tint = MaterialTheme.colorScheme.primary)
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(stringResource(R.string.card_scan), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(when {
+                nfc == null -> R.string.card_no_nfc
+                !nfc -> R.string.card_nfc_off
+                scan == Scan.READING -> R.string.card_reading
+                scan == Scan.LOST -> R.string.card_lost
+                scan == Scan.OTHER_CARD -> R.string.card_other
+                else -> R.string.card_hold
+            }), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        }
     }
-    read?.let { card ->
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text(stringResource(R.string.card_whose, card.name + " " + card.surname)) },
-            text = { Text(stringResource(R.string.card_whose_text)) },
-            confirmButton = { Button(onClick = { onDone(card.copy(mine = true)) }) { Text(stringResource(R.string.patient_yes)) } },
-            dismissButton = { FilledTonalButton(onClick = { onDone(card) }) { Text(stringResource(R.string.patient_no)) } },
-        )
-        return
-    }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Outlined.Contactless, null) },
-        title = { Text(stringResource(R.string.card_scan)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(when {
-                    !on -> R.string.card_nfc_off
-                    scan == Scan.READING -> R.string.card_reading
-                    scan == Scan.LOST -> R.string.card_lost
-                    scan == Scan.OTHER_CARD -> R.string.card_other
-                    else -> R.string.card_hold
-                }))
-                if (on && scan == Scan.READING) LinearProgressIndicator(Modifier.fillMaxWidth())
-            }
-        },
-        confirmButton = {
-            if (!on) Button(onClick = { context.open(Intent(Settings.ACTION_NFC_SETTINGS), R.string.settings_locked_none) }) { Text(stringResource(R.string.card_nfc_settings)) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-    )
+    if (nfc == false) FilledTonalButton(onClick = { context.open(Intent(Settings.ACTION_NFC_SETTINGS), R.string.settings_locked_none) }) { Text(stringResource(R.string.card_nfc_settings)) }
+    else if (nfc == true && scan == Scan.READING) LinearProgressIndicator(Modifier.fillMaxWidth())
 }

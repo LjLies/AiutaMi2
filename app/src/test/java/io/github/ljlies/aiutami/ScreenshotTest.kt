@@ -34,6 +34,7 @@ import io.github.ljlies.aiutami.er.Sort
 import io.github.ljlies.aiutami.regions.Abruzzo
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.Scan
 import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Friuli
 import io.github.ljlies.aiutami.regions.Live
@@ -143,8 +144,8 @@ class ScreenshotTest {
         HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "80380000309876543210", LocalDate.of(2024, 2, 1)),
     )
     @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
-    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, {}) }
-    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, {}) }
+    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}) }
+    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.READING, {}) }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
     fun cardArrived() = shoot("card-arrived", dark = true) { ArrivedCard(cards[0], false) {} }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
