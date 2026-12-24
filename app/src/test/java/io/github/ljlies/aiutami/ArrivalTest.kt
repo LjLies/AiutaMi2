@@ -22,6 +22,7 @@ import android.os.Looper
 import android.os.Process
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
+import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
@@ -254,6 +255,52 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(60))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertNotNull("stays", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+    }
+
+    /** Another one on the way may be a false alarm: the chosen one still counts. */
+    @Test
+    fun falseAlarmOnTheWay() {
+        installMedicalInfo()
+        val service = follow()
+        val main = shadowOf(Looper.getMainLooper())
+        val lm = shadowOf(app.getSystemService(LocationManager::class.java))
+        val onTheWay = runBlocking { Catalogue.get(app) }.filter { it.placed }.first { Arrival.metres(at(0.0), it) in 5_000.0..20_000.0 }
+        fun move(to: Facility, north: Double, ahead: Long, provider: String = LocationManager.GPS_PROVIDER) {
+            lm.simulateLocation(at(0.0, age = -ahead * 1000).also {
+                it.provider = provider
+                it.latitude = to.lat!! + north / 111_195
+                it.longitude = to.lon!!
+                it.elapsedRealtimeNanos = (ahead + 1_000) * 1_000_000_000
+            })
+            main.idle()
+        }
+        fun following() = lm.getLocationRequests(LocationManager.GPS_PROVIDER).isNotEmpty()
+        move(hospital, 1_500.0, 0)
+        move(onTheWay, 20.0, 30)
+        move(onTheWay, 20.0, 80)
+        main.idleFor(Duration.ofSeconds(200))
+        assertTrue(ArrivalService.kept.value)
+        assertFalse("no GPS while there", following())
+
+        move(onTheWay, 1_500.0, 300, LocationManager.NETWORK_PROVIDER)
+        assertFalse(following())
+        move(onTheWay, 1_600.0, 365, LocationManager.NETWORK_PROVIDER)
+        assertTrue(following())
+        assertFalse(ArrivalService.kept.value)
+        assertEquals(hospital.key, ArrivalService.destination.value)
+        assertEquals(ArrivalService.FOLLOWING_ID, shadowOf(service.get()).lastForegroundNotificationId)
+
+        move(hospital, 20.0, 600)
+        main.idleFor(Duration.ofMillis(Arrival.STAY_MS + 100))
+        assertEquals("aloud again", audio.getStreamMaxVolume(AudioManager.STREAM_ALARM), audio.getStreamVolume(AudioManager.STREAM_ALARM))
+        main.idleFor(Duration.ofSeconds(60))
+        assertTrue(ArrivalService.kept.value)
+        assertFalse(following())
+        // That was the chosen one: whatever comes next isn't followed
+        move(onTheWay, 1_500.0, 700, LocationManager.NETWORK_PROVIDER)
+        move(onTheWay, 1_500.0, 800, LocationManager.NETWORK_PROVIDER)
+        assertFalse(following())
+        service.destroy()
     }
 
     @Test

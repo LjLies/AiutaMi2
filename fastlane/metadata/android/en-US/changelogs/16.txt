@@ -1,0 +1,2 @@
+After stopping near another emergency room on the way, the app still announces your arrival at the one you chose
+Calling 112 again after an arrival asks again if you're the patient
