@@ -47,7 +47,8 @@ Settings it can also take it for granted, or never ask. If you are, and this is 
 notification opens the emergency info kept in Android (allergies, medications, blood type, contacts), without
 unlocking the phone, and a voice says in Italian, loudly and once, that it's there. The notification can repeat
 that, if you need to call the staff's attention, and stays until you leave the hospital, for three days at most.
-To remove it before, open the app. A strip there also says when this is on, and cancels it.
+Swiped away, it comes back, unless a check of your position says that you've left. To remove it before, open
+the app. A strip there also says when this is on, and cancels it.
 
 You have arrived after a minute and a half near the emergency room you chose, or standing still at any other.
 If you then move on from another one, the one you chose still counts.
@@ -140,7 +141,7 @@ number of nearly all of them, usually the hospital's switchboard.
   emergency room's position.
 - **Medical info on arrival** uses your precise location, also while the app isn't on screen, until you
   arrive, you cancel it or four hours pass, and notifications to open the info. After that it checks now and
-  then, without GPS, whether you've left the hospital. AiutaMi can't read
+  then, without GPS, whether you've left the hospital, and with GPS for a moment if you swipe the notification away. AiutaMi can't read
   the info, or tell whether it's filled in. Whoever holds the phone can see it, as from the lock screen's
   emergency button.
 - **Health cards** are read without their PIN, which the app never asks for, and only if they can be read without

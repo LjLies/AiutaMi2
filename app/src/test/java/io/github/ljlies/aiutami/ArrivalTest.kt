@@ -219,8 +219,13 @@ class ArrivalTest {
         assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
-        // Swiped away, it's back, but doesn't open by itself again
+        // Swiped away, it's back if no position tells, but doesn't open by itself again
+        notifications.cancel(ArrivalService.AGAIN_ID)
         shadowOf(n.deleteIntent).savedIntent.let { service.get().onStartCommand(it, 0, 2) }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.AGAIN_ID))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(Arrival.CHECK_MS))
+        assertNotNull(shadowOf(notifications).getNotification(ArrivalService.AGAIN_ID))
         assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertNotNull(shadowOf(service.get()).lastForegroundNotification.contentIntent)
         // Until it's removed from the app
@@ -228,6 +233,50 @@ class ArrivalTest {
         service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
         assertFalse(ArrivalService.kept.value)
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    /** Swiped away, the position decides whether the notification comes back. */
+    @Test
+    fun swipedAway() {
+        installMedicalInfo()
+        val service = follow()
+        arrive()
+        val main = shadowOf(Looper.getMainLooper())
+        val lm = shadowOf(app.getSystemService(LocationManager::class.java))
+        main.idleFor(Duration.ofSeconds(60))
+        val swipe = shadowOf(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID).deleteIntent).savedIntent
+        fun swipeAt(metres: Double, ahead: Long) {
+            notifications.cancel(ArrivalService.ARRIVED_ID)
+            service.get().onStartCommand(swipe, 0, 2)
+            main.idle()
+            assertFalse("checks", lm.getLocationRequests(LocationManager.GPS_PROVIDER).isEmpty())
+            lm.simulateLocation(at(metres).also { it.elapsedRealtimeNanos = (ahead + 1_000) * 1_000_000_000 })
+            main.idle()
+            assertTrue("only once", lm.getLocationRequests(LocationManager.GPS_PROVIDER).isEmpty())
+        }
+        swipeAt(150.0, 10)
+        assertNotNull("still there", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        assertTrue(ArrivalService.kept.value)
+        swipeAt(500.0, 30)
+        assertNull("left", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        assertFalse(ArrivalService.kept.value)
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    @Test
+    fun awayNow() {
+        fun away(vararg way: Pair<Double, String>) = runBlocking {
+            val positions = Channel<Location>(Channel.UNLIMITED)
+            for ((metres, provider) in way) positions.send(at(metres).also { it.provider = provider })
+            Arrival.away(positions.receiveAsFlow(), hospital, from = 0, wait = 100)
+        }
+        val gps = LocationManager.GPS_PROVIDER
+        val network = LocationManager.NETWORK_PROVIDER
+        assertTrue(away(500.0 to gps))
+        assertFalse("GPS counts more", away(5_000.0 to network, 100.0 to gps))
+        assertTrue(away(5_000.0 to network))
+        assertFalse("not clear", away(800.0 to network))
+        assertFalse(away())
     }
 
     /** Without that permission, there's still the notification to tap, posted again when the screen goes off. */

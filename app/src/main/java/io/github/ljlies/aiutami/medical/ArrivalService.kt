@@ -45,6 +45,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -73,6 +74,7 @@ class ArrivalService : Service() {
     private var speaking: Job? = null
     /** The notification with the medical information */
     private var shown = ARRIVED_ID
+    private val swiped = Channel<Unit>(Channel.CONFLATED)
     private val notifications get() = getSystemService(NotificationManager::class.java)
     private val awake by lazy {
         getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "aiutami:arrival").apply { setReferenceCounted(false) }
@@ -86,7 +88,7 @@ class ArrivalService : Service() {
         when (intent?.action) {
             FOLLOW -> follow(intent.getStringExtra(FACILITY)?.let(Catalogue::parse), trial = false)
             TRY -> follow(null, trial = true)
-            KEEP -> if (_kept.value) foreground(shown, arrivedNotification(again = true)) else endIfIdle()
+            KEEP -> if (_kept.value) swiped.trySend(Unit) else endIfIdle()
             SAY -> {
                 say()
                 speaking?.invokeOnCompletion { endIfIdle() }
@@ -164,6 +166,7 @@ class ArrivalService : Service() {
             others = others.filter { !Arrival.sameArea(it, at) }
             _destination.value = null
             _kept.value = true
+            swiped.tryReceive()
             say()
             coroutineScope {
                 val showing = launch { show(trial = false) }
@@ -174,11 +177,20 @@ class ArrivalService : Service() {
                     if (f == null || f.key == at.key) awaitCancellation()
                     withTimeoutOrNull(until - SystemClock.elapsedRealtime()) { Arrival.left(passivePositions(), at, forMs = MOVED_MS) } ?: awaitCancellation()
                 }
+                // Swiped away, it's back as soon as it's clear that one is still there, or if nothing tells
+                val dismissed = launch {
+                    for (swipe in swiped) {
+                        if (!awake.isHeld) awake.acquire(Arrival.CHECK_MS + POST_AWAKE_MS)
+                        if (Arrival.away(checkedPositions(), at)) break
+                        foreground(shown, arrivedNotification(again = true))
+                    }
+                }
                 select {
                     gone.onJoin { reached = null }
                     moved.onJoin {}
+                    dismissed.onJoin { if (f == null || f.key == at.key) reached = null }
                 }
-                for (job in listOf(gone, moved, showing)) job.cancel()
+                for (job in listOf(gone, moved, dismissed, showing)) job.cancel()
             }
             if (reached == null) return
             _kept.value = false
@@ -192,6 +204,10 @@ class ArrivalService : Service() {
     /** Now and then, without GPS: from the network, or whatever other apps ask for */
     private fun roughPositions() =
         Locations.updates(this, ROUGH_INTERVAL_MS, 0f, listOf(LocationManager.NETWORK_PROVIDER, LocationManager.PASSIVE_PROVIDER))
+
+    /** With GPS too, for a moment */
+    private fun checkedPositions() =
+        Locations.updates(this, CHECK_INTERVAL_MS, 0f, listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER))
 
     private fun passivePositions() = Locations.updates(this, MOVED_MS, 0f, listOf(LocationManager.PASSIVE_PROVIDER))
 
@@ -386,6 +402,7 @@ class ArrivalService : Service() {
         private const val ROUGH_INTERVAL_MS = 15 * 60_000L
         /** Not a single position: the network's can be wrong */
         private const val MOVED_MS = 60_000L
+        private const val CHECK_INTERVAL_MS = 1_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
         private const val POST_AWAKE_MS = 5_000L
