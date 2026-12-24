@@ -161,11 +161,12 @@
     <string name="cards_privacy">Salvate solo su questo telefono, cifrate, e non nei backup. Non sostituiscono la tessera: portala comunque con te.</string>
     <string name="cards_unlock">Sblocca</string>
     <string name="cards_unlock_title">Mostra le tessere sanitarie</string>
+    <string name="cards_unlock_read">La tessera è stata letta: puoi allontanarla.</string>
     <string name="cards_unreadable">Le tessere salvate non si possono più leggere. Puoi toglierle e leggerle di nuovo.</string>
     <string name="cards_forget">Toglile</string>
     <string name="cards_not_saved">Non è stato possibile salvare la modifica.</string>
     <string name="card_scan">Leggi una tessera sanitaria</string>
-    <string name="card_hold">Appoggia la tessera sul retro del telefono e tienila ferma.</string>
+    <string name="card_hold">Appoggia la tessera sul retro del telefono e tienila ferma. Se era già lì, allontanala e riavvicinala.</string>
     <string name="card_reading">Lettura in corso: tienila ferma…</string>
     <string name="card_lost">La tessera si è allontanata troppo presto. Appoggiala di nuovo.</string>
     <string name="card_other">Non si riesce a leggerla come tessera sanitaria. Riprova, appoggiandola da sola.</string>

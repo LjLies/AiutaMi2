@@ -163,11 +163,12 @@
     <string name="cards_privacy">Kept encrypted on this phone only, and not in backups. This isn\'t a valid health card: keep carrying the real one.</string>
     <string name="cards_unlock">Unlock</string>
     <string name="cards_unlock_title">Show the health cards</string>
+    <string name="cards_unlock_read">The card has been read: you can take it away.</string>
     <string name="cards_unreadable">The saved cards can no longer be read. You can remove them and scan them again.</string>
     <string name="cards_forget">Remove them</string>
     <string name="cards_not_saved">The change couldn\'t be saved.</string>
     <string name="card_scan">Scan a health card</string>
-    <string name="card_hold">Hold the card flat against the back of the phone, and keep it still.</string>
+    <string name="card_hold">Hold the card flat against the back of the phone, and keep it still. If it was there already, take it away and back.</string>
     <string name="card_reading">Reading: keep it still…</string>
     <string name="card_lost">The card moved away too soon. Hold it there again.</string>
     <string name="card_other">This can\'t be read as an Italian health card. Try holding it again, by itself.</string>

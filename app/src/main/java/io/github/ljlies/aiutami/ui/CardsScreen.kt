@@ -111,16 +111,17 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     }
     val unlock = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { if (it.resultCode == Activity.RESULT_OK) load() }
     val title = stringResource(R.string.cards_unlock_title)
+    val done = if (read == null) null else stringResource(R.string.cards_unlock_read)
     fun unlock() {
         @Suppress("DEPRECATION") // The replacement needs a library before Android 11; this shows the same screen
-        val ask = context.getSystemService(KeyguardManager::class.java).createConfirmDeviceCredentialIntent(title, null)
+        val ask = context.getSystemService(KeyguardManager::class.java).createConfirmDeviceCredentialIntent(title, done)
         when {
             // Without a screen lock there's nothing to ask for
             ask == null -> load()
-            // It stays above this screen, instead of taking its place: the reader stays on
+            // It stays above this page, instead of taking its place
             Build.VERSION.SDK_INT >= 30 -> if (!asking) {
                 asking = true
-                BiometricPrompt.Builder(context).setTitle(title)
+                BiometricPrompt.Builder(context).setTitle(title).apply { done?.let(::setSubtitle) }
                     .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
                     .build().authenticate(CancellationSignal(), context.mainExecutor, object : BiometricPrompt.AuthenticationCallback() {
                         override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
@@ -134,7 +135,8 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
             else -> unlock.launch(ask)
         }
     }
-    LaunchedEffect(read) { if (cards == null && !unreadable) unlock() }
+    // Not while reading: touching the phone could move the card. If that fails, it's for another try first.
+    LaunchedEffect(read, scan) { if (cards == null && !unreadable && scan == Scan.WAITING) unlock() }
     fun keep(card: HealthCard) {
         val all = cards ?: return
         scans.clear()

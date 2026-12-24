@@ -4,17 +4,17 @@
 package io.github.ljlies.aiutami.medical
 
 import android.app.Activity
+import android.app.PendingIntent
 import android.content.Intent
 import android.nfc.NfcAdapter
 import android.nfc.Tag
+import android.nfc.tech.IsoDep
 import android.os.Build
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import java.io.IOException
 import java.util.concurrent.Executors
-import java.util.concurrent.TimeUnit
-import java.util.concurrent.TimeoutException
 
 enum class Scan { WAITING, READING, LOST, OTHER_CARD }
 
@@ -37,68 +37,59 @@ class Scans : ViewModel() {
 /**
  * Reads the cards held to the phone while [activity] is in front, or that opened it.
  *
- * All the while and not just when a card is expected, so that Android never offers its list of apps
- * for the card. Also, switching the reader on or off with a card on it can hang Android's NFC service
- * for seconds, until the system kills it; so that's never done on the main thread, and it may fail.
+ * In front, it asks Android to hand it the chip cards before any other app, and leaves the rest alone:
+ * a transport ticket goes to the app for those. It doesn't use the reader mode, where every tag comes
+ * here, and which has to be switched on and off: with a card there, that can hang Android's NFC service
+ * for seconds, until the system kills it, or have it find the same card again.
  */
 class CardScanner(private val activity: Activity, private val scans: Scans) {
     private val nfc: NfcAdapter? = NfcAdapter.getDefaultAdapter(activity)
-    private val worker = Executors.newSingleThreadScheduledExecutor()
-    @Volatile private var resumed = false
+    private val worker = Executors.newSingleThreadExecutor()
 
+    /** From the activity's onResume() */
     fun resume() {
-        resumed = true
-        worker.execute { listen(RETRIES) }
-    }
-
-    private fun listen(retries: Int) {
-        if (nfc == null || !resumed) return
-        try {
-            scans.on.value = nfc.isEnabled
-            nfc.enableReaderMode(activity, ::read, FLAGS, null)
-        } catch (e: RuntimeException) {
-            Log.w(TAG, "The NFC service isn't answering", e)
-            // It's restarted by the system
-            if (retries > 0) worker.schedule({ listen(retries - 1) }, RETRY_MS, TimeUnit.MILLISECONDS)
-        }
-    }
-
-    /**
-     * To be called before the activity's own onPause(), where Android switches the reader off on the
-     * main thread, unless it has been already.
-     */
-    fun pause() {
-        resumed = false
         if (nfc == null) return
-        val off = worker.submit {
-            try {
-                nfc.disableReaderMode(activity)
-            } catch (e: RuntimeException) {
-                Log.w(TAG, "The NFC service isn't answering", e)
-            }
-        }
-        // Enough for it to be marked as off, without waiting for a service that hangs
-        try { off.get(PAUSE_MS, TimeUnit.MILLISECONDS) } catch (e: TimeoutException) { }
+        // It waits for the NFC service, if that's busy
+        worker.execute { service { scans.on.value = nfc.isEnabled } }
+        // Android adds the card to the intent
+        val intent = Intent(activity, activity.javaClass).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP).putExtra(IN_FRONT, true)
+        val flags = PendingIntent.FLAG_UPDATE_CURRENT or if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0
+        val pending = PendingIntent.getActivity(activity, 0, intent, flags)
+        service { nfc.enableForegroundDispatch(activity, pending, null, arrayOf(arrayOf(IsoDep::class.java.name))) }
+    }
+
+    /** From the activity's onPause() */
+    fun pause() {
+        if (nfc != null) service { nfc.disableForegroundDispatch(activity) }
     }
 
     fun close() = worker.shutdown()
 
-    /** Reads the card that opened the app; false if it wasn't one. Before [resume], as the reader is only switched on after reading it. */
+    /** The NFC service can be gone; the system restarts it. Without it, cards just aren't read. */
+    private fun service(call: () -> Unit) = try {
+        call()
+    } catch (e: RuntimeException) {
+        Log.w(TAG, "The NFC service isn't answering", e)
+        Unit
+    }
+
+    /** Reads the card that comes with an [intent]; false if there's none. */
     fun open(intent: Intent?): Boolean {
         if (intent?.action != NfcAdapter.ACTION_TECH_DISCOVERED || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return false
         val tag = if (Build.VERSION.SDK_INT >= 33) intent.getParcelableExtra(NfcAdapter.EXTRA_TAG, Tag::class.java)
         else @Suppress("DEPRECATION") intent.getParcelableExtra(NfcAdapter.EXTRA_TAG)
         if (tag == null) return false
-        scans.wanted.value = true
-        worker.execute { read(tag) }
+        // At once, so that the cards' page waits for it before asking to unlock
+        scans.state.value = Scan.READING
+        if (!intent.getBooleanExtra(IN_FRONT, false)) scans.wanted.value = true
+        worker.execute { scans.state.value = read(tag) }
         return true
     }
 
-    private fun read(tag: Tag) {
+    private fun read(tag: Tag): Scan {
         // The one before is still waiting for an answer
-        if (scans.card.value != null) return
-        scans.state.value = Scan.READING
-        scans.state.value = try {
+        if (scans.card.value != null) return Scan.WAITING
+        return try {
             scans.card.value = CardReader.read(tag)
             Scan.WAITING
         } catch (e: CardReader.NotAHealthCard) {
@@ -109,16 +100,11 @@ class CardScanner(private val activity: Activity, private val scans: Scans) {
             // Taken away while another one came, or the NFC service is gone. Not logged: it could quote the card.
             Scan.LOST
         }
-        // Done with it: Android too should leave it alone until it's taken away
-        if (scans.state.value != Scan.LOST) try { nfc?.ignore(tag, IGNORE_MS, null, null) } catch (e: RuntimeException) { }
     }
 
-    private companion object {
-        const val TAG = "CardScanner"
-        const val FLAGS = NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_SKIP_NDEF_CHECK
-        const val RETRIES = 3
-        const val RETRY_MS = 2_000L
-        const val PAUSE_MS = 100L
-        const val IGNORE_MS = 1_000
+    companion object {
+        private const val TAG = "CardScanner"
+        /** The card came while the app was in front, maybe on another page */
+        const val IN_FRONT = "inFront"
     }
 }

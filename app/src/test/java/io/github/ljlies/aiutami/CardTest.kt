@@ -8,6 +8,7 @@ import android.app.KeyguardManager
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Looper
@@ -35,6 +36,7 @@ import io.github.ljlies.aiutami.medical.with
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -216,6 +218,32 @@ class CardTest {
             compose.waitUntil(10_000) { compose.onAllNodes(hasText("Unlock")).fetchSemanticsNodes().isNotEmpty() }
             assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
             assertEquals("asked at once", Build.VERSION.SDK_INT < 30, shadowOf(app).nextStartedActivity != null)
+        }
+    }
+
+    /** Reaching for the fingerprint sensor would move the card. */
+    @Test
+    @Config(sdk = [29])
+    fun readBeforeUnlocking() {
+        shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_NFC, true)
+        shadowOf(NfcAdapter.getDefaultAdapter(app)).setEnabled(true)
+        CardStore(app).save(listOf(anna))
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setIsDeviceSecure(true)
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setIsKeyguardSecure(true)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.scans {
+                it.state.value = Scan.READING
+                it.wanted.value = true
+            }
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("Reading", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+            assertNull(shadowOf(app).nextStartedActivity)
+            scenario.scans {
+                it.card.value = ugo
+                it.state.value = Scan.WAITING
+            }
+            compose.waitForIdle()
+            assertNotNull(shadowOf(app).nextStartedActivity)
+            assertNull("asked once", shadowOf(app).nextStartedActivity)
         }
     }
 
