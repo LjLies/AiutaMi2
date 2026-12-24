@@ -15,6 +15,7 @@ import io.github.ljlies.aiutami.medical.Scans
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -53,6 +54,7 @@ class CardScannerTest {
         assertFalse("in front already", scans.wanted.value)
         scanner.pause()
         assertNull(Nfc.techs)
+        assertThrows("even if the service keeps it", PendingIntent.CanceledException::class.java) { Nfc.intent!!.send() }
         assertFalse(scanner.open(Intent(Intent.ACTION_MAIN)))
         scanner.close()
     }

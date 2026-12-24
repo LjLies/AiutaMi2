@@ -238,12 +238,17 @@ class CardTest {
             compose.waitUntil(10_000) { compose.onAllNodes(hasText("Reading", substring = true)).fetchSemanticsNodes().isNotEmpty() }
             assertNull(shadowOf(app).nextStartedActivity)
             scenario.scans {
-                it.card.value = ugo
+                it.add(ugo)
                 it.state.value = Scan.WAITING
             }
             compose.waitForIdle()
             assertNotNull(shadowOf(app).nextStartedActivity)
             assertNull("asked once", shadowOf(app).nextStartedActivity)
+            // Another one before unlocking: both are kept
+            scenario.scans { it.add(anna) }
+            compose.waitForIdle()
+            assertNotNull("asked again", shadowOf(app).nextStartedActivity)
+            assertEquals(listOf(ugo, anna), scenario.scans { it.cards.value })
         }
     }
 
@@ -268,10 +273,24 @@ class CardTest {
     fun heldToThePhone() {
         CardStore(app).save(listOf(anna.copy(expires = null)))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            scenario.scans { it.card.value = anna.copy(mine = false) }
+            scenario.scans { it.add(anna.copy(mine = false)) }
             compose.waitUntil(10_000) { CardStore(app).load() == listOf(anna) }
             compose.waitUntil(10_000) { compose.onAllNodes(hasText(anna.taxCode)).fetchSemanticsNodes().isNotEmpty() }
-            assertNull(scenario.scans { listOf(it.card.value) }.single())
+            assertTrue(scenario.scans { it.cards.value }.isEmpty())
+        }
+    }
+
+    /** One after the other, quicker than they're saved */
+    @Test
+    fun twoAtOnce() {
+        CardStore(app).save(listOf(anna.copy(expires = null), ugo.copy(expires = null)))
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            scenario.scans {
+                it.add(anna)
+                it.add(ugo)
+            }
+            compose.waitUntil(10_000) { CardStore(app).load() == listOf(anna, ugo) }
+            assertTrue(scenario.scans { it.cards.value }.isEmpty())
         }
     }
 

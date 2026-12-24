@@ -175,6 +175,7 @@
     <string name="card_nfc_off">NFC is off. It\'s needed to read the card.</string>
     <string name="card_nfc_settings">Turn on NFC</string>
     <string name="card_no_nfc">This phone has no NFC, so it can\'t read cards.</string>
+    <string name="card_kept">Card read: %1$s</string>
     <string name="card_whose">%1$s: is it you?</string>
     <string name="card_whose_text">If so, when this phone shows your medical info on arrival at an emergency room, it will let the staff see this card too, without unlocking. Anywhere else, and for other people\'s cards, the phone has to be unlocked.</string>
     <string name="card_mine">It\'s mine: on arrival at an emergency room, show it without unlocking</string>

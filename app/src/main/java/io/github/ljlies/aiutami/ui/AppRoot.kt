@@ -152,11 +152,11 @@ fun AppRoot(vm: AppViewModel, scans: Scans) {
 
     // A health card can be held to the phone on any screen
     val onCards = screen == Screen.CARDS || screen == Screen.EMERGENCY_CARDS
-    val scanned by scans.card.collectAsStateWithLifecycle()
+    val scanned by scans.count.collectAsStateWithLifecycle()
     val wanted by scans.wanted.collectAsStateWithLifecycle()
     val scan by scans.state.collectAsStateWithLifecycle()
-    LaunchedEffect(scanned != null, wanted) {
-        if ((scanned != null || wanted) && !onCards) screen = Screen.CARDS
+    LaunchedEffect(scanned, wanted) {
+        if ((scans.cards.value.isNotEmpty() || wanted) && !onCards) screen = Screen.CARDS
         scans.wanted.value = false
     }
     LaunchedEffect(scan) {

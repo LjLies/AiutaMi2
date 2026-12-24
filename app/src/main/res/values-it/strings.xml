@@ -173,6 +173,7 @@
     <string name="card_nfc_off">L\'NFC è spento. Serve per leggere la tessera.</string>
     <string name="card_nfc_settings">Accendi l\'NFC</string>
     <string name="card_no_nfc">Questo telefono non ha l\'NFC, quindi non può leggere le tessere.</string>
+    <string name="card_kept">Tessera letta: %1$s</string>
     <string name="card_whose">%1$s: sei tu?</string>
     <string name="card_whose_text">Se sì, quando questo telefono mostra i tuoi dati medici all\'arrivo a un pronto soccorso, il personale potrà vedere anche questa tessera, senza sbloccarlo. Altrove, e per le tessere di altre persone, bisogna sbloccare il telefono.</string>
     <string name="card_mine">È la mia: all\'arrivo a un pronto soccorso, mostrala senza sbloccare</string>
