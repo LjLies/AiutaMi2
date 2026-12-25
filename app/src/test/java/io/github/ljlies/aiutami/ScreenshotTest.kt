@@ -3,8 +3,6 @@
 
 package io.github.ljlies.aiutami
 
-import android.content.Intent
-import android.app.PendingIntent
 import android.graphics.Bitmap
 import android.location.Location
 import androidx.activity.ComponentActivity
@@ -45,7 +43,7 @@ import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
-import io.github.ljlies.aiutami.ui.ArrivedCard
+import io.github.ljlies.aiutami.ui.ArrivedScreen
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
@@ -153,13 +151,13 @@ class ScreenshotTest {
     fun notificationCard() = shoot("notification-card") {
         Column(Modifier.background(Color.White).padding(16.dp), Arrangement.spacedBy(24.dp)) {
             for (card in listOf(null, cards[0])) for (l in listOf(R.layout.arrived_small, R.layout.arrived_big)) AndroidView({
-                ArrivalService.arrivedViews(it, l, PendingIntent.getService(it, 0, Intent(), PendingIntent.FLAG_IMMUTABLE), card).apply(it, null)
+                ArrivalService.arrivedViews(it, l, card).apply(it, null)
                 // What a narrow phone leaves beside the icon and the arrow
             }, Modifier.width(if (l == R.layout.arrived_small) 240.dp else 270.dp))
         }
     }
     @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
-    fun cardArrived() = shoot("card-arrived") { ArrivedCard(cards[0], false) {} }
+    fun cardArrived() = shoot("card-arrived") { ArrivedScreen(cards[0], false, {}, {}, {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }

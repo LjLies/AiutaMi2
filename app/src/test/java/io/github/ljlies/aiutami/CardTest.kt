@@ -6,6 +6,10 @@ package io.github.ljlies.aiutami
 import android.app.Application
 import android.app.KeyguardManager
 import android.content.Context
+import android.content.ComponentName
+import android.content.IntentFilter
+import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
@@ -30,6 +34,7 @@ import io.github.ljlies.aiutami.medical.CardActivity
 import io.github.ljlies.aiutami.medical.CardReader
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.MedicalInfo
 import io.github.ljlies.aiutami.medical.Scan
 import io.github.ljlies.aiutami.medical.Scans
 import io.github.ljlies.aiutami.medical.replaced
@@ -205,14 +210,9 @@ class CardTest {
     fun onTrial() {
         CardStore(app).save(listOf(ugo, anna))
         val service = trial()
-        assertTrue("Tessera sanitaria" in texts(service.get()))
-        assertFalse(ArrivalService.EXAMPLE.taxCode in texts(service.get()))
-        fun tapCard() = service.get().onStartCommand(Intent(app, ArrivalService::class.java).setAction("card"), 0, 2)
-        tapCard()
-        waitUntil { ArrivalService.EXAMPLE.taxCode in texts(service.get()) }
+        assertTrue(ArrivalService.EXAMPLE.taxCode in texts(service.get()))
         assertFalse(anna.taxCode in texts(service.get()))
-        tapCard()
-        waitUntil { ArrivalService.EXAMPLE.taxCode !in texts(service.get()) }
+        assertEquals(CardActivity::class.java.name, shadowOf(shadowOf(service.get()).lastForegroundNotification.contentIntent).savedIntent.component!!.className)
         service.destroy()
     }
 
@@ -220,9 +220,21 @@ class CardTest {
     fun nobodysCard() {
         CardStore(app).save(listOf(ugo))
         val service = trial()
-        assertFalse("Tessera sanitaria" in texts(service.get()))
+        assertNull(ArrivalService.card.value)
+        assertFalse(ugo.taxCode in texts(service.get()))
         assertTrue("Mostra i dati medici" in texts(service.get()))
         service.destroy()
+    }
+
+    private fun installMedicalInfo() {
+        val name = ComponentName("com.android.emergency", "com.android.emergency.view.ViewInfoActivity")
+        shadowOf(app.packageManager).addOrUpdateActivity(ActivityInfo().apply {
+            packageName = name.packageName
+            this.name = name.className
+            exported = true
+            applicationInfo = ApplicationInfo().apply { packageName = name.packageName; flags = ApplicationInfo.FLAG_SYSTEM }
+        })
+        shadowOf(app.packageManager).addIntentFilterForActivity(name, IntentFilter(MedicalInfo.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) })
     }
 
     /** The page is in Italian even if the app isn't, and closes once it's over. */
@@ -235,7 +247,14 @@ class CardTest {
         val service = trial()
         ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { scenario ->
             compose.waitUntil(5_000) { compose.onAllNodes(hasText(ArrivalService.EXAMPLE.taxCode)).fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText("Tessera sanitaria").assertIsDisplayed()
+            compose.onNodeWithText("Per il personale sanitario").assertIsDisplayed()
+            installMedicalInfo()
+            compose.onNodeWithText("Dati medici").performClick()
+            compose.waitForIdle()
+            val info = shadowOf(app).nextStartedActivity
+            assertEquals("com.android.emergency", info.component!!.packageName)
+            assertTrue("nothing else under it", info.flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0)
+            scenario.onActivity { assertFalse("still there when that closes", it.isFinishing) }
             assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
             service.destroy()
             shadowOf(Looper.getMainLooper()).idle()
