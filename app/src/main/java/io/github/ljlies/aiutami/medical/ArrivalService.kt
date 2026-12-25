@@ -57,8 +57,10 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
@@ -247,8 +249,9 @@ class ArrivalService : Service() {
      * it also opens by itself; in use, it shows on top of the other app, to be tapped. Then it opens by
      * itself as soon as the screen goes off, posted as a new one.
      *
-     * Later on it's only posted again when the screen goes off: Android can hide from the lock screen
-     * what was there when the notifications were last opened, until it's updated.
+     * Later on it's posted again, quietly, when the screen goes off and while the lock screen may be
+     * showing: Android can hide from it what it takes as already seen, until it's updated, and nothing
+     * tells when the medical information has been closed.
      */
     private suspend fun show(trial: Boolean) {
         // The medical information matters more: it doesn't wait for long
@@ -256,7 +259,8 @@ class ArrivalService : Service() {
         val card = withTimeoutOrNull(CARD_WAIT_MS) { owners.await() }
         // Trying out needs no unlocking, so it doesn't show the real one
         _card.value = if (card != null && trial) EXAMPLE else card
-        val inUse = getSystemService(PowerManager::class.java).isInteractive && !getSystemService(KeyguardManager::class.java).isKeyguardLocked
+        val screenOn = getSystemService(PowerManager::class.java).isInteractive
+        val inUse = screenOn && !locked
         var opens = inUse
         shown = ARRIVED_ID
         foreground(shown, arrivedNotification(trial))
@@ -267,31 +271,64 @@ class ArrivalService : Service() {
         }
         val since = SystemClock.elapsedRealtime()
         try {
-            screenOffs().collect {
-                // Until the system considers it off
-                delay(SCREEN_OFF_MS)
-                val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this@ArrivalService)
-                opens = false
-                if (open) shown = AGAIN_ID
-                foreground(shown, arrivedNotification(trial, again = !open))
+            coroutineScope {
+                val calling = if (screenOn || opensWhenLocked(this@ArrivalService)) null else launch { callAgain(trial) }
+                screens().onStart { if (screenOn) emit(true) }.collectLatest { on ->
+                    if (on) {
+                        calling?.cancel()
+                        while (true) {
+                            delay(LOCK_SCREEN_MS)
+                            if (!locked) break
+                            // If it was swiped away, that's for the delete intent
+                            if (notifications.activeNotifications.any { it.id == shown }) foreground(shown, arrivedNotification(trial, again = true))
+                        }
+                    } else {
+                        // Until the system considers it off
+                        delay(SCREEN_OFF_MS)
+                        val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this@ArrivalService)
+                        opens = false
+                        if (open) shown = AGAIN_ID
+                        foreground(shown, arrivedNotification(trial, again = !open))
+                    }
+                }
             }
         } finally {
             _card.value = null
         }
     }
 
+    private val locked get() = getSystemService(KeyguardManager::class.java).isKeyguardLocked
+
+    /**
+     * Without the permission to open by itself, an app can't turn the screen on: at most Android does,
+     * for a moment, for a new notification, if it's set to and the phone isn't covered. So there are a
+     * few, one in place of the other, after the voice has made someone look for the phone.
+     */
+    private suspend fun callAgain(trial: Boolean) {
+        speaking?.join()
+        repeat(CALLS) {
+            val before = shown
+            shown = if (before == ARRIVED_ID) AGAIN_ID else ARRIVED_ID
+            foreground(shown, arrivedNotification(trial))
+            notifications.cancel(before)
+            delay(CALLS_MS)
+        }
+    }
+
     /** The phone owner's, and nobody else's */
     private suspend fun ownersCard() = CardStore(this).run { if (any) withContext(Dispatchers.IO) { load() } else null }?.find { it.mine }
 
-    private fun screenOffs(): Flow<Unit> = callbackFlow {
+    /** Whether it's on, when that changes */
+    private fun screens(): Flow<Boolean> = callbackFlow {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
+                val on = intent.action == Intent.ACTION_SCREEN_ON
                 // Not to shorten a longer one, for the voice
-                if (!awake.isHeld) awake.acquire(POST_AWAKE_MS)
-                trySend(Unit)
+                if (!on && !awake.isHeld) awake.acquire(POST_AWAKE_MS)
+                trySend(on)
             }
         }
-        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) }, ContextCompat.RECEIVER_NOT_EXPORTED)
         awaitClose { unregisterReceiver(receiver) }
     }
 
@@ -390,6 +427,9 @@ class ArrivalService : Service() {
         private const val CHECK_INTERVAL_MS = 1_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
+        private const val LOCK_SCREEN_MS = 3_000L
+        private const val CALLS = 3
+        private const val CALLS_MS = 15_000L
         private const val CARD_WAIT_MS = 2_000L
         private const val POST_AWAKE_MS = 5_000L
         const val TRIAL_MS = 10_000L

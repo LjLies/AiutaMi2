@@ -260,6 +260,7 @@ internal fun CardList(
                             Spacer(Modifier.width(12.dp))
                             Switch(card.mine, onCheckedChange = null)
                         }
+                        if (arrival && card.mine) LockedHint(MaterialTheme.colorScheme.primary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(onClick = { editing = card }) { Text(stringResource(if (card.hasDoctor) R.string.card_doctor_edit else R.string.card_doctor_add)) }
                             TextButton(onClick = { removing = card }) { Text(stringResource(R.string.arrived_remove)) }
