@@ -33,6 +33,8 @@ import io.github.ljlies.aiutami.er.Service
 import io.github.ljlies.aiutami.er.Sort
 import io.github.ljlies.aiutami.regions.Abruzzo
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.Scan
 import io.github.ljlies.aiutami.regions.AltoAdige
 import io.github.ljlies.aiutami.regions.Friuli
 import io.github.ljlies.aiutami.regions.Live
@@ -43,6 +45,7 @@ import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
+import io.github.ljlies.aiutami.ui.CardList
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
 import io.github.ljlies.aiutami.ui.SettingsScreen
@@ -57,6 +60,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.Instant
+import java.time.LocalDate
 
 /** Renders the screens to PNGs for a look and for the store; only when -Pscreenshots=DIR is given. */
 @RunWith(RobolectricTestRunner::class)
@@ -134,6 +138,13 @@ class ScreenshotTest {
     @Test fun medicalInfoAsked() = shoot("medical-info-asked") { List(rome(0).let { it.copy(destination = it.entries[0].key) }) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun settingsArrival() = shoot("settings-arrival") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, ArrivalSettings(Patient.ASK, {}) {}) }
+    private val cards = listOf(
+        HealthCard("ROSSI", "MARIA", "RSSMRA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), "Dott. Bianchi", "02 1234567", "333 1234567"),
+        HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "80380000309876543210", LocalDate.of(2024, 2, 1)),
+    )
+    @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
+    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, Scan.WAITING, {}, first = true) }
+    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, Scan.WAITING, {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
@@ -141,7 +152,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w360dp-h1000dp-xhdpi")
     fun trentoItalianSmall() = shoot("trento-open-it-small") { List(trento(0)) }
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
-    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
+    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null, cardScan = Scan.WAITING) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
     @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}) }
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }

@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
+import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -33,7 +34,7 @@ import io.github.ljlies.aiutami.R
 
 /** Whom to call in Italy, and that they know better than the app. */
 @Composable
-fun EmergencyScreen(onBack: () -> Unit, onAmbulance: () -> Unit = {}) {
+fun EmergencyScreen(onBack: () -> Unit, onAmbulance: () -> Unit = {}, onCards: (() -> Unit)? = null) {
     val context = LocalContext.current
     Scaffold(topBar = { BackTopBar(stringResource(R.string.emergency_title), onBack) }) { padding ->
         Column(
@@ -58,6 +59,13 @@ fun EmergencyScreen(onBack: () -> Unit, onAmbulance: () -> Unit = {}) {
             SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
                 Text(stringResource(R.string.emergency_heed_title), style = MaterialTheme.typography.titleMedium)
                 Text(stringResource(R.string.emergency_heed))
+            }
+            onCards?.let {
+                FilledTonalButton(onClick = it, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Outlined.Badge, null, Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.cards))
+                }
             }
             Numbers(stringResource(R.string.emergency_116117_title), stringResource(R.string.emergency_116117), listOf("116117"), "https://www.salute.gov.it/new/it/tema/nuova-assistenza-distrettuale/numero-europeo-cure-non-urgenti-116117/")
             Numbers(stringResource(R.string.emergency_118_title), stringResource(R.string.emergency_118), listOf("118"), onCall = onAmbulance)

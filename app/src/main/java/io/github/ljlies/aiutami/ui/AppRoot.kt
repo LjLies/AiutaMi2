@@ -5,6 +5,7 @@ package io.github.ljlies.aiutami.ui
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.nfc.NfcAdapter
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.PredictiveBackHandler
@@ -52,7 +53,10 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Compass
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.MedicalInfo
+import io.github.ljlies.aiutami.medical.Scan
+import io.github.ljlies.aiutami.medical.Scans
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.NonCancellable
@@ -62,17 +66,17 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 enum class Screen {
-    MAIN, EMERGENCY, SETTINGS, ABOUT;
+    MAIN, EMERGENCY, SETTINGS, ABOUT, CARDS, EMERGENCY_CARDS;
 
     /** Where back leads from here */
-    val parent get() = when (this) { MAIN, EMERGENCY, SETTINGS -> MAIN; ABOUT -> SETTINGS }
+    val parent get() = when (this) { MAIN, EMERGENCY, SETTINGS -> MAIN; ABOUT, CARDS -> SETTINGS; EMERGENCY_CARDS -> EMERGENCY }
 }
 
 private const val TRIAL = "trial"
 private val LOCATION = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 
 @Composable
-fun AppRoot(vm: AppViewModel) {
+fun AppRoot(vm: AppViewModel, scans: Scans) {
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(Screen.MAIN) }
     fun granted() = LOCATION.any { ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED }
@@ -100,6 +104,7 @@ fun AppRoot(vm: AppViewModel) {
         askArrival.launch(if (Build.VERSION.SDK_INT >= 33) LOCATION + Manifest.permission.POST_NOTIFICATIONS else LOCATION)
     }
     val settings = remember { Settings(context) }
+    val cards = remember { CardStore(context) }
     var patient by remember { mutableStateOf(settings.patient) }
     fun navigate(f: Facility) = when {
         !medicalInfo || !f.placed || f.key == destination || patient == Patient.NEVER -> context.navigateTo(f)
@@ -145,7 +150,29 @@ fun AppRoot(vm: AppViewModel) {
     val list = rememberLazyListState()
     WatchList(vm, list)
 
-    ScreenHost(screen, { screen = screen.parent }) { s ->
+    // A health card can be held to the phone on any screen
+    val onCards = screen == Screen.CARDS || screen == Screen.EMERGENCY_CARDS
+    val scanned by scans.count.collectAsStateWithLifecycle()
+    val wanted by scans.wanted.collectAsStateWithLifecycle()
+    val scan by scans.state.collectAsStateWithLifecycle()
+    val nfcOn by scans.on.collectAsStateWithLifecycle()
+    LaunchedEffect(scanned, wanted) {
+        if ((scans.cards.value.isNotEmpty() || wanted) && !onCards) screen = Screen.CARDS
+        scans.wanted.value = false
+    }
+    LaunchedEffect(scan) {
+        // The cards' page says it by itself
+        if (!onCards && !scans.wanted.value) when (scan) {
+            Scan.LOST -> R.string.card_lost
+            Scan.OTHER_CARD -> R.string.card_other
+            else -> null
+        }?.let { Toast.makeText(context, it, Toast.LENGTH_LONG).show() }
+    }
+
+    ScreenHost(screen, {
+        if (onCards) scans.clear()
+        screen = screen.parent
+    }) { s ->
         when (s) {
             Screen.MAIN -> ListScreen(
                 state, hasPermission, heading?.let { it + declination }, list,
@@ -157,15 +184,24 @@ fun AppRoot(vm: AppViewModel) {
                         onNavigate = { navigate(it.facility) }, onNoArrival = { ArrivalService.stop(context) },
                     )
                 },
+                cardScan = if (nfcOn == true && !cards.any) scan else null,
             )
-            Screen.EMERGENCY -> EmergencyScreen(onBack = { screen = Screen.MAIN }, onAmbulance = { ambulance() })
+            Screen.EMERGENCY -> EmergencyScreen(
+                onBack = { screen = Screen.MAIN }, onAmbulance = { ambulance() },
+                onCards = if (cards.any) ({ screen = Screen.EMERGENCY_CARDS }) else null,
+            )
             Screen.SETTINGS -> SettingsScreen(
                 state.worthChoice, vm::setWorth, onBack = { screen = Screen.MAIN }, onAbout = { screen = Screen.ABOUT },
                 arrival = if (!medicalInfo) null else ArrivalSettings(patient, onTry = { askArrival(TRIAL) }) {
                     settings.patient = it
                     patient = it
                 },
+                onCards = if (cards.any || NfcAdapter.getDefaultAdapter(context) != null) ({ screen = Screen.CARDS }) else null,
             )
+            Screen.CARDS, Screen.EMERGENCY_CARDS -> CardsScreen(cards, scans, onBack = {
+                scans.clear()
+                screen = s.parent
+            })
             Screen.ABOUT -> AboutScreen(onBack = { screen = Screen.SETTINGS })
         }
     }
