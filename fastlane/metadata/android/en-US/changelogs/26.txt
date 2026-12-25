@@ -1,0 +1,2 @@
+On arrival, the notification shows at once and the voice comes right after it, instead of several notifications in a row
+The page with the health card also turns the screen on, if full-screen notifications are allowed
