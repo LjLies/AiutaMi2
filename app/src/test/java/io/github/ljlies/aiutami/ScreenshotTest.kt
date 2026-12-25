@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -42,6 +43,7 @@ import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
+import io.github.ljlies.aiutami.ui.ArrivedScreen
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
@@ -139,12 +141,23 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun settingsArrival() = shoot("settings-arrival") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, ArrivalSettings(Patient.ASK, {}) {}) }
     private val cards = listOf(
-        HealthCard("ROSSI", "MARIA", "RSSMRA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), "Dott. Bianchi", "02 1234567", "333 1234567"),
+        HealthCard("ROSSI", "MARIA", "RSSMRA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), true, "Dott. Bianchi", "02 1234567", "333 1234567"),
         HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "80380000309876543210", LocalDate.of(2024, 2, 1)),
     )
     @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
-    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, Scan.WAITING, {}, first = true) }
-    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, Scan.WAITING, {}) }
+    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}, first = true) }
+    @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.WAITING, {}) }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h700dp-xhdpi")
+    fun notificationCard() = shoot("notification-card") {
+        Column(Modifier.background(Color.White).padding(16.dp), Arrangement.spacedBy(24.dp)) {
+            for (card in listOf(null, cards[0])) for (l in listOf(R.layout.arrived_small, R.layout.arrived_big)) AndroidView({
+                ArrivalService.arrivedViews(it, l, card).apply(it, null)
+                // What a narrow phone leaves beside the icon and the arrow
+            }, Modifier.width(if (l == R.layout.arrived_small) 240.dp else 270.dp))
+        }
+    }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
+    fun cardArrived() = shoot("card-arrived") { ArrivedScreen(cards[0], false, {}, {}, {}) }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }

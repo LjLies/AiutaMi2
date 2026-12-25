@@ -1,0 +1,1 @@
+Le tessere sanitarie vengono lette una volta sola, prima che l'app chieda di sbloccare; i biglietti dei trasporti sono lasciati alle altre app

@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.transformLatest
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Tells when an emergency room has been reached: the chosen one ([to]), if there is one, some time
@@ -81,6 +82,7 @@ class Arrival(private val to: Facility?, others: List<Facility>, private val sta
         private const val TRUSTED_MS = 120_000L
         /** Long enough not to take driving past for arriving */
         const val STAY_MS = 90_000L
+        const val CHECK_MS = 20_000L
         private const val LEFT = 1_000.0
         private const val LEFT_MS = 10 * 60_000L
 
@@ -97,6 +99,21 @@ class Arrival(private val to: Facility?, others: List<Facility>, private val sta
                 else if (metres - at.accuracy > LEFT && since == null) since = at.time
                 metres - at.accuracy > LEFT && at.time - since!! >= forMs
             }
+        }
+
+        /**
+         * Whether [positions] are away from [f] right now, for when one asks. The network's only count
+         * if GPS says nothing for a while, and if they're farther. False if nothing tells.
+         */
+        suspend fun away(positions: Flow<Location>, f: Facility, from: Long = System.currentTimeMillis(), wait: Long = CHECK_MS): Boolean {
+            var rough = false
+            return withTimeoutOrNull(wait) {
+                positions.filter { it.time >= from }.mapNotNull { at ->
+                    val metres = metres(at, f) - at.accuracy
+                    if (at.provider == LocationManager.GPS_PROVIDER && at.accuracy <= VAGUE) metres > AWAY
+                    else null.also { rough = metres > LEFT }
+                }.first()
+            } ?: rough
         }
 
         fun metres(at: Location, f: Facility) = Geo.distance(at.latitude, at.longitude, f.lat!!, f.lon!!)

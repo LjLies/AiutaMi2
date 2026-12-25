@@ -11,5 +11,6 @@
         android:background="@drawable/arrived_button" android:gravity="center" android:maxLines="1"
         android:paddingStart="18dp" android:paddingEnd="18dp"
         android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" />
+    <TextView android:id="@+id/code" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
     <TextView android:id="@+id/text" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
 </LinearLayout>

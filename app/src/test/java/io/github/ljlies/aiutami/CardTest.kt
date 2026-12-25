@@ -6,10 +6,18 @@ package io.github.ljlies.aiutami
 import android.app.Application
 import android.app.KeyguardManager
 import android.content.Context
+import android.content.ComponentName
+import android.content.IntentFilter
+import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
 import android.os.Build
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
@@ -17,14 +25,19 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
+import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardActivity
 import io.github.ljlies.aiutami.medical.CardReader
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
+import io.github.ljlies.aiutami.medical.MedicalInfo
 import io.github.ljlies.aiutami.medical.Scan
 import io.github.ljlies.aiutami.medical.Scans
+import io.github.ljlies.aiutami.medical.replaced
 import io.github.ljlies.aiutami.medical.with
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -37,12 +50,14 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowNfcAdapter
 import java.io.File
 import java.io.IOException
+import java.time.Duration
 import java.time.LocalDate
 import javax.crypto.SecretKey
 import javax.crypto.spec.SecretKeySpec
@@ -58,7 +73,7 @@ class CardTest {
     private lateinit var hardware: (Context) -> SecretKey
 
     private val id = "6030123456789008"
-    private val anna = HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1))
+    private val anna = HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), mine = true)
     private val ugo = HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "", LocalDate.of(2020, 1, 1))
 
     @Before
@@ -97,7 +112,7 @@ class CardTest {
     @Test
     fun reads() {
         val files = mapOf(0x1003 to id.toByteArray(), 0x1102 to data)
-        assertEquals(anna, CardReader.read(card(files)))
+        assertEquals(anna.copy(mine = false), CardReader.read(card(files)))
         // Long names, in more than one piece
         val long = "MARIA ANTONIETTA".padEnd(86, 'A')
         val more = personal("6030", "01022025", "01022031", "B".repeat(80), long, "01011980", "F", "", "RSSNNA80A41F205X", "", "", "", "", "", "", "")
@@ -144,9 +159,10 @@ class CardTest {
     @Test
     fun scannedAgain() {
         val before = listOf(anna.copy(doctor = "Bianchi"), ugo)
-        val renewed = anna.copy(expires = LocalDate.of(2037, 1, 1))
-        assertEquals(listOf(renewed.copy(doctor = "Bianchi"), ugo), before.with(renewed))
-        assertEquals(listOf(anna, ugo), listOf(anna).with(ugo))
+        val renewed = anna.copy(mine = false, expires = LocalDate.of(2037, 1, 1))
+        assertEquals(listOf(renewed.copy(mine = true, doctor = "Bianchi"), ugo), before.with(renewed))
+        assertEquals("only one owner", listOf(false, true), before.replaced(ugo, ugo.copy(mine = true)).map { it.mine })
+        assertEquals(listOf(false, true), listOf(anna).with(ugo.copy(mine = true)).map { it.mine })
     }
 
     /** Told while asking for the location; then, once a card has been read, where it is. */
@@ -160,6 +176,97 @@ class CardTest {
             scenario.scans { it.add(anna) }
             compose.waitUntil(10_000) { compose.onAllNodes(hasText("find it again in Settings", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         }
+    }
+
+    private fun trial() = Robolectric.buildService(ArrivalService::class.java).create().also {
+        ArrivalService.tryOut(app)
+        it.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
+        waitUntil { shadowOf(it.get()).lastForegroundNotificationId == ArrivalService.ARRIVED_ID }
+    }
+
+    private fun waitUntil(what: () -> Boolean) {
+        for (i in 1..200) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (what()) return
+            Thread.sleep(10)
+        }
+        throw AssertionError("Not in time")
+    }
+
+    /** What the notification shows, unfolded */
+    private fun texts(service: ArrivalService): List<String> {
+        fun visible(v: View): List<String> = when {
+            v.visibility != View.VISIBLE -> emptyList()
+            v is ViewGroup -> (0 until v.childCount).flatMap { visible(v.getChildAt(it)) }
+            else -> listOf((v as TextView).text.toString())
+        }
+        @Suppress("DEPRECATION")
+        return visible(shadowOf(service).lastForegroundNotification.bigContentView.apply(app, null))
+    }
+
+    /** Trying out doesn't show the real card, as it asks for no unlocking. */
+    @Test
+    fun onTrial() {
+        CardStore(app).save(listOf(ugo, anna))
+        val service = trial()
+        assertTrue(ArrivalService.EXAMPLE.taxCode in texts(service.get()))
+        assertFalse(anna.taxCode in texts(service.get()))
+        assertEquals(CardActivity::class.java.name, shadowOf(shadowOf(service.get()).lastForegroundNotification.contentIntent).savedIntent.component!!.className)
+        service.destroy()
+    }
+
+    @Test
+    fun nobodysCard() {
+        CardStore(app).save(listOf(ugo))
+        val service = trial()
+        assertNull(ArrivalService.card.value)
+        assertFalse(ugo.taxCode in texts(service.get()))
+        assertTrue("Mostra i dati medici" in texts(service.get()))
+        service.destroy()
+    }
+
+    private fun installMedicalInfo() {
+        val name = ComponentName("com.android.emergency", "com.android.emergency.view.ViewInfoActivity")
+        shadowOf(app.packageManager).addOrUpdateActivity(ActivityInfo().apply {
+            packageName = name.packageName
+            this.name = name.className
+            exported = true
+            applicationInfo = ApplicationInfo().apply { packageName = name.packageName; flags = ApplicationInfo.FLAG_SYSTEM }
+        })
+        shadowOf(app.packageManager).addIntentFilterForActivity(name, IntentFilter(MedicalInfo.ACTION).apply { addCategory(Intent.CATEGORY_DEFAULT) })
+    }
+
+    /** The page is in Italian even if the app isn't, and closes once it's over. */
+    @Test
+    @Config(sdk = [30, 35])
+    fun cardPage() {
+        CardStore(app).save(listOf(ugo, anna))
+        // The library's own, for receivers before Android 13: on a phone it's granted with the manifest
+        shadowOf(app).grantPermissions(app.packageName + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        val service = trial()
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { scenario ->
+            compose.waitUntil(5_000) { compose.onAllNodes(hasText(ArrivalService.EXAMPLE.taxCode)).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Per il personale sanitario").assertIsDisplayed()
+            installMedicalInfo()
+            compose.onNodeWithText("Dati medici").performClick()
+            compose.waitForIdle()
+            val info = shadowOf(app).nextStartedActivity
+            assertEquals("com.android.emergency", info.component!!.packageName)
+            assertTrue("nothing else under it", info.flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0)
+            scenario.onActivity { assertFalse("still there when that closes", it.isFinishing) }
+            assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
+            service.destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+            scenario.onActivity { assertTrue(it.isFinishing) }
+        }
+    }
+
+    /** Nothing opens it elsewhere. */
+    @Test
+    fun notAtTheHospital() {
+        CardStore(app).save(listOf(anna))
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { assertEquals(Lifecycle.State.DESTROYED, it.state) }
     }
 
     private fun openCards() {
@@ -236,11 +343,9 @@ class CardTest {
     fun heldToThePhone() {
         CardStore(app).save(listOf(anna.copy(expires = null)))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
-            scenario.scans { it.add(anna) }
+            scenario.scans { it.add(anna.copy(mine = false)) }
             compose.waitUntil(10_000) { CardStore(app).load() == listOf(anna) }
             compose.waitUntil(10_000) { compose.onAllNodes(hasText(anna.taxCode)).fetchSemanticsNodes().isNotEmpty() }
-            scenario.scans { it.add(ugo) }
-            compose.waitUntil(10_000) { CardStore(app).load() == listOf(anna, ugo) }
             assertTrue(scenario.scans { it.cards.value }.isEmpty())
         }
     }

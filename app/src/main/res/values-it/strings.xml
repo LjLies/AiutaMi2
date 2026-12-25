@@ -87,7 +87,7 @@
     <string name="about_data_title">Elenco dei pronto soccorso</string>
     <string name="about_data">Contenuto nell\'app, dai servizi qui sopra e, altrove, da OpenStreetMap: © i contributori di OpenStreetMap, con licenza Open Database License (openstreetmap.org/copyright). Alcuni possono mancare, essere chiusi o non avere affatto un pronto soccorso.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI), e alcuni da prontosoccorsi.it anziché dal servizio sanitario. L\'app di navigazione che apri riceve la posizione del pronto soccorso. Se chiedi i dati medici all\'arrivo, l\'app segue la tua posizione finché non arrivi, per quattro ore al massimo, anche quando non è sullo schermo. Poi controlla ogni tanto, senza GPS, se te ne sei andato, per togliere la notifica. Quei dati sono di Android: AiutaMi li apre ma non può leggerli, e si vedono anche a telefono bloccato. Le tessere sanitarie sono salvate sul telefono, cifrate, e non nei backup. Si vedono dopo averlo sbloccato.</string>
+    <string name="about_privacy">La tua posizione resta sul telefono. Ai servizi in tempo reale l\'app chiede una regione o una provincia intera per volta, e in Lombardia anche ogni pronto soccorso che vedi nell\'elenco: possono quindi capire a grandi linee quale zona ti interessa. I dati del Lazio arrivano dai server di Microsoft (Power BI), e alcuni da prontosoccorsi.it anziché dal servizio sanitario. L\'app di navigazione che apri riceve la posizione del pronto soccorso. Se chiedi i dati medici all\'arrivo, l\'app segue la tua posizione finché non arrivi, per quattro ore al massimo, anche quando non è sullo schermo. Poi controlla ogni tanto, senza GPS, se te ne sei andato, per togliere la notifica, e con il GPS per un momento se la fai scorrere via. Quei dati sono di Android: AiutaMi li apre ma non può leggerli, e si vedono anche a telefono bloccato. Le tessere sanitarie sono salvate sul telefono, cifrate, e non nei backup. Si vedono dopo averlo sbloccato; la tua può comparire anche senza, solo al pronto soccorso dove l\'app ha rilevato il tuo arrivo.</string>
     <string name="about_independent_title">Progetto indipendente</string>
     <string name="about_independent">AiutaMi non è affiliata, approvata o collegata a nessuna regione, azienda sanitaria o ospedale.</string>
     <string name="about_license_title">Licenza</string>
@@ -145,7 +145,8 @@
     <string name="settings_fill_desc">Sono salvati in Android: AiutaMi può aprirli ma non leggerli, né sapere se ci sono</string>
     <string name="settings_arrival_desc">Dopo 10 secondi fa come all\'arrivo, a tutto volume. C\'è il tempo di bloccare il telefono, o di aprire un\'altra app.</string>
     <string name="settings_locked">Aprili senza toccare, a telefono bloccato</string>
-    <string name="settings_locked_desc">Ora compare una notifica, e toccandola i dati si aprono senza sbloccare. Se consenti ad AiutaMi le notifiche a schermo intero, si aprono da soli.</string>
+    <string name="settings_locked_desc">Non consentito: compare una notifica, e toccandola i dati si aprono senza sbloccare, ma lo schermo può restare spento. Se consenti ad AiutaMi le notifiche a schermo intero, si accende e i dati si aprono da soli.</string>
+    <string name="locked_hint">All\'arrivo lo schermo potrebbe restare spento. Tocca per consentire ai dati di aprirsi da soli.</string>
     <string name="arrived_show">Mostra i dati medici</string>
     <string name="arrived_show_short">Mostra</string>
     <string name="arrived_kept">I tuoi dati medici sono nelle notifiche</string>
@@ -177,6 +178,9 @@
     <string name="card_first_text">Appoggiala sul retro del telefono, ora o in un altro momento: AiutaMi ne conserva codice fiscale e numero, per quando non l\'hai con te. La trovi nelle impostazioni, in Tessere sanitarie.</string>
     <string name="cards_where">La ritrovi nelle impostazioni, in Tessere sanitarie, o dalla pagina 112 Emergenza.</string>
     <string name="card_kept">Tessera letta: %1$s</string>
+    <string name="card_whose">%1$s: sei tu?</string>
+    <string name="card_whose_text">Se sì, quando questo telefono mostra i tuoi dati medici all\'arrivo a un pronto soccorso, il personale potrà vedere anche questa tessera, senza sbloccarlo. Altrove, e per le tessere di altre persone, bisogna sbloccare il telefono.</string>
+    <string name="card_mine">È la mia: all\'arrivo a un pronto soccorso, mostrala senza sbloccare</string>
     <string name="card_tax_code">Codice fiscale</string>
     <string name="card_born">Data di nascita</string>
     <string name="card_number">Numero della tessera</string>
@@ -191,6 +195,17 @@
     <string name="card_save">Salva</string>
     <string name="card_remove_title">Togliere la tessera di %1$s?</string>
     <string name="card_remove_text">Per riaverla dovrai leggerla di nuovo.</string>
+    <string name="arrived_staff">Per il personale sanitario</string>
+    <string name="arrived_info">Dati medici</string>
+    <string name="arrived_info_what">Allergie, farmaci, gruppo sanguigno, contatti</string>
+    <string name="arrived_show_both">Dati medici e tessera</string>
+    <string name="arrived_card">Tessera sanitaria</string>
+    <string name="arrived_card_number">N. %s</string>
+    <string name="arrived_card_born">Nascita %s</string>
+    <string name="arrived_card_expires">scade %s</string>
+    <string name="arrived_card_expired">scaduta %s</string>
+    <string name="arrived_card_doctor">Medico: %s</string>
+    <string name="card_example">Un esempio: questa è solo una prova.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d in attesa</item>
         <item quantity="many">%1$d in attesa</item>

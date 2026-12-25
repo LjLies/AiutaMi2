@@ -1,0 +1,1 @@
+Health cards: hold one to the phone on any screen, or to open the app; fixes a freeze and crash while scanning

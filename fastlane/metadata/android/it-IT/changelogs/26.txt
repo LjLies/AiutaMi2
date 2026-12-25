@@ -1,0 +1,2 @@
+All'arrivo, la notifica compare subito e la voce parte appena dopo, invece di più notifiche di seguito
+La pagina con la tessera sanitaria accende anche lo schermo, se le notifiche a schermo intero sono consentite

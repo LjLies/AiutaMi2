@@ -1,0 +1,3 @@
+All'arrivo, senza il permesso per le notifiche a schermo intero, l'app richiama l'attenzione più volte finché qualcuno non accende lo schermo
+La notifica resta sulla schermata di blocco, anche dopo aver chiuso i dati medici
+L'app avvisa se quel permesso manca, e un tocco apre l'impostazione

@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -50,6 +51,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -67,6 +69,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontFamily
@@ -93,9 +96,9 @@ import java.time.format.DateTimeFormatter
 
 private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
-/** The family's health cards, after the phone's own unlocking. */
+/** The family's health cards, after the phone's own unlocking. With [arrival], this phone can show its owner's at the emergency room. */
 @Composable
-fun CardsScreen(store: CardStore, scans: Scans, onBack: () -> Unit) {
+fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -168,7 +171,8 @@ fun CardsScreen(store: CardStore, scans: Scans, onBack: () -> Unit) {
         // It may be there already, or out of sight
         Toast.makeText(context, resources.getString(R.string.card_kept, card.name + " " + card.surname), Toast.LENGTH_SHORT).show()
     }
-    LaunchedEffect(read, cards != null) { read?.let(::keep) }
+    val known = read?.let { card -> cards.orEmpty().any { it.taxCode == card.taxCode } } == true
+    LaunchedEffect(read, cards != null) { read?.let { if (!arrival || known) keep(it) } }
     LifecycleStartEffect(Unit) {
         onStopOrDispose {
             if (store.any) cards = null
@@ -176,7 +180,7 @@ fun CardsScreen(store: CardStore, scans: Scans, onBack: () -> Unit) {
     }
 
     CardList(
-        cards, unreadable, failed, if (NfcAdapter.getDefaultAdapter(context) == null) null else on != false, scan, onBack,
+        cards, unreadable, failed, arrival, if (NfcAdapter.getDefaultAdapter(context) == null) null else on != false, scan, onBack,
         CardActions(
             onUnlock = ::unlock,
             onForget = {
@@ -188,6 +192,15 @@ fun CardsScreen(store: CardStore, scans: Scans, onBack: () -> Unit) {
         ),
         first,
     )
+    read?.takeIf { cards != null && arrival && !known }?.let { card ->
+        AlertDialog(
+            onDismissRequest = { scans.done(card) },
+            title = { Text(stringResource(R.string.card_whose, card.name + " " + card.surname)) },
+            text = { Text(stringResource(R.string.card_whose_text)) },
+            confirmButton = { Button(onClick = { keep(card.copy(mine = true)) }) { Text(stringResource(R.string.patient_yes)) } },
+            dismissButton = { FilledTonalButton(onClick = { keep(card) }) { Text(stringResource(R.string.patient_no)) } },
+        )
+    }
 }
 
 class CardActions(
@@ -211,7 +224,7 @@ private fun Secret() {
 /** [cards] is null while they're locked, or if they're [unreadable]; [nfc] if there's none, and false if it's off. */
 @Composable
 internal fun CardList(
-    cards: List<HealthCard>?, unreadable: Boolean, failed: Boolean, nfc: Boolean?, scan: Scan, onBack: () -> Unit, actions: CardActions = CardActions(),
+    cards: List<HealthCard>?, unreadable: Boolean, failed: Boolean, arrival: Boolean, nfc: Boolean?, scan: Scan, onBack: () -> Unit, actions: CardActions = CardActions(),
     first: Boolean = false,
 ) {
     var editing by remember { mutableStateOf<HealthCard?>(null) }
@@ -238,6 +251,15 @@ internal fun CardList(
                     if (cards.isEmpty()) Text(stringResource(R.string.cards_intro))
                     else if (first) SoftCard(container = MaterialTheme.colorScheme.primaryContainer) { Text(stringResource(R.string.cards_where)) }
                     for (card in cards) CardView(card) {
+                        if (arrival) Row(
+                            Modifier.fillMaxWidth().toggleable(card.mine, role = Role.Switch) { actions.onChange(card, card.copy(mine = it)) },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(stringResource(R.string.card_mine), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                            Spacer(Modifier.width(12.dp))
+                            Switch(card.mine, onCheckedChange = null)
+                        }
+                        if (arrival && card.mine) LockedHint(MaterialTheme.colorScheme.primary)
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(onClick = { editing = card }) { Text(stringResource(if (card.hasDoctor) R.string.card_doctor_edit else R.string.card_doctor_add)) }
                             TextButton(onClick = { removing = card }) { Text(stringResource(R.string.arrived_remove)) }
@@ -273,7 +295,7 @@ internal fun CardList(
 
 /** What's on [card], large enough to be copied by somebody else. [dial] where the phone is unlocked. */
 @Composable
-private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = SoftCard {
+internal fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable () -> Unit = {}) = SoftCard {
     val context = LocalContext.current
     Text(card.surname + " " + card.name, style = MaterialTheme.typography.titleLarge)
     Labelled(stringResource(R.string.card_tax_code)) {
@@ -289,7 +311,8 @@ private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = Soft
     }
     if (card.hasDoctor) Labelled(stringResource(R.string.card_doctor)) {
         if (card.doctor.isNotEmpty()) Text(card.doctor)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!dial) for (phone in card.doctorPhones) Text(phone, style = MaterialTheme.typography.titleMedium)
+        else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (phone in card.doctorPhones) FilledTonalButton(onClick = { context.dial(phone) }) {
                 Icon(Icons.Filled.Call, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))

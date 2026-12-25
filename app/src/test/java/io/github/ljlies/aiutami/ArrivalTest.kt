@@ -3,6 +3,7 @@
 
 package io.github.ljlies.aiutami
 
+import android.widget.TextView
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo
@@ -19,6 +20,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.media.AudioManager
 import android.os.Looper
+import android.os.PowerManager
 import android.os.Process
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
@@ -26,6 +28,9 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardActivity
+import io.github.ljlies.aiutami.medical.CardStore
+import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -34,7 +39,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -44,6 +51,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
+import javax.crypto.spec.SecretKeySpec
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -215,8 +223,13 @@ class ArrivalTest {
         assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertEquals(ArrivalService.AGAIN_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
-        // Swiped away, it's back, but doesn't open by itself again
+        // Swiped away, it's back if no position tells, but doesn't open by itself again
+        notifications.cancel(ArrivalService.AGAIN_ID)
         shadowOf(n.deleteIntent).savedIntent.let { service.get().onStartCommand(it, 0, 2) }
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(5))
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.AGAIN_ID))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(Arrival.CHECK_MS))
+        assertNotNull(shadowOf(notifications).getNotification(ArrivalService.AGAIN_ID))
         assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
         assertNotNull(shadowOf(service.get()).lastForegroundNotification.contentIntent)
         // Until it's removed from the app
@@ -224,6 +237,50 @@ class ArrivalTest {
         service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
         assertFalse(ArrivalService.kept.value)
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    /** Swiped away, the position decides whether the notification comes back. */
+    @Test
+    fun swipedAway() {
+        installMedicalInfo()
+        val service = follow()
+        arrive()
+        val main = shadowOf(Looper.getMainLooper())
+        val lm = shadowOf(app.getSystemService(LocationManager::class.java))
+        main.idleFor(Duration.ofSeconds(60))
+        val swipe = shadowOf(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID).deleteIntent).savedIntent
+        fun swipeAt(metres: Double, ahead: Long) {
+            notifications.cancel(ArrivalService.ARRIVED_ID)
+            service.get().onStartCommand(swipe, 0, 2)
+            main.idle()
+            assertFalse("checks", lm.getLocationRequests(LocationManager.GPS_PROVIDER).isEmpty())
+            lm.simulateLocation(at(metres).also { it.elapsedRealtimeNanos = (ahead + 1_000) * 1_000_000_000 })
+            main.idle()
+            assertTrue("only once", lm.getLocationRequests(LocationManager.GPS_PROVIDER).isEmpty())
+        }
+        swipeAt(150.0, 10)
+        assertNotNull("still there", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        assertTrue(ArrivalService.kept.value)
+        swipeAt(500.0, 30)
+        assertNull("left", shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        assertFalse(ArrivalService.kept.value)
+        assertTrue(shadowOf(service.get()).isStoppedBySelf)
+    }
+
+    @Test
+    fun awayNow() {
+        fun away(vararg way: Pair<Double, String>) = runBlocking {
+            val positions = Channel<Location>(Channel.UNLIMITED)
+            for ((metres, provider) in way) positions.send(at(metres).also { it.provider = provider })
+            Arrival.away(positions.receiveAsFlow(), hospital, from = 0, wait = 100)
+        }
+        val gps = LocationManager.GPS_PROVIDER
+        val network = LocationManager.NETWORK_PROVIDER
+        assertTrue(away(500.0 to gps))
+        assertFalse("GPS counts more", away(5_000.0 to network, 100.0 to gps))
+        assertTrue(away(5_000.0 to network))
+        assertFalse("not clear", away(800.0 to network))
+        assertFalse(away())
     }
 
     /** Without that permission, there's still the notification to tap, posted again when the screen goes off. */
@@ -242,6 +299,52 @@ class ArrivalTest {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
             assertNotNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
         }
+    }
+
+    /** Android would hold it back for ten seconds, and with it the screen that it opens. */
+    @Test
+    @Config(sdk = [34])
+    fun shownAtOnce() {
+        installMedicalInfo()
+        val service = follow()
+        // What Android itself looks at, which isn't in the public SDK
+        fun behaviour() = Notification::class.java.getDeclaredField("mFgsDeferBehavior").apply { isAccessible = true }.get(shadowOf(service.get()).lastForegroundNotification)
+        assertEquals(Notification.FOREGROUND_SERVICE_IMMEDIATE, behaviour())
+        arrive()
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
+        assertEquals(Notification.FOREGROUND_SERVICE_IMMEDIATE, behaviour())
+    }
+
+    /** With the screen off and no permission, a single notification: others would only get in each other's way. */
+    @Test
+    fun screenStaysOff() {
+        installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        val power = shadowOf(app.getSystemService(PowerManager::class.java))
+        power.turnScreenOn(false)
+        assertFalse(ArrivalService.opensWhenLocked(app))
+        val service = follow()
+        arrive()
+        val main = shadowOf(Looper.getMainLooper())
+        val first = shadowOf(service.get()).lastForegroundNotification
+        assertNotNull(first.fullScreenIntent)
+        main.idleFor(Duration.ofMinutes(2))
+        assertSame(first, shadowOf(service.get()).lastForegroundNotification)
+
+        // Once the page has been closed, the same one again, quietly, for the lock screen
+        power.turnScreenOn(true)
+        ArrivalService.onPageLeft()
+        main.idle()
+        assertNotSame(first, shadowOf(service.get()).lastForegroundNotification)
+        assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
+
+        // Swiped away, it's not for this to bring back
+        notifications.cancel(ArrivalService.ARRIVED_ID)
+        ArrivalService.onPageLeft()
+        main.idle()
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        service.destroy()
     }
 
     @Test
@@ -303,6 +406,34 @@ class ArrivalTest {
         service.destroy()
     }
 
+    /** With the owner's health card, the notification opens the page with both, until one leaves or removes it. */
+    @Test
+    fun healthCard() {
+        installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        val key = CardStore.key
+        CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
+        try {
+            CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
+            val service = follow()
+            assertNull(ArrivalService.card.value)
+            arrive()
+            assertTrue((1..200).any {
+                shadowOf(Looper.getMainLooper()).idle()
+                (ArrivalService.card.value != null).also { done -> if (!done) Thread.sleep(10) }
+            })
+            val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
+            for (open in listOf(n.contentIntent, n.fullScreenIntent)) assertEquals(CardActivity::class.java.name, shadowOf(open).savedIntent.component!!.className)
+            @Suppress("DEPRECATION")
+            assertEquals("RSSNNA80A41F205X", n.bigContentView.apply(app, null).findViewById<TextView>(R.id.code).text)
+            ArrivalService.stop(app)
+            service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
+            assertNull(ArrivalService.card.value)
+        } finally {
+            CardStore.key = key
+        }
+    }
+
     @Test
     fun volumeIsBackIfStoppedMeanwhile() {
         installMedicalInfo()
@@ -323,7 +454,7 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertFalse("not at a hospital", ArrivalService.kept.value)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(4))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(7))
         assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
         service.destroy()

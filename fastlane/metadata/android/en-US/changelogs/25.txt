@@ -1,0 +1,3 @@
+On arrival, without the permission for full-screen notifications, the app calls for attention again until someone turns the screen on
+The notification stays on the lock screen, also after the medical info has been closed
+The app says when that permission is missing, and a tap opens its setting

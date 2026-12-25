@@ -198,7 +198,7 @@ fun AppRoot(vm: AppViewModel, scans: Scans) {
                 },
                 onCards = if (cards.any || NfcAdapter.getDefaultAdapter(context) != null) ({ screen = Screen.CARDS }) else null,
             )
-            Screen.CARDS, Screen.EMERGENCY_CARDS -> CardsScreen(cards, scans, onBack = {
+            Screen.CARDS, Screen.EMERGENCY_CARDS -> CardsScreen(cards, scans, arrival = medicalInfo, onBack = {
                 scans.clear()
                 screen = s.parent
             })

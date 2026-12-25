@@ -1,0 +1,1 @@
+Health cards are read once, before the app asks to unlock; transport tickets are left to other apps

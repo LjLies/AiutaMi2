@@ -1,0 +1,1 @@
+All'arrivo, una sola notifica apre una pagina con la tessera sanitaria e un pulsante per i dati medici, senza sbloccare il telefono. Sostituisce i due pulsanti e la seconda notifica

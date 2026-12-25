@@ -1,0 +1,1 @@
+Health cards no longer go unnoticed after a vibration, and several can be read before unlocking
