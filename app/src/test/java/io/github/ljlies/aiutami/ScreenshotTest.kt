@@ -3,6 +3,8 @@
 
 package io.github.ljlies.aiutami
 
+import android.content.Intent
+import android.app.PendingIntent
 import android.graphics.Bitmap
 import android.location.Location
 import androidx.activity.ComponentActivity
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,7 +48,6 @@ import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
-import io.github.ljlies.aiutami.ui.ArrivedCard
 import io.github.ljlies.aiutami.ui.CardList
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
@@ -140,14 +142,21 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun settingsArrival() = shoot("settings-arrival") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}, ArrivalSettings(Patient.ASK, {}) {}) }
     private val cards = listOf(
-        HealthCard("ROSSI", "MARIA", "RSSMRA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), true, "Dott. Bianchi", "02 1234567"),
+        HealthCard("ROSSI", "MARIA", "RSSMRA80A41F205X", LocalDate.of(1980, 1, 1), "F", "80380000301234567890", LocalDate.of(2031, 2, 1), true, "Dott. Bianchi", "02 1234567", "333 1234567"),
         HealthCard("VERDI", "UGO", "VRDGUO50A01F205X", LocalDate.of(1950, 1, 1), "M", "80380000309876543210", LocalDate.of(2024, 2, 1)),
     )
     @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
-    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}) }
+    fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}, first = true) }
     @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.WAITING, {}) }
-    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
-    fun cardArrived() = shoot("card-arrived", dark = true) { ArrivedCard(cards[0], false) {} }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h700dp-xhdpi")
+    fun notificationCard() = shoot("notification-card") {
+        Column(Modifier.background(Color.White).padding(16.dp), Arrangement.spacedBy(24.dp)) {
+            for (card in listOf(null, cards[0])) for (l in listOf(R.layout.arrived_small, R.layout.arrived_big)) AndroidView({
+                ArrivalService.arrivedViews(it, l, PendingIntent.getService(it, 0, Intent(), PendingIntent.FLAG_IMMUTABLE), card).apply(it, null)
+                // What a narrow phone leaves beside the icon and the arrow
+            }, Modifier.width(if (l == R.layout.arrived_small) 240.dp else 270.dp))
+        }
+    }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }
@@ -155,7 +164,7 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w360dp-h1000dp-xhdpi")
     fun trentoItalianSmall() = shoot("trento-open-it-small") { List(trento(0)) }
     @Test fun bookmarks() = shoot("bookmarks") { List(saved(milan())) }
-    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null) }
+    @Test fun noPermission() = shoot("no-permission") { ListScreen(ListState(ready = true), false, null, cardScan = Scan.WAITING) }
     @Test fun search() = shoot("search") { List(milan().let { s -> s.copy(query = "Milano", entries = s.entries.take(4)) }) }
     @Test fun settings() = shoot("settings") { SettingsScreen(Balance.AUTOMATIC, {}, {}, {}) }
     @Test fun romeOpen() = shoot("rome-open") { List(rome(0)) }

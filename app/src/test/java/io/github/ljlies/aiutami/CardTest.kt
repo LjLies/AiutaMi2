@@ -5,28 +5,27 @@ package io.github.ljlies.aiutami
 
 import android.app.Application
 import android.app.KeyguardManager
-import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.nfc.NfcAdapter
 import android.os.Build
 import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.ljlies.aiutami.medical.ArrivalService
-import io.github.ljlies.aiutami.medical.CardActivity
 import io.github.ljlies.aiutami.medical.CardReader
-import io.github.ljlies.aiutami.medical.CardShown
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.Scan
@@ -130,7 +129,7 @@ class CardTest {
     fun kept() {
         val store = CardStore(app)
         assertEquals(emptyList<HealthCard>(), store.load())
-        val all = listOf(anna.copy(doctor = "Dott. Bianchi", doctorPhone = "02 1234"), ugo)
+        val all = listOf(anna.copy(doctor = "Dott. Bianchi", doctorPhone = "02 1234", doctorPhone2 = "333 1234"), ugo)
         assertTrue(store.save(all))
         assertEquals(all, CardStore(app).load())
         val saved = String(file.readBytes(), Charsets.ISO_8859_1)
@@ -143,6 +142,13 @@ class CardTest {
         assertFalse(store.any)
     }
 
+    /** Before the doctor could have a second number */
+    @Test
+    fun savedByFirstVersions() {
+        val before = anna.copy(doctorPhone = "02 1234")
+        assertEquals(listOf(before), HealthCard.parse(HealthCard.format(listOf(before)).replace(",\"doctorPhone2\":\"\"", "").also { assertFalse("doctorPhone2" in it) }))
+    }
+
     @Test
     fun scannedAgain() {
         val before = listOf(anna.copy(doctor = "Bianchi"), ugo)
@@ -152,51 +158,69 @@ class CardTest {
         assertEquals(listOf(false, true), listOf(anna).with(ugo.copy(mine = true)).map { it.mine })
     }
 
+    /** Told while asking for the location; then, once a card has been read, where it is. */
+    @Test
+    fun advertised() {
+        shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_NFC, true)
+        shadowOf(NfcAdapter.getDefaultAdapter(app)).setEnabled(true)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("Scan your health card too")).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Allow location").assertIsDisplayed()
+            scenario.scans { it.add(anna) }
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("find it again in Settings", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
+    }
+
     private fun trial() = Robolectric.buildService(ArrivalService::class.java).create().also {
         ArrivalService.tryOut(app)
         it.get().onStartCommand(shadowOf(app).nextStartedService, 0, 1)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
-        for (i in 1..100) {
-            shadowOf(Looper.getMainLooper()).idle()
-            if (ArrivalService.card.value != CardShown.NONE) break
-            Thread.sleep(10)
-        }
+        waitUntil { shadowOf(it.get()).lastForegroundNotificationId == ArrivalService.ARRIVED_ID }
     }
 
-    private val notification get() = shadowOf(app.getSystemService(NotificationManager::class.java)).getNotification(ArrivalService.CARD_ID)
+    private fun waitUntil(what: () -> Boolean) {
+        for (i in 1..200) {
+            shadowOf(Looper.getMainLooper()).idle()
+            if (what()) return
+            Thread.sleep(10)
+        }
+        throw AssertionError("Not in time")
+    }
+
+    /** What the notification shows, unfolded */
+    private fun texts(service: ArrivalService): List<String> {
+        fun visible(v: View): List<String> = when {
+            v.visibility != View.VISIBLE -> emptyList()
+            v is ViewGroup -> (0 until v.childCount).flatMap { visible(v.getChildAt(it)) }
+            else -> listOf((v as TextView).text.toString())
+        }
+        @Suppress("DEPRECATION")
+        return visible(shadowOf(service).lastForegroundNotification.bigContentView.apply(app, null))
+    }
 
     /** Trying out doesn't show the real card, as it asks for no unlocking. */
     @Test
     fun onTrial() {
         CardStore(app).save(listOf(ugo, anna))
         val service = trial()
-        assertEquals(CardShown.EXAMPLE, ArrivalService.card.value)
-        assertEquals(CardActivity::class.java.name, shadowOf(notification.contentIntent).savedIntent.component!!.className)
-        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { scenario ->
-            compose.waitUntil(5_000) { compose.onAllNodes(hasText(CardActivity.EXAMPLE.taxCode)).fetchSemanticsNodes().isNotEmpty() }
-            compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().let { assertTrue(it.isEmpty()) }
-            // Once it's over, the screen closes too
-            service.destroy()
-            shadowOf(Looper.getMainLooper()).idle()
-            assertNull(notification)
-            scenario.onActivity { assertTrue(it.isFinishing) }
-        }
+        assertTrue("Health card" in texts(service.get()))
+        assertFalse(ArrivalService.EXAMPLE.taxCode in texts(service.get()))
+        fun tapCard() = service.get().onStartCommand(Intent(app, ArrivalService::class.java).setAction("card"), 0, 2)
+        tapCard()
+        waitUntil { ArrivalService.EXAMPLE.taxCode in texts(service.get()) }
+        assertFalse(anna.taxCode in texts(service.get()))
+        tapCard()
+        waitUntil { ArrivalService.EXAMPLE.taxCode !in texts(service.get()) }
+        service.destroy()
     }
 
     @Test
     fun nobodysCard() {
         CardStore(app).save(listOf(ugo))
         val service = trial()
-        assertEquals(CardShown.NONE, ArrivalService.card.value)
-        assertNull(notification)
+        assertFalse("Health card" in texts(service.get()))
+        assertTrue("Show the medical info" in texts(service.get()))
         service.destroy()
-    }
-
-    /** Nothing opens it elsewhere. */
-    @Test
-    fun notAtTheHospital() {
-        CardStore(app).save(listOf(anna))
-        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { assertEquals(Lifecycle.State.DESTROYED, it.state) }
     }
 
     private fun openCards() {
@@ -280,9 +304,13 @@ class CardTest {
         }
     }
 
-    /** One after the other, quicker than they're saved */
+    /** One after the other, quicker than they're saved, whatever the time that the keystore takes */
     @Test
-    fun twoAtOnce() {
+    fun twoAtOnce() = repeat(12) { round ->
+        CardStore.key = {
+            Thread.sleep(round * 3L)
+            SecretKeySpec(ByteArray(32) { 7 }, "AES")
+        }
         CardStore(app).save(listOf(anna.copy(expires = null), ugo.copy(expires = null)))
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.scans {

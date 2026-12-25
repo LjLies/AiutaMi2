@@ -59,9 +59,10 @@ that have Android's own emergency info screen.
 **Health cards**, in Settings, reads Italian health cards (TS-CNS) over NFC: hold one against the back of the
 phone, on any of the app's screens, or with the app closed to open it. Its holder's name, codice fiscale, date
 of birth, card number and expiry date stay in the app for when the card isn't at hand. You can add the family
-doctor's name and phone number. The page asks for your fingerprint or the phone's PIN; once there's a card, it
-also opens from **112 Emergency**. If you say that a card is yours, a second notification shows it on arrival,
-together with the medical info, without unlocking the phone. Trying it out from Settings shows an invented card.
+doctor's name and phone numbers. The page asks for your fingerprint or the phone's PIN; once there's a card, it
+also opens from **112 Emergency**. If you say that a card is yours, the notification on arrival has a button for
+it next to the medical info, which shows it right there without unlocking the phone. Trying it out from Settings
+shows an invented card.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far

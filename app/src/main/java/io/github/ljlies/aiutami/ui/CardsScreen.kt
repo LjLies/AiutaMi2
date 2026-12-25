@@ -26,6 +26,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -111,12 +112,16 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     val read = waiting.firstOrNull()
     val count by scans.count.collectAsStateWithLifecycle()
     val saving = remember { Mutex() }
+    /** The first card has just been read */
+    var first by remember { mutableStateOf(false) }
     val on by scans.on.collectAsStateWithLifecycle()
 
     Secret()
     fun load() {
         scope.launch {
             val all = withContext(Dispatchers.IO) { store.load() }
+            // Unlocked twice, for two cards: a late answer must not undo what has changed since
+            if (cards != null) return@launch
             unreadable = all == null
             cards = all
         }
@@ -161,6 +166,7 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
     fun keep(card: HealthCard) {
         val all = cards ?: return
         read?.let(scans::done)
+        if (all.isEmpty()) first = true
         save(all.with(card))
         // It may be there already, or out of sight
         Toast.makeText(context, resources.getString(R.string.card_kept, card.name + " " + card.surname), Toast.LENGTH_SHORT).show()
@@ -184,6 +190,7 @@ fun CardsScreen(store: CardStore, scans: Scans, arrival: Boolean, onBack: () -> 
             onChange = { before, now -> cards?.let { save(it.replaced(before, now)) } },
             onRemove = { card -> cards?.let { save(it - card) } },
         ),
+        first,
     )
     read?.takeIf { cards != null && arrival && !known }?.let { card ->
         AlertDialog(
@@ -218,6 +225,7 @@ private fun Secret() {
 @Composable
 internal fun CardList(
     cards: List<HealthCard>?, unreadable: Boolean, failed: Boolean, arrival: Boolean, nfc: Boolean?, scan: Scan, onBack: () -> Unit, actions: CardActions = CardActions(),
+    first: Boolean = false,
 ) {
     var editing by remember { mutableStateOf<HealthCard?>(null) }
     var removing by remember { mutableStateOf<HealthCard?>(null) }
@@ -241,6 +249,7 @@ internal fun CardList(
                 }
                 else -> {
                     if (cards.isEmpty()) Text(stringResource(R.string.cards_intro))
+                    else if (first) SoftCard(container = MaterialTheme.colorScheme.primaryContainer) { Text(stringResource(R.string.cards_where)) }
                     for (card in cards) CardView(card) {
                         if (arrival) Row(
                             Modifier.fillMaxWidth().toggleable(card.mine, role = Role.Switch) { actions.onChange(card, card.copy(mine = it)) },
@@ -251,7 +260,7 @@ internal fun CardList(
                             Switch(card.mine, onCheckedChange = null)
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { editing = card }) { Text(stringResource(if (card.doctor.isEmpty() && card.doctorPhone.isEmpty()) R.string.card_doctor_add else R.string.card_doctor_edit)) }
+                            TextButton(onClick = { editing = card }) { Text(stringResource(if (card.hasDoctor) R.string.card_doctor_edit else R.string.card_doctor_add)) }
                             TextButton(onClick = { removing = card }) { Text(stringResource(R.string.arrived_remove)) }
                         }
                     }
@@ -283,9 +292,9 @@ internal fun CardList(
     }
 }
 
-/** What's on [card], large enough to be copied by somebody else. [dial] where the phone is unlocked. */
+/** What's on [card], large enough to be copied by somebody else. */
 @Composable
-private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable () -> Unit = {}) = SoftCard {
+private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = SoftCard {
     val context = LocalContext.current
     Text(card.surname + " " + card.name, style = MaterialTheme.typography.titleLarge)
     Labelled(stringResource(R.string.card_tax_code)) {
@@ -299,14 +308,14 @@ private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable (
             Text(it.format(DATE), color = if (expired) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
         }
     }
-    if (card.doctor.isNotEmpty() || card.doctorPhone.isNotEmpty()) Labelled(stringResource(R.string.card_doctor)) {
+    if (card.hasDoctor) Labelled(stringResource(R.string.card_doctor)) {
         if (card.doctor.isNotEmpty()) Text(card.doctor)
-        if (card.doctorPhone.isNotEmpty()) {
-            if (dial) FilledTonalButton(onClick = { context.dial(card.doctorPhone) }) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            for (phone in card.doctorPhones) FilledTonalButton(onClick = { context.dial(phone) }) {
                 Icon(Icons.Filled.Call, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(card.doctorPhone)
-            } else Text(card.doctorPhone)
+                Text(phone)
+            }
         }
     }
     more()
@@ -318,22 +327,11 @@ private fun Labelled(label: String, content: @Composable () -> Unit) = Column {
     content()
 }
 
-/** On arrival, for the staff */
-@Composable
-fun ArrivedCard(card: HealthCard, example: Boolean, onClose: () -> Unit) = Scaffold(topBar = { BackTopBar(stringResource(R.string.card_notification), onClose) }) { padding ->
-    Column(
-        Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (example) Text(stringResource(R.string.card_example))
-        CardView(card, dial = false)
-    }
-}
-
 @Composable
 private fun DoctorDialog(card: HealthCard, onDismiss: () -> Unit, onDone: (HealthCard) -> Unit) {
     var name by remember { mutableStateOf(card.doctor) }
     var phone by remember { mutableStateOf(card.doctorPhone) }
+    var phone2 by remember { mutableStateOf(card.doctorPhone2) }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.card_doctor)) },
@@ -347,16 +345,20 @@ private fun DoctorDialog(card: HealthCard, onDismiss: () -> Unit, onDone: (Healt
                     phone, { phone = it }, singleLine = true, label = { Text(stringResource(R.string.card_doctor_phone)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 )
+                OutlinedTextField(
+                    phone2, { phone2 = it }, singleLine = true, label = { Text(stringResource(R.string.card_doctor_phone2)) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                )
             }
         },
-        confirmButton = { Button(onClick = { onDone(card.copy(doctor = name.trim(), doctorPhone = phone.trim())) }) { Text(stringResource(R.string.card_save)) } },
+        confirmButton = { Button(onClick = { onDone(card.copy(doctor = name.trim(), doctorPhone = phone.trim(), doctorPhone2 = phone2.trim())) }) { Text(stringResource(R.string.card_save)) } },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
     )
 }
 
 /** Cards are read as long as the page is open, so there's nothing to tap. [big], with a circle that breathes, if none has been read yet. */
 @Composable
-private fun ScanPrompt(nfc: Boolean?, scan: Scan, big: Boolean) = SoftCard {
+internal fun ScanPrompt(nfc: Boolean?, scan: Scan, big: Boolean, title: Int = R.string.card_scan, hint: Int = R.string.card_hold) = SoftCard {
     val context = LocalContext.current
     val text = stringResource(when {
         nfc == null -> R.string.card_no_nfc
@@ -364,7 +366,7 @@ private fun ScanPrompt(nfc: Boolean?, scan: Scan, big: Boolean) = SoftCard {
         scan == Scan.READING -> R.string.card_reading
         scan == Scan.LOST -> R.string.card_lost
         scan == Scan.OTHER_CARD -> R.string.card_other
-        else -> R.string.card_hold
+        else -> hint
     })
     val spoken = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
     if (big && nfc == true) Column(
@@ -380,12 +382,12 @@ private fun ScanPrompt(nfc: Boolean?, scan: Scan, big: Boolean) = SoftCard {
             }.background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center,
         ) { Icon(Icons.Outlined.Contactless, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer) }
-        Text(stringResource(R.string.card_scan), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(stringResource(title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Text(text, spoken, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
     } else Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Outlined.Contactless, null, tint = MaterialTheme.colorScheme.primary)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(stringResource(R.string.card_scan), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
             Text(text, spoken)
         }
     }

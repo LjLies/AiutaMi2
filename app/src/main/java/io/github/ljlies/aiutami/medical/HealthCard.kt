@@ -23,10 +23,15 @@ data class HealthCard(
     /** Not on the card */
     val doctor: String = "",
     val doctorPhone: String = "",
+    /** Many have a landline and a mobile */
+    val doctorPhone2: String = "",
 ) {
     private fun toJson() = JSONObject().put("surname", surname).put("name", name).put("taxCode", taxCode).put("born", born?.toString().orEmpty())
         .put("sex", sex).put("number", number).put("expires", expires?.toString().orEmpty()).put("mine", mine)
-        .put("doctor", doctor).put("doctorPhone", doctorPhone)
+        .put("doctor", doctor).put("doctorPhone", doctorPhone).put("doctorPhone2", doctorPhone2)
+
+    val hasDoctor get() = doctor.isNotEmpty() || doctorPhones.isNotEmpty()
+    val doctorPhones get() = listOf(doctorPhone, doctorPhone2).filter { it.isNotEmpty() }
 
     companion object {
         /** The fields of EF.Dati_personali that are used, by their order in the file */
@@ -89,6 +94,8 @@ data class HealthCard(
                 HealthCard(
                     o.getString("surname"), o.getString("name"), o.getString("taxCode"), date("born"), o.getString("sex"), o.getString("number"),
                     date("expires"), o.getBoolean("mine"), o.getString("doctor"), o.getString("doctorPhone"),
+                    // Not in the cards saved by the first versions
+                    o.optString("doctorPhone2"),
                 )
             }
         }
@@ -98,7 +105,7 @@ data class HealthCard(
 /** [cards] with a [card] just read: what was typed for the same person stays. */
 fun List<HealthCard>.with(card: HealthCard): List<HealthCard> {
     val before = find { it.taxCode == card.taxCode }
-    val now = if (before == null) card else card.copy(mine = card.mine || before.mine, doctor = before.doctor, doctorPhone = before.doctorPhone)
+    val now = if (before == null) card else card.copy(mine = card.mine || before.mine, doctor = before.doctor, doctorPhone = before.doctorPhone, doctorPhone2 = before.doctorPhone2)
     return (if (before == null) this + now else this).replaced(before ?: now, now)
 }
 

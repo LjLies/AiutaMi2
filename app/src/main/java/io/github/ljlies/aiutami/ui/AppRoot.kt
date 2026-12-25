@@ -155,6 +155,7 @@ fun AppRoot(vm: AppViewModel, scans: Scans) {
     val scanned by scans.count.collectAsStateWithLifecycle()
     val wanted by scans.wanted.collectAsStateWithLifecycle()
     val scan by scans.state.collectAsStateWithLifecycle()
+    val nfcOn by scans.on.collectAsStateWithLifecycle()
     LaunchedEffect(scanned, wanted) {
         if ((scans.cards.value.isNotEmpty() || wanted) && !onCards) screen = Screen.CARDS
         scans.wanted.value = false
@@ -183,6 +184,7 @@ fun AppRoot(vm: AppViewModel, scans: Scans) {
                         onNavigate = { navigate(it.facility) }, onNoArrival = { ArrivalService.stop(context) },
                     )
                 },
+                cardScan = if (nfcOn == true && !cards.any) scan else null,
             )
             Screen.EMERGENCY -> EmergencyScreen(
                 onBack = { screen = Screen.MAIN }, onAmbulance = { ambulance() },
