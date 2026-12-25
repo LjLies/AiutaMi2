@@ -1,0 +1,1 @@
+On arrival, a single notification opens a page with the health card and a button for the medical info, without unlocking the phone. It replaces the two buttons and the second notification
