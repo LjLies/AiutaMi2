@@ -3,9 +3,7 @@
 
 package io.github.ljlies.aiutami
 
-import org.junit.Assert.assertSame
 import android.widget.TextView
-import android.view.View
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo
@@ -30,7 +28,6 @@ import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
 import io.github.ljlies.aiutami.medical.CardActivity
-import io.github.ljlies.aiutami.medical.CardShown
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
@@ -311,111 +308,32 @@ class ArrivalTest {
         service.destroy()
     }
 
-    /** The owner's health card too, until one leaves or removes it */
+    /** With the owner's health card, the notification opens the page with both, until one leaves or removes it. */
     @Test
     fun healthCard() {
         installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
         val key = CardStore.key
         CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
         try {
             CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
             val service = follow()
+            assertNull(ArrivalService.card.value)
             arrive()
-            @Suppress("DEPRECATION")
-            fun code() = shadowOf(service.get()).lastForegroundNotification.bigContentView.apply(app, null).findViewById<TextView>(R.id.card_code)
-            fun waitUntil(what: () -> Boolean) = assertTrue((1..200).any {
+            assertTrue((1..200).any {
                 shadowOf(Looper.getMainLooper()).idle()
-                what().also { done -> if (!done) Thread.sleep(10) }
+                (ArrivalService.card.value != null).also { done -> if (!done) Thread.sleep(10) }
             })
-            waitUntil { shadowOf(service.get()).lastForegroundNotificationId == ArrivalService.ARRIVED_ID }
-            assertEquals("only when tapped", View.GONE, code().visibility)
-            val tap = Intent(app, ArrivalService::class.java).setAction("card")
-            service.get().onStartCommand(tap, 0, 2)
-            waitUntil { code().visibility == View.VISIBLE }
-            assertEquals("RSSNNA80A41F205X", code().text)
-            // Folded away with the screen
-            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
-            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
-            assertEquals(View.GONE, code().visibility)
+            val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
+            for (open in listOf(n.contentIntent, n.fullScreenIntent)) assertEquals(CardActivity::class.java.name, shadowOf(open).savedIntent.component!!.className)
+            @Suppress("DEPRECATION")
+            assertEquals("RSSNNA80A41F205X", n.bigContentView.apply(app, null).findViewById<TextView>(R.id.code).text)
             ArrivalService.stop(app)
             service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
-            val posted = shadowOf(service.get()).lastForegroundNotification
-            service.get().onStartCommand(tap, 0, 4)
-            shadowOf(Looper.getMainLooper()).idle()
-            assertSame("not once it's over", posted, shadowOf(service.get()).lastForegroundNotification)
+            assertNull(ArrivalService.card.value)
         } finally {
             CardStore.key = key
         }
-    }
-
-    /** On a locked phone where the medical information opens by itself: the card is offered on top of it, and has its page. */
-    @Test
-    @Config(sdk = [33])
-    fun healthCardWhenLocked() {
-        installMedicalInfo()
-        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
-        val key = CardStore.key
-        CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
-        val service = follow()
-        val main = shadowOf(Looper.getMainLooper())
-        fun posted(id: Int) = shadowOf(notifications).getNotification(id)
-        fun waitFor(ms: Long, what: () -> Boolean) {
-            main.idleFor(Duration.ofMillis(ms))
-            assertTrue((1..200).any {
-                main.idle()
-                what().also { done -> if (!done) Thread.sleep(10) }
-            })
-        }
-        fun page(n: Notification) = assertEquals(CardActivity::class.java.name, shadowOf(n.contentIntent).savedIntent.component!!.className)
-        try {
-            CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
-            arrive()
-            waitFor(0) { posted(ArrivalService.ARRIVED_ID) != null }
-            assertNull("not before the medical information", posted(ArrivalService.OFFER_ID))
-            waitFor(ArrivalService.OFFER_MS + 100) { posted(ArrivalService.OFFER_ID) != null }
-            val offer = posted(ArrivalService.OFFER_ID)
-            page(offer)
-            // Sent by Android if the medical information has been closed: it opens nothing, and takes the offer away
-            assertTrue(shadowOf(offer.fullScreenIntent).isService)
-            service.get().onStartCommand(shadowOf(offer.fullScreenIntent).savedIntent, 0, 5)
-            assertNull(posted(ArrivalService.OFFER_ID))
-            assertNull(shadowOf(app).nextStartedActivity)
-            assertEquals("RSSNNA80A41F205X · Tocca per la tessera", offer.extras.getString(Notification.EXTRA_TEXT))
-
-            // Gone with the screen, and back with it
-            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
-            waitFor(2_000) { posted(ArrivalService.OFFER_ID) == null }
-            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
-            waitFor(1_100) { posted(ArrivalService.OFFER_ID) != null }
-            assertTrue(shadowOf(posted(ArrivalService.OFFER_ID).fullScreenIntent).isService)
-
-            // The button: the page if that opens, or else in the notification
-            val tap = Intent(app, ArrivalService::class.java).setAction("card")
-            @Suppress("DEPRECATION")
-            fun code() = shadowOf(service.get()).lastForegroundNotification.bigContentView.apply(app, null).findViewById<TextView>(R.id.card_code).visibility
-            service.get().onStartCommand(tap, 0, 2)
-            waitFor(0) { posted(ArrivalService.CARD_ID) != null }
-            assertNull(posted(ArrivalService.OFFER_ID))
-            page(posted(ArrivalService.CARD_ID))
-            assertNotNull(posted(ArrivalService.CARD_ID).fullScreenIntent)
-            ArrivalService.cardOpen.value = true
-            waitFor(3_000) { posted(ArrivalService.CARD_ID) == null }
-            assertEquals(View.GONE, code())
-            ArrivalService.cardOpen.value = false
-            service.get().onStartCommand(tap, 0, 3)
-            waitFor(3_000) { code() == View.VISIBLE }
-            assertNull(posted(ArrivalService.CARD_ID))
-
-            // Seen already
-            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
-            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
-            waitFor(4_000) { posted(ArrivalService.OFFER_ID) == null }
-        } finally {
-            ArrivalService.cardOpen.value = false
-            CardStore.key = key
-            service.destroy()
-        }
-        assertEquals(CardShown.NONE, ArrivalService.card.value)
     }
 
     @Test
