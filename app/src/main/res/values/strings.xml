@@ -147,7 +147,8 @@
     <string name="settings_fill_desc">It\'s kept in Android: AiutaMi can open it but not read it, or tell whether it\'s there</string>
     <string name="settings_arrival_desc">After 10 seconds, the same as on arrival, at full volume. There\'s time to lock the phone, or to open another app.</string>
     <string name="settings_locked">Open it without a tap on a locked phone</string>
-    <string name="settings_locked_desc">Now a notification shows, and a tap on it opens the info without unlocking. If you allow full-screen notifications for AiutaMi, the info opens by itself.</string>
+    <string name="settings_locked_desc">Not allowed: a notification shows, and a tap on it opens the info without unlocking, but the screen may stay off. If you allow full-screen notifications for AiutaMi, it turns on and the info opens by itself.</string>
+    <string name="locked_hint">On arrival the screen may stay off. Tap to let the info open by itself.</string>
     <string name="arrived_show">Show the medical info</string>
     <string name="arrived_show_short">Show</string>
     <string name="arrived_kept">Your medical info is in the notifications</string>

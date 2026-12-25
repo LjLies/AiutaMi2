@@ -145,7 +145,8 @@
     <string name="settings_fill_desc">Sono salvati in Android: AiutaMi può aprirli ma non leggerli, né sapere se ci sono</string>
     <string name="settings_arrival_desc">Dopo 10 secondi fa come all\'arrivo, a tutto volume. C\'è il tempo di bloccare il telefono, o di aprire un\'altra app.</string>
     <string name="settings_locked">Aprili senza toccare, a telefono bloccato</string>
-    <string name="settings_locked_desc">Ora compare una notifica, e toccandola i dati si aprono senza sbloccare. Se consenti ad AiutaMi le notifiche a schermo intero, si aprono da soli.</string>
+    <string name="settings_locked_desc">Non consentito: compare una notifica, e toccandola i dati si aprono senza sbloccare, ma lo schermo può restare spento. Se consenti ad AiutaMi le notifiche a schermo intero, si accende e i dati si aprono da soli.</string>
+    <string name="locked_hint">All\'arrivo lo schermo potrebbe restare spento. Tocca per consentire ai dati di aprirsi da soli.</string>
     <string name="arrived_show">Mostra i dati medici</string>
     <string name="arrived_show_short">Mostra</string>
     <string name="arrived_kept">I tuoi dati medici sono nelle notifiche</string>

@@ -353,15 +353,17 @@ private fun Details(e: Entry, onNavigate: () -> Unit, arrival: Boolean, onNoArri
 
 /** What this phone does, or will do on arrival, and how to call it off. */
 @Composable
-internal fun MedicalInfoStrip(text: String, cancel: String, onCancel: () -> Unit) = Row(
-    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer).padding(start = 12.dp),
-    verticalAlignment = Alignment.CenterVertically,
+internal fun MedicalInfoStrip(text: String, cancel: String, onCancel: () -> Unit) = Column(
+    Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(MaterialTheme.colorScheme.secondaryContainer),
 ) {
     val colour = MaterialTheme.colorScheme.onSecondaryContainer
-    Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
-    Spacer(Modifier.width(10.dp))
-    Text(text, Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
-    TextButton(onClick = onCancel) { Text(cancel) }
+    Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.MedicalInformation, null, Modifier.size(20.dp), tint = colour)
+        Spacer(Modifier.width(10.dp))
+        Text(text, Modifier.weight(1f).padding(vertical = 8.dp), style = MaterialTheme.typography.bodyMedium, color = colour)
+        TextButton(onClick = onCancel) { Text(cancel) }
+    }
+    LockedHint(MaterialTheme.colorScheme.primary, Modifier.padding(horizontal = 12.dp))
 }
 
 @Composable

@@ -51,9 +51,11 @@ To remove it before, open the app. A strip there also says when this is on, and 
 
 You have arrived after a minute and a half near the emergency room you chose, or standing still at any other.
 If you then move on from another one, the one you chose still counts.
-Fill in the info beforehand and try it all from Settings. There you can also let the info open by itself on a
-locked phone, which needs Android's permission for full-screen notifications. All this only appears on phones
-that have Android's own emergency info screen.
+Fill in the info beforehand and try it all from Settings. There you can also give Android's permission for
+full-screen notifications, best done in advance: with it, the screen of a locked phone turns on and the info opens
+by itself. Without it, the screen may stay off until someone turns it on, and the notification is there to tap. The
+app says so while the permission is missing. All this only appears on phones that have Android's own emergency info
+screen.
 
 **Health cards**, in Settings, reads Italian health cards (TS-CNS) over NFC: hold one against the back of the
 phone, on any of the app's screens, or with the app closed to open it. Its holder's name, codice fiscale, date

@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -92,7 +93,7 @@ fun SettingsScreen(worth: Int, onWorth: (Int) -> Unit, onBack: () -> Unit, onAbo
 
 /** Looked at again on coming back from the system's settings */
 @Composable
-private fun opensWhenLocked(): Boolean {
+internal fun opensWhenLocked(): Boolean {
     val context = LocalContext.current
     var opens by remember { mutableStateOf(ArrivalService.opensWhenLocked(context)) }
     LifecycleResumeEffect(Unit) {
@@ -100,6 +101,18 @@ private fun opensWhenLocked(): Boolean {
         onPauseOrDispose {}
     }
     return opens
+}
+
+/** On a locked phone the screen may stay off on arrival, unless Android's permission is given: a tap opens its setting. Nothing if it is. */
+@Composable
+internal fun LockedHint(color: Color, modifier: Modifier = Modifier) {
+    if (Build.VERSION.SDK_INT < 34 || opensWhenLocked()) return
+    val context = LocalContext.current
+    Text(
+        stringResource(R.string.locked_hint),
+        modifier.fillMaxWidth().clickable { context.open(ArrivalService.lockedSetting(context), R.string.settings_locked_none) }.padding(vertical = 12.dp),
+        style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium, color = color,
+    )
 }
 
 @Composable

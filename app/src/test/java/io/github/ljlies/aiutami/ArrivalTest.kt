@@ -20,6 +20,7 @@ import android.location.Location
 import android.location.LocationManager
 import android.media.AudioManager
 import android.os.Looper
+import android.os.PowerManager
 import android.os.Process
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
@@ -247,6 +248,43 @@ class ArrivalTest {
             shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
             assertNotNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
         }
+    }
+
+    /** Without the permission and with the screen off: new ones, until someone turns it on */
+    @Test
+    fun screenStaysOff() {
+        installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        val power = shadowOf(app.getSystemService(PowerManager::class.java))
+        power.turnScreenOn(false)
+        assertFalse(ArrivalService.opensWhenLocked(app))
+        val service = follow()
+        arrive()
+        val main = shadowOf(Looper.getMainLooper())
+        fun last() = shadowOf(service.get()).lastForegroundNotificationId
+        fun quiet() = shadowOf(service.get()).lastForegroundNotification.fullScreenIntent == null
+        val ids = mutableListOf(last())
+        repeat(40) {
+            main.idleFor(Duration.ofSeconds(1))
+            if (last() != ids.last()) ids += last()
+        }
+        assertTrue("$ids", ids.size > 1)
+        assertFalse(quiet())
+        fun arrived() = notifications.activeNotifications.map { it.id } - ArrivalService.FOLLOWING_ID
+        assertEquals("one in place of the other", listOf(last()), arrived())
+
+        power.turnScreenOn(true)
+        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+        main.idleFor(Duration.ofSeconds(4))
+        assertTrue(quiet())
+        val seen = last()
+        main.idleFor(Duration.ofSeconds(60))
+        assertEquals("nobody to call any more", seen, last())
+
+        // Swiped away, it's not for this to bring back
+        notifications.cancel(seen)
+        main.idleFor(Duration.ofSeconds(10))
+        assertEquals(emptyList<Int>(), arrived())
     }
 
     @Test
