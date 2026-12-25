@@ -251,7 +251,10 @@ class CardTest {
             installMedicalInfo()
             compose.onNodeWithText("Dati medici").performClick()
             compose.waitForIdle()
-            assertEquals("com.android.emergency", shadowOf(app).nextStartedActivity.component!!.packageName)
+            val info = shadowOf(app).nextStartedActivity
+            assertEquals("com.android.emergency", info.component!!.packageName)
+            assertTrue("nothing else under it", info.flags and Intent.FLAG_ACTIVITY_CLEAR_TASK != 0)
+            scenario.onActivity { assertFalse("still there when that closes", it.isFinishing) }
             assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
             service.destroy()
             shadowOf(Looper.getMainLooper()).idle()

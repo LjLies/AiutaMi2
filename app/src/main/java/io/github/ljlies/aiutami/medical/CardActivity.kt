@@ -37,7 +37,7 @@ class CardActivity : ComponentActivity() {
             val card by ArrivalService.card.collectAsStateWithLifecycle()
             AiutaMiTheme {
                 card?.let {
-                    ArrivedScreen(it, example = it === ArrivalService.EXAMPLE, onInfo = { MedicalInfo.open(this) }, onSay = { ArrivalService.sayAgain(this) }, onClose = ::finish)
+                    ArrivedScreen(it, example = it === ArrivalService.EXAMPLE, onInfo = { MedicalInfo.open(this, back = true) }, onSay = { ArrivalService.sayAgain(this) }, onClose = ::finish)
                 }
             }
         }
