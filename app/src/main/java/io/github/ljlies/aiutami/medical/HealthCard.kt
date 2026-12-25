@@ -18,8 +18,6 @@ data class HealthCard(
     /** The 20 digits printed on the European side; empty if they can't be told from the chip */
     val number: String,
     val expires: LocalDate?,
-    /** The phone's owner, whose card is shown on arrival at an emergency room */
-    val mine: Boolean = false,
     /** Not on the card */
     val doctor: String = "",
     val doctorPhone: String = "",
@@ -27,7 +25,7 @@ data class HealthCard(
     val doctorPhone2: String = "",
 ) {
     private fun toJson() = JSONObject().put("surname", surname).put("name", name).put("taxCode", taxCode).put("born", born?.toString().orEmpty())
-        .put("sex", sex).put("number", number).put("expires", expires?.toString().orEmpty()).put("mine", mine)
+        .put("sex", sex).put("number", number).put("expires", expires?.toString().orEmpty())
         .put("doctor", doctor).put("doctorPhone", doctorPhone).put("doctorPhone2", doctorPhone2)
 
     val hasDoctor get() = doctor.isNotEmpty() || doctorPhones.isNotEmpty()
@@ -93,7 +91,7 @@ data class HealthCard(
                 fun date(key: String) = o.getString(key).takeIf { it.isNotEmpty() }?.let(LocalDate::parse)
                 HealthCard(
                     o.getString("surname"), o.getString("name"), o.getString("taxCode"), date("born"), o.getString("sex"), o.getString("number"),
-                    date("expires"), o.getBoolean("mine"), o.getString("doctor"), o.getString("doctorPhone"),
+                    date("expires"), o.getString("doctor"), o.getString("doctorPhone"),
                     // Not in the cards saved by the first versions
                     o.optString("doctorPhone2"),
                 )
@@ -105,10 +103,8 @@ data class HealthCard(
 /** [cards] with a [card] just read: what was typed for the same person stays. */
 fun List<HealthCard>.with(card: HealthCard): List<HealthCard> {
     val before = find { it.taxCode == card.taxCode }
-    val now = if (before == null) card else card.copy(mine = card.mine || before.mine, doctor = before.doctor, doctorPhone = before.doctorPhone, doctorPhone2 = before.doctorPhone2)
-    return (if (before == null) this + now else this).replaced(before ?: now, now)
+    val now = if (before == null) card else card.copy(doctor = before.doctor, doctorPhone = before.doctorPhone, doctorPhone2 = before.doctorPhone2)
+    return if (before == null) this + now else replaced(before, now)
 }
 
-/** Only one can be the phone's owner. */
-fun List<HealthCard>.replaced(before: HealthCard, now: HealthCard) =
-    map { if (it.taxCode == before.taxCode) now else if (now.mine) it.copy(mine = false) else it }
+fun List<HealthCard>.replaced(before: HealthCard, now: HealthCard) = map { if (it.taxCode == before.taxCode) now else it }

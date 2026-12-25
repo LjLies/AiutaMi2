@@ -4,7 +4,6 @@
 package io.github.ljlies.aiutami.medical
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.KeyguardManager
 import android.app.Notification
@@ -18,7 +17,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
-import android.content.res.Configuration
 import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
@@ -28,7 +26,6 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
-import android.view.View
 import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
@@ -46,7 +43,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.awaitClose
@@ -56,19 +52,12 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
-
-private val DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 
 /**
  * Follows the way to an emergency room, while another app navigates or the screen is off, and on
@@ -87,8 +76,6 @@ class ArrivalService : Service() {
     }
     /** In the app's language, which services don't get by themselves before Android 13 */
     private val words by lazy { ContextCompat.getContextForLanguage(this) }
-    /** What's for the hospital's staff is in their language */
-    private val staffWords by lazy { createConfigurationContext(ITALIAN) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -104,7 +91,6 @@ class ArrivalService : Service() {
             else -> {
                 following?.cancel()
                 following = null
-                _card.value = null
                 _destination.value = null
                 _kept.value = false
                 ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -227,92 +213,44 @@ class ArrivalService : Service() {
     }
 
     /**
-     * The notification opens Android's screen with the medical information or, if there's the owner's
-     * health card, [CardActivity] with both. Either is declared to show when locked, which is what
-     * makes it work without unlocking. If Android allows it (a permission, from 14), on a locked phone
-     * it also opens by itself; in use, it shows on top of the other app, to be tapped. Then it opens by
-     * itself as soon as the screen goes off, posted as a new one.
+     * The notification opens Android's screen directly, with nothing of the app's in between: that's
+     * what makes it work on a locked phone without unlocking. If Android allows it (a permission,
+     * from 14), on a locked phone it also opens by itself; in use, it shows on top of the other app,
+     * to be tapped. Then it opens by itself as soon as the screen goes off, posted as a new one.
      *
-     * Later on it's posted again, quietly, when the screen goes off and while the lock screen may be
-     * showing: Android can hide from it what it takes as already seen, until it's updated, and nothing
-     * tells when the medical information has been closed.
+     * Later on it's only posted again when the screen goes off: Android can hide from the lock screen
+     * what was there when the notifications were last opened, until it's updated.
      */
     private suspend fun show(trial: Boolean) {
-        // The medical information matters more: it doesn't wait for long
-        val owners = scope.async { ownersCard() }
-        val card = withTimeoutOrNull(CARD_WAIT_MS) { owners.await() }
-        // Trying out needs no unlocking, so it doesn't show the real one
-        _card.value = if (card != null && trial) EXAMPLE else card
-        val screenOn = getSystemService(PowerManager::class.java).isInteractive
-        val inUse = screenOn && !locked
+        val inUse = getSystemService(PowerManager::class.java).isInteractive && !getSystemService(KeyguardManager::class.java).isKeyguardLocked
         var opens = inUse
         shown = ARRIVED_ID
         foreground(shown, arrivedNotification(trial))
         val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
         if (inUse && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-            if (card != null) startActivity(CardActivity.intent(this)) else MedicalInfo.open(this)
+            MedicalInfo.open(this)
             opens = false
         }
         val since = SystemClock.elapsedRealtime()
-        try {
-            coroutineScope {
-                val calling = if (screenOn || opensWhenLocked(this@ArrivalService)) null else launch { callAgain(trial) }
-                screens().onStart { if (screenOn) emit(true) }.collectLatest { on ->
-                    if (on) {
-                        calling?.cancel()
-                        while (true) {
-                            delay(LOCK_SCREEN_MS)
-                            if (!locked) break
-                            // If it was swiped away, that's for the delete intent
-                            if (notifications.activeNotifications.any { it.id == shown }) foreground(shown, arrivedNotification(trial, again = true))
-                        }
-                    } else {
-                        // Until the system considers it off
-                        delay(SCREEN_OFF_MS)
-                        val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this@ArrivalService)
-                        opens = false
-                        if (open) shown = AGAIN_ID
-                        foreground(shown, arrivedNotification(trial, again = !open))
-                    }
-                }
-            }
-        } finally {
-            _card.value = null
+        screenOffs().collect {
+            // Until the system considers it off
+            delay(SCREEN_OFF_MS)
+            val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this)
+            opens = false
+            if (open) shown = AGAIN_ID
+            foreground(shown, arrivedNotification(trial, again = !open))
         }
     }
 
-    private val locked get() = getSystemService(KeyguardManager::class.java).isKeyguardLocked
-
-    /**
-     * Without the permission to open by itself, an app can't turn the screen on: at most Android does,
-     * for a moment, for a new notification, if it's set to and the phone isn't covered. So there are a
-     * few, one in place of the other, after the voice has made someone look for the phone.
-     */
-    private suspend fun callAgain(trial: Boolean) {
-        speaking?.join()
-        repeat(CALLS) {
-            val before = shown
-            shown = if (before == ARRIVED_ID) AGAIN_ID else ARRIVED_ID
-            foreground(shown, arrivedNotification(trial))
-            notifications.cancel(before)
-            delay(CALLS_MS)
-        }
-    }
-
-    /** The phone owner's, and nobody else's */
-    private suspend fun ownersCard() = CardStore(this).run { if (any) withContext(Dispatchers.IO) { load() } else null }?.find { it.mine }
-
-    /** Whether it's on, when that changes */
-    private fun screens(): Flow<Boolean> = callbackFlow {
+    private fun screenOffs(): Flow<Unit> = callbackFlow {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                val on = intent.action == Intent.ACTION_SCREEN_ON
                 // Not to shorten a longer one, for the voice
-                if (!on && !awake.isHeld) awake.acquire(POST_AWAKE_MS)
-                trySend(on)
+                if (!awake.isHeld) awake.acquire(POST_AWAKE_MS)
+                trySend(Unit)
             }
         }
-        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) }, ContextCompat.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         awaitClose { unregisterReceiver(receiver) }
     }
 
@@ -356,20 +294,18 @@ class ArrivalService : Service() {
 
     /** [again] if it was there already: back, quietly */
     private fun arrivedNotification(trial: Boolean = false, again: Boolean = false): Notification {
-        val card = _card.value
-        val screen = if (card != null) CardActivity.intent(this) else MedicalInfo.screen(this)
-        val open = screen?.let { PendingIntent.getActivity(this, if (card != null) 5 else 2, it, PendingIntent.FLAG_IMMUTABLE) }
+        val open = MedicalInfo.screen(this)?.let { PendingIntent.getActivity(this, 2, it, PendingIntent.FLAG_IMMUTABLE) }
         return builder(ARRIVED)
-            .setContentTitle(staffWords.getString(R.string.arrived_title))
-            .setContentText(staffWords.getString(R.string.arrived_text))
+            .setContentTitle(words.getString(R.string.arrived_title))
+            .setContentText(words.getString(R.string.arrived_text))
             .setStyle(NotificationCompat.DecoratedCustomViewStyle())
-            .setCustomContentView(arrivedViews(staffWords, R.layout.arrived_small, card))
-            .setCustomBigContentView(arrivedViews(staffWords, R.layout.arrived_big, card))
+            .setCustomContentView(arrivedViews(words, R.layout.arrived_small))
+            .setCustomBigContentView(arrivedViews(words, R.layout.arrived_big))
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(open)
-            // The patient may not be able to speak. The card needs the room, and its page has this too.
-            .apply { if (card == null) addAction(0, staffWords.getString(R.string.arrived_say), action(SAY, 3)) }
+            // The patient may not be able to speak
+            .addAction(0, words.getString(R.string.arrived_say), action(SAY, 3))
             .setSilent(again)
             .apply { if (!again) setFullScreenIntent(open, true) }
             .setOngoing(true)
@@ -404,16 +340,12 @@ class ArrivalService : Service() {
         private const val NEAR_AWAKE_MS = 3 * 60_000L
         /** At most, if there's no position to tell that one has left */
         private const val KEPT_MS = 3 * 24 * 3600_000L
-        private const val TRIAL_KEPT_MS = 5 * 60_000L
+        private const val TRIAL_KEPT_MS = 2 * 60_000L
         private const val ROUGH_INTERVAL_MS = 15 * 60_000L
         /** Not a single position: the network's can be wrong */
         private const val MOVED_MS = 60_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
-        private const val LOCK_SCREEN_MS = 3_000L
-        private const val CALLS = 3
-        private const val CALLS_MS = 15_000L
-        private const val CARD_WAIT_MS = 2_000L
         private const val POST_AWAKE_MS = 5_000L
         const val TRIAL_MS = 10_000L
         private const val NEAR_INTERVAL_MS = 10_000L
@@ -430,42 +362,14 @@ class ArrivalService : Service() {
         /** Whether one has arrived, and the notification is there to stay */
         val kept: StateFlow<Boolean> = _kept
 
-        private val _card = MutableStateFlow<HealthCard?>(null)
-        /** What [CardActivity] may show without unlocking; [EXAMPLE] when only trying out */
-        val card: StateFlow<HealthCard?> = _card
-
-        val EXAMPLE = HealthCard(
-            "ROSSI", "MARIA", "AAABBB00A00A000A", null, "F", "80380000000000000000", null, mine = true,
-            doctor = "Dott. Bianchi", doctorPhone = "00 0000000", doctorPhone2 = "000 0000000",
-        )
-
-        @SuppressLint("AppBundleLocaleChanges") // It's published as an APK, with all the languages
-        val ITALIAN = Configuration().apply { setLocale(Locale.ITALIAN) }
-
         /**
-         * The notification on arrival, with what's on the [card] if there's one. The button is only drawn, and a tap on it is one on
-         * the notification: Android asks to unlock the phone for a real one, even if it opens something that can show over the lock screen.
+         * The notification on arrival. Its button is only drawn, and a tap on it is one on the notification: Android asks to unlock the
+         * phone for a real one that opens something, even if that can show over the lock screen.
          */
-        fun arrivedViews(words: Context, layout: Int, card: HealthCard? = null) = RemoteViews(words.packageName, layout).apply {
-            val big = layout == R.layout.arrived_big
-            fun show(id: Int, shown: Boolean) = setViewVisibility(id, if (shown) View.VISIBLE else View.GONE)
-            val name = card?.run { "$surname $name" }
-            setTextViewText(R.id.title, if (card == null) words.getString(R.string.arrived_title) else if (big) name else name + "\n" + card.taxCode)
-            setTextViewText(R.id.button, words.getString(if (!big) R.string.arrived_show_short else if (card == null) R.string.arrived_show else R.string.arrived_show_both))
-            show(R.id.code, big && card != null)
-            if (card != null) setTextViewText(R.id.code, card.taxCode)
-            setTextViewText(R.id.text, when {
-                card == null -> words.getString(R.string.arrived_otherwise)
-                card === EXAMPLE -> words.getString(R.string.card_example)
-                else -> listOfNotNull(
-                    card.number.takeIf { it.isNotEmpty() }?.let { words.getString(R.string.arrived_card_number, it) },
-                    listOfNotNull(
-                        card.born?.let { words.getString(R.string.arrived_card_born, it.format(DATE)) },
-                        card.expires?.let { words.getString(if (it < LocalDate.now()) R.string.arrived_card_expired else R.string.arrived_card_expires, it.format(DATE)) },
-                    ).takeIf { it.isNotEmpty() }?.joinToString(" · "),
-                    if (card.hasDoctor) words.getString(R.string.arrived_card_doctor, (listOf(card.doctor) + card.doctorPhones.map { it.replace(' ', '\u00A0') }).filter { it.isNotEmpty() }.joinToString(" · ")) else null,
-                ).joinToString("\n")
-            })
+        fun arrivedViews(words: Context, layout: Int) = RemoteViews(words.packageName, layout).apply {
+            setTextViewText(R.id.title, words.getString(R.string.arrived_title))
+            setTextViewText(R.id.text, words.getString(R.string.arrived_otherwise))
+            setTextViewText(R.id.button, words.getString(if (layout == R.layout.arrived_big) R.string.arrived_show else R.string.arrived_show_short))
         }
 
         /** Whether the position is allowed, and precise enough to tell an arrival. */
@@ -476,11 +380,6 @@ class ArrivalService : Service() {
         fun follow(context: Context, f: Facility?) = ContextCompat.startForegroundService(
             context, Intent(context, ArrivalService::class.java).setAction(FOLLOW).putExtra(FACILITY, f?.let(Catalogue::format)),
         )
-
-        /** From [CardActivity] */
-        fun sayAgain(context: Context) {
-            context.startService(Intent(context, ArrivalService::class.java).setAction(SAY))
-        }
 
         fun stop(context: Context) {
             context.startService(Intent(context, ArrivalService::class.java).setAction(STOP))

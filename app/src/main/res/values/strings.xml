@@ -89,7 +89,7 @@
     <string name="about_data_title">List of emergency rooms</string>
     <string name="about_data">Kept in the app, from the services above and, elsewhere, from OpenStreetMap: © OpenStreetMap contributors, under the Open Database License (openstreetmap.org/copyright). Some may be missing, closed or not have an emergency room at all.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI), and some from prontosoccorsi.it instead of the health service. The navigation app you open gets the emergency room\'s position. If you ask for the medical info on arrival, the app follows your position until you get there, for four hours at most, even while it isn\'t on screen. Then it checks now and then, without GPS, whether you\'ve left, to remove the notification. That info belongs to Android: AiutaMi opens it but can\'t read it, and it shows even with the phone locked. Health cards are kept encrypted on the phone and out of backups. They show after unlocking; your own can also show without it, only at the emergency room where the app has noticed your arrival.</string>
+    <string name="about_privacy">Your location stays on the phone. The live services are asked for a whole region or province at a time, and in Lombardy also for each emergency room you see in the list, so they can tell roughly which area you\'re interested in. Lazio\'s data comes from Microsoft\'s servers (Power BI), and some from prontosoccorsi.it instead of the health service. The navigation app you open gets the emergency room\'s position. If you ask for the medical info on arrival, the app follows your position until you get there, for four hours at most, even while it isn\'t on screen. Then it checks now and then, without GPS, whether you\'ve left, to remove the notification. That info belongs to Android: AiutaMi opens it but can\'t read it, and it shows even with the phone locked. Health cards are kept encrypted on the phone and out of backups. They show after unlocking.</string>
     <string name="about_independent_title">Independent project</string>
     <string name="about_independent">AiutaMi isn\'t affiliated with, endorsed by or connected to any region, health service or hospital.</string>
     <string name="about_license_title">Licence</string>
@@ -147,8 +147,7 @@
     <string name="settings_fill_desc">It\'s kept in Android: AiutaMi can open it but not read it, or tell whether it\'s there</string>
     <string name="settings_arrival_desc">After 10 seconds, the same as on arrival, at full volume. There\'s time to lock the phone, or to open another app.</string>
     <string name="settings_locked">Open it without a tap on a locked phone</string>
-    <string name="settings_locked_desc">Not allowed: a notification shows, and a tap on it opens the info without unlocking, but the screen may stay off. If you allow full-screen notifications for AiutaMi, it turns on and the info opens by itself.</string>
-    <string name="locked_hint">On arrival the screen may stay off. Tap to let the info open by itself.</string>
+    <string name="settings_locked_desc">Now a notification shows, and a tap on it opens the info without unlocking. If you allow full-screen notifications for AiutaMi, the info opens by itself.</string>
     <string name="arrived_show">Show the medical info</string>
     <string name="arrived_show_short">Show</string>
     <string name="arrived_kept">Your medical info is in the notifications</string>
@@ -180,9 +179,6 @@
     <string name="card_first_text">Hold it against the back of the phone, now or later: AiutaMi keeps its codice fiscale and number for when you don\'t have it with you. You\'ll find it in Settings, under Health cards.</string>
     <string name="cards_where">You\'ll find it again in Settings, under Health cards, or from the 112 Emergency page.</string>
     <string name="card_kept">Card read: %1$s</string>
-    <string name="card_whose">%1$s: is it you?</string>
-    <string name="card_whose_text">If so, when this phone shows your medical info on arrival at an emergency room, it will let the staff see this card too, without unlocking. Anywhere else, and for other people\'s cards, the phone has to be unlocked.</string>
-    <string name="card_mine">It\'s mine: on arrival at an emergency room, show it without unlocking</string>
     <string name="card_tax_code">Codice fiscale</string>
     <string name="card_born">Born</string>
     <string name="card_number">Card number</string>
@@ -197,17 +193,6 @@
     <string name="card_save">Save</string>
     <string name="card_remove_title">Remove the card of %1$s?</string>
     <string name="card_remove_text">To have it back, you\'ll need to scan it again.</string>
-    <string name="arrived_staff">For the hospital\'s staff</string>
-    <string name="arrived_info">Medical info</string>
-    <string name="arrived_info_what">Allergies, medications, blood type, contacts</string>
-    <string name="arrived_show_both">Medical info and card</string>
-    <string name="arrived_card">Health card</string>
-    <string name="arrived_card_number">No. %s</string>
-    <string name="arrived_card_born">Born %s</string>
-    <string name="arrived_card_expires">expires %s</string>
-    <string name="arrived_card_expired">expired %s</string>
-    <string name="arrived_card_doctor">Doctor: %s</string>
-    <string name="card_example">An example, as this is only a trial.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>

@@ -51,19 +51,15 @@ To remove it before, open the app. A strip there also says when this is on, and 
 
 You have arrived after a minute and a half near the emergency room you chose, or standing still at any other.
 If you then move on from another one, the one you chose still counts.
-Fill in the info beforehand and try it all from Settings. There you can also give Android's permission for
-full-screen notifications, best done in advance: with it, the screen of a locked phone turns on and the info opens
-by itself. Without it, the screen may stay off until someone turns it on, and the notification is there to tap. The
-app says so while the permission is missing. All this only appears on phones that have Android's own emergency info
-screen.
+Fill in the info beforehand and try it all from Settings. There you can also let the info open by itself on a
+locked phone, which needs Android's permission for full-screen notifications. All this only appears on phones
+that have Android's own emergency info screen.
 
 **Health cards**, in Settings, reads Italian health cards (TS-CNS) over NFC: hold one against the back of the
 phone, on any of the app's screens, or with the app closed to open it. Its holder's name, codice fiscale, date
 of birth, card number and expiry date stay in the app for when the card isn't at hand. You can add the family
 doctor's name and phone numbers. The page asks for your fingerprint or the phone's PIN; once there's a card, it
-also opens from **112 Emergency**. If you say that a card is yours, the notification on arrival opens a page
-with the card and a button for the medical info, without unlocking the phone. What the staff see there is in
-Italian, whatever the app's language. Trying it out from Settings shows an invented card.
+also opens from **112 Emergency**.
 
 **Best balance** sorts by distance and crowding together. In Settings you say how many more kilometres
 you'd travel to find an empty emergency room instead of a full one: 5, 10, 20, or as many as suit how far

@@ -23,9 +23,8 @@ import javax.crypto.spec.GCMParameterSpec
  * Keeps the health cards encrypted, with a key that never leaves the phone's secure hardware, and out
  * of backups, where they couldn't be read anyway.
  *
- * The key doesn't ask for the holder's fingerprint or PIN itself, although it could: then the card
- * couldn't show on a locked phone on arrival, and removing the screen lock would lose them all. It's the
- * app that asks, before showing them.
+ * The key doesn't ask for the holder's fingerprint or PIN itself, although it could: then removing the
+ * screen lock would lose all the cards. It's the app that asks, before showing them.
  */
 class CardStore(private val context: Context) {
     private val file = AtomicFile(File(context.noBackupFilesDir, "cards"))

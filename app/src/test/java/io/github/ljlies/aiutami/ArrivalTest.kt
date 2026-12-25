@@ -3,7 +3,6 @@
 
 package io.github.ljlies.aiutami
 
-import android.widget.TextView
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo
@@ -20,7 +19,6 @@ import android.location.Location
 import android.location.LocationManager
 import android.media.AudioManager
 import android.os.Looper
-import android.os.PowerManager
 import android.os.Process
 import androidx.test.core.app.ApplicationProvider
 import io.github.ljlies.aiutami.er.Arrival
@@ -28,9 +26,6 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
-import io.github.ljlies.aiutami.medical.CardActivity
-import io.github.ljlies.aiutami.medical.CardStore
-import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -49,7 +44,6 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Duration
-import javax.crypto.spec.SecretKeySpec
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -250,43 +244,6 @@ class ArrivalTest {
         }
     }
 
-    /** Without the permission and with the screen off: new ones, until someone turns it on */
-    @Test
-    fun screenStaysOff() {
-        installMedicalInfo()
-        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
-        val power = shadowOf(app.getSystemService(PowerManager::class.java))
-        power.turnScreenOn(false)
-        assertFalse(ArrivalService.opensWhenLocked(app))
-        val service = follow()
-        arrive()
-        val main = shadowOf(Looper.getMainLooper())
-        fun last() = shadowOf(service.get()).lastForegroundNotificationId
-        fun quiet() = shadowOf(service.get()).lastForegroundNotification.fullScreenIntent == null
-        val ids = mutableListOf(last())
-        repeat(40) {
-            main.idleFor(Duration.ofSeconds(1))
-            if (last() != ids.last()) ids += last()
-        }
-        assertTrue("$ids", ids.size > 1)
-        assertFalse(quiet())
-        fun arrived() = notifications.activeNotifications.map { it.id } - ArrivalService.FOLLOWING_ID
-        assertEquals("one in place of the other", listOf(last()), arrived())
-
-        power.turnScreenOn(true)
-        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
-        main.idleFor(Duration.ofSeconds(4))
-        assertTrue(quiet())
-        val seen = last()
-        main.idleFor(Duration.ofSeconds(60))
-        assertEquals("nobody to call any more", seen, last())
-
-        // Swiped away, it's not for this to bring back
-        notifications.cancel(seen)
-        main.idleFor(Duration.ofSeconds(10))
-        assertEquals(emptyList<Int>(), arrived())
-    }
-
     @Test
     fun lockedArrival() {
         installMedicalInfo()
@@ -346,34 +303,6 @@ class ArrivalTest {
         service.destroy()
     }
 
-    /** With the owner's health card, the notification opens the page with both, until one leaves or removes it. */
-    @Test
-    fun healthCard() {
-        installMedicalInfo()
-        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
-        val key = CardStore.key
-        CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
-        try {
-            CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
-            val service = follow()
-            assertNull(ArrivalService.card.value)
-            arrive()
-            assertTrue((1..200).any {
-                shadowOf(Looper.getMainLooper()).idle()
-                (ArrivalService.card.value != null).also { done -> if (!done) Thread.sleep(10) }
-            })
-            val n = shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID)
-            for (open in listOf(n.contentIntent, n.fullScreenIntent)) assertEquals(CardActivity::class.java.name, shadowOf(open).savedIntent.component!!.className)
-            @Suppress("DEPRECATION")
-            assertEquals("RSSNNA80A41F205X", n.bigContentView.apply(app, null).findViewById<TextView>(R.id.code).text)
-            ArrivalService.stop(app)
-            service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
-            assertNull(ArrivalService.card.value)
-        } finally {
-            CardStore.key = key
-        }
-    }
-
     @Test
     fun volumeIsBackIfStoppedMeanwhile() {
         installMedicalInfo()
@@ -394,7 +323,7 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertFalse("not at a hospital", ArrivalService.kept.value)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(7))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(4))
         assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
         service.destroy()

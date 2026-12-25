@@ -25,10 +25,9 @@ object MedicalInfo {
     /** Where to fill it in; null if apps may not open that. */
     fun editor(context: Context): Intent? = find(context, EDIT)
 
-    /** With [back], closing it leads back to where one was, and not to what was under it before, such as the screen to fill it in. */
-    fun open(context: Context, back: Boolean = false) {
+    fun open(context: Context) {
         try {
-            screen(context)?.let { context.startActivity(if (back) it.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK) else it) }
+            screen(context)?.let(context::startActivity)
         } catch (e: ActivityNotFoundException) {
             // It was there a moment ago
         } catch (e: SecurityException) {
