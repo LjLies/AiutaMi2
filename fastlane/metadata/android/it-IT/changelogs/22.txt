@@ -1,0 +1,3 @@
+All'arrivo, una sola notifica con due pulsanti: i dati medici e la tessera sanitaria, che si vede senza sbloccare il telefono
+Due numeri di telefono per il medico di famiglia
+L'app dice che si può leggere una tessera sanitaria quando chiede la posizione, e poi dove ritrovare le tessere

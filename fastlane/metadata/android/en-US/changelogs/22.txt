@@ -1,0 +1,3 @@
+On arrival, a single notification with two buttons: medical info and health card, which shows without unlocking the phone
+Two phone numbers for the family doctor
+The app says that a health card can be scanned when it asks for the location, and where to find the cards afterwards
