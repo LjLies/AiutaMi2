@@ -45,6 +45,7 @@ import io.github.ljlies.aiutami.regions.Lazio
 import io.github.ljlies.aiutami.regions.Lombardia
 import io.github.ljlies.aiutami.regions.Regions
 import io.github.ljlies.aiutami.regions.Trentino
+import io.github.ljlies.aiutami.ui.ArrivedCard
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
@@ -157,6 +158,8 @@ class ScreenshotTest {
             }, Modifier.width(if (l == R.layout.arrived_small) 240.dp else 270.dp))
         }
     }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
+    fun cardArrived() = shoot("card-arrived") { ArrivedCard(cards[0], false) {} }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }

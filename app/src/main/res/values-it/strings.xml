@@ -198,6 +198,12 @@
     <string name="arrived_card">Tessera sanitaria</string>
     <string name="arrived_card_short">Tessera</string>
     <string name="arrived_card_number">N. %s</string>
+    <string name="channel_card">Tessera sanitaria all\'arrivo</string>
+    <string name="arrived_card_tap">%s · Tocca per la tessera</string>
+    <string name="arrived_card_born">Nascita %s</string>
+    <string name="arrived_card_expires">scade %s</string>
+    <string name="arrived_card_expired">scaduta %s</string>
+    <string name="arrived_card_doctor">Medico: %s</string>
     <string name="arrived_card_hide">Nascondi</string>
     <string name="card_example">Un esempio: questa è solo una prova.</string>
     <plurals name="waiting">

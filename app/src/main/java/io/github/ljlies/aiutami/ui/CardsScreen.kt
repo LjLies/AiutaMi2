@@ -292,9 +292,9 @@ internal fun CardList(
     }
 }
 
-/** What's on [card], large enough to be copied by somebody else. */
+/** What's on [card], large enough to be copied by somebody else. [dial] where the phone is unlocked. */
 @Composable
-private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = SoftCard {
+private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable () -> Unit = {}) = SoftCard {
     val context = LocalContext.current
     Text(card.surname + " " + card.name, style = MaterialTheme.typography.titleLarge)
     Labelled(stringResource(R.string.card_tax_code)) {
@@ -310,7 +310,8 @@ private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = Soft
     }
     if (card.hasDoctor) Labelled(stringResource(R.string.card_doctor)) {
         if (card.doctor.isNotEmpty()) Text(card.doctor)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (!dial) for (phone in card.doctorPhones) Text(phone, style = MaterialTheme.typography.titleMedium)
+        else FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (phone in card.doctorPhones) FilledTonalButton(onClick = { context.dial(phone) }) {
                 Icon(Icons.Filled.Call, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
@@ -325,6 +326,18 @@ private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = Soft
 private fun Labelled(label: String, content: @Composable () -> Unit) = Column {
     Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     content()
+}
+
+/** On arrival, for the staff */
+@Composable
+fun ArrivedCard(card: HealthCard, example: Boolean, onClose: () -> Unit) = Scaffold(topBar = { BackTopBar(stringResource(R.string.arrived_card), onClose) }) { padding ->
+    Column(
+        Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (example) Text(stringResource(R.string.card_example))
+        CardView(card, dial = false)
+    }
 }
 
 @Composable

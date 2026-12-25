@@ -29,6 +29,8 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardActivity
+import io.github.ljlies.aiutami.medical.CardShown
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
@@ -344,6 +346,72 @@ class ArrivalTest {
         } finally {
             CardStore.key = key
         }
+    }
+
+    /** On a locked phone where the medical information opens by itself: the card is offered on top of it, and has its page. */
+    @Test
+    @Config(sdk = [33])
+    fun healthCardWhenLocked() {
+        installMedicalInfo()
+        shadowOf(app.getSystemService(KeyguardManager::class.java)).setKeyguardLocked(true)
+        val key = CardStore.key
+        CardStore.key = { SecretKeySpec(ByteArray(32), "AES") }
+        val service = follow()
+        val main = shadowOf(Looper.getMainLooper())
+        fun posted(id: Int) = shadowOf(notifications).getNotification(id)
+        fun waitFor(ms: Long, what: () -> Boolean) {
+            main.idleFor(Duration.ofMillis(ms))
+            assertTrue((1..200).any {
+                main.idle()
+                what().also { done -> if (!done) Thread.sleep(10) }
+            })
+        }
+        fun page(n: Notification) = assertEquals(CardActivity::class.java.name, shadowOf(n.contentIntent).savedIntent.component!!.className)
+        try {
+            CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
+            arrive()
+            waitFor(0) { posted(ArrivalService.ARRIVED_ID) != null }
+            assertNull("not before the medical information", posted(ArrivalService.OFFER_ID))
+            waitFor(ArrivalService.OFFER_MS + 100) { posted(ArrivalService.OFFER_ID) != null }
+            val offer = posted(ArrivalService.OFFER_ID)
+            page(offer)
+            assertEquals("never the card by itself", "com.android.emergency", shadowOf(offer.fullScreenIntent).savedIntent.component!!.packageName)
+            assertEquals("RSSNNA80A41F205X · Tocca per la tessera", offer.extras.getString(Notification.EXTRA_TEXT))
+
+            // Gone with the screen, and back with it
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+            waitFor(2_000) { posted(ArrivalService.OFFER_ID) == null }
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+            waitFor(1_100) { posted(ArrivalService.OFFER_ID) != null }
+            assertNull(posted(ArrivalService.OFFER_ID).fullScreenIntent)
+
+            // The button: the page if that opens, or else in the notification
+            val tap = Intent(app, ArrivalService::class.java).setAction("card")
+            @Suppress("DEPRECATION")
+            fun code() = shadowOf(service.get()).lastForegroundNotification.bigContentView.apply(app, null).findViewById<TextView>(R.id.card_code).visibility
+            service.get().onStartCommand(tap, 0, 2)
+            waitFor(0) { posted(ArrivalService.CARD_ID) != null }
+            assertNull(posted(ArrivalService.OFFER_ID))
+            page(posted(ArrivalService.CARD_ID))
+            assertNotNull(posted(ArrivalService.CARD_ID).fullScreenIntent)
+            ArrivalService.cardOpen.value = true
+            waitFor(3_000) { posted(ArrivalService.CARD_ID) == null }
+            assertEquals(View.GONE, code())
+            ArrivalService.cardOpen.value = false
+            service.get().onStartCommand(tap, 0, 3)
+            waitFor(3_000) { code() == View.VISIBLE }
+            assertNull(posted(ArrivalService.CARD_ID))
+
+            // Seen already
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
+            waitFor(4_000) { posted(ArrivalService.OFFER_ID) == null }
+        } finally {
+            ArrivalService.cardOpen.value = false
+            CardStore.key = key
+            service.destroy()
+        }
+        assertEquals(CardShown.NONE, ArrivalService.card.value)
     }
 
     @Test
