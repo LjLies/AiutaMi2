@@ -21,10 +21,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.CardActivity
 import io.github.ljlies.aiutami.medical.CardReader
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
@@ -203,7 +205,7 @@ class CardTest {
     fun onTrial() {
         CardStore(app).save(listOf(ugo, anna))
         val service = trial()
-        assertTrue("Health card" in texts(service.get()))
+        assertTrue("Tessera sanitaria" in texts(service.get()))
         assertFalse(ArrivalService.EXAMPLE.taxCode in texts(service.get()))
         fun tapCard() = service.get().onStartCommand(Intent(app, ArrivalService::class.java).setAction("card"), 0, 2)
         tapCard()
@@ -218,9 +220,34 @@ class CardTest {
     fun nobodysCard() {
         CardStore(app).save(listOf(ugo))
         val service = trial()
-        assertFalse("Health card" in texts(service.get()))
-        assertTrue("Show the medical info" in texts(service.get()))
+        assertFalse("Tessera sanitaria" in texts(service.get()))
+        assertTrue("Mostra i dati medici" in texts(service.get()))
         service.destroy()
+    }
+
+    /** The page is in Italian even if the app isn't, and closes once it's over. */
+    @Test
+    @Config(sdk = [30, 35])
+    fun cardPage() {
+        CardStore(app).save(listOf(ugo, anna))
+        // The library's own, for receivers before Android 13: on a phone it's granted with the manifest
+        shadowOf(app).grantPermissions(app.packageName + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+        val service = trial()
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { scenario ->
+            compose.waitUntil(5_000) { compose.onAllNodes(hasText(ArrivalService.EXAMPLE.taxCode)).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Tessera sanitaria").assertIsDisplayed()
+            assertTrue(compose.onAllNodesWithText(anna.taxCode).fetchSemanticsNodes().isEmpty())
+            service.destroy()
+            shadowOf(Looper.getMainLooper()).idle()
+            scenario.onActivity { assertTrue(it.isFinishing) }
+        }
+    }
+
+    /** Nothing opens it elsewhere. */
+    @Test
+    fun notAtTheHospital() {
+        CardStore(app).save(listOf(anna))
+        ActivityScenario.launch<CardActivity>(CardActivity.intent(app)).use { assertEquals(Lifecycle.State.DESTROYED, it.state) }
     }
 
     private fun openCards() {

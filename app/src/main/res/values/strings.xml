@@ -200,6 +200,12 @@
     <string name="arrived_card">Health card</string>
     <string name="arrived_card_short">Card</string>
     <string name="arrived_card_number">No. %s</string>
+    <string name="channel_card">Health card on arrival</string>
+    <string name="arrived_card_tap">%s · Tap for the health card</string>
+    <string name="arrived_card_born">Born %s</string>
+    <string name="arrived_card_expires">expires %s</string>
+    <string name="arrived_card_expired">expired %s</string>
+    <string name="arrived_card_doctor">Doctor: %s</string>
     <string name="arrived_card_hide">Hide the card</string>
     <string name="card_example">An example, as this is only a trial.</string>
     <plurals name="waiting">
