@@ -130,7 +130,7 @@ class CardTest {
     fun kept() {
         val store = CardStore(app)
         assertEquals(emptyList<HealthCard>(), store.load())
-        val all = listOf(anna.copy(doctor = "Dott. Bianchi", doctorPhone = "02 1234"), ugo)
+        val all = listOf(anna.copy(doctor = "Dott. Bianchi", doctorPhone = "02 1234", doctorPhone2 = "333 1234"), ugo)
         assertTrue(store.save(all))
         assertEquals(all, CardStore(app).load())
         val saved = String(file.readBytes(), Charsets.ISO_8859_1)
@@ -143,6 +143,13 @@ class CardTest {
         assertFalse(store.any)
     }
 
+    /** Before the doctor could have a second number */
+    @Test
+    fun savedByFirstVersions() {
+        val before = anna.copy(doctorPhone = "02 1234")
+        assertEquals(listOf(before), HealthCard.parse(HealthCard.format(listOf(before)).replace(",\"doctorPhone2\":\"\"", "").also { assertFalse("doctorPhone2" in it) }))
+    }
+
     @Test
     fun scannedAgain() {
         val before = listOf(anna.copy(doctor = "Bianchi"), ugo)
@@ -150,6 +157,19 @@ class CardTest {
         assertEquals(listOf(renewed.copy(mine = true, doctor = "Bianchi"), ugo), before.with(renewed))
         assertEquals("only one owner", listOf(false, true), before.replaced(ugo, ugo.copy(mine = true)).map { it.mine })
         assertEquals(listOf(false, true), listOf(anna).with(ugo.copy(mine = true)).map { it.mine })
+    }
+
+    /** Told while asking for the location; then, once a card has been read, where it is. */
+    @Test
+    fun advertised() {
+        shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_NFC, true)
+        shadowOf(NfcAdapter.getDefaultAdapter(app)).setEnabled(true)
+        ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("Scan your health card too")).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("Allow location").assertIsDisplayed()
+            scenario.scans { it.add(anna) }
+            compose.waitUntil(10_000) { compose.onAllNodes(hasText("find it again in Settings", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        }
     }
 
     private fun trial() = Robolectric.buildService(ArrivalService::class.java).create().also {

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -92,6 +93,7 @@ import io.github.ljlies.aiutami.er.Filter
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.er.Sort
 import io.github.ljlies.aiutami.medical.ArrivalService
+import io.github.ljlies.aiutami.medical.Scan
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -133,6 +135,8 @@ fun ListScreen(
     heading: Float?,
     listState: LazyListState = rememberLazyListState(),
     actions: ListActions = ListActions(),
+    /** While asking for the location, also tell that health cards can be read: null if that isn't of use */
+    cardScan: Scan? = null,
 ) {
     val searching = state.query != null
     BackHandler(searching) { actions.onQuery(null) }
@@ -216,6 +220,10 @@ fun ListScreen(
                             SoftCard(container = MaterialTheme.colorScheme.primaryContainer) {
                                 Text(stringResource(R.string.location_needed))
                                 FilledTonalButton(onClick = actions.onAskPermission) { Text(stringResource(R.string.location_allow)) }
+                            }
+                            if (cardScan != null) {
+                                Spacer(Modifier.height(12.dp))
+                                ScanPrompt(nfc = true, cardScan, big = true, R.string.card_first, R.string.card_first_text)
                             }
                         }
                         state.location == null -> item(key = 1) { Hint(Icons.Filled.LocationOn, stringResource(R.string.locating)) }

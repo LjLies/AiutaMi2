@@ -173,6 +173,9 @@
     <string name="card_nfc_off">L\'NFC è spento. Serve per leggere la tessera.</string>
     <string name="card_nfc_settings">Accendi l\'NFC</string>
     <string name="card_no_nfc">Questo telefono non ha l\'NFC, quindi non può leggere le tessere.</string>
+    <string name="card_first">Leggi anche la tua tessera sanitaria</string>
+    <string name="card_first_text">Appoggiala sul retro del telefono, ora o in un altro momento: AiutaMi ne conserva codice fiscale e numero, per quando non l\'hai con te. La trovi nelle impostazioni, in Tessere sanitarie.</string>
+    <string name="cards_where">La ritrovi nelle impostazioni, in Tessere sanitarie, o dalla pagina 112 Emergenza.</string>
     <string name="card_kept">Tessera letta: %1$s</string>
     <string name="card_whose">%1$s: sei tu?</string>
     <string name="card_whose_text">Se sì, quando questo telefono mostra i tuoi dati medici all\'arrivo a un pronto soccorso, il personale potrà vedere anche questa tessera, senza sbloccarlo. Altrove, e per le tessere di altre persone, bisogna sbloccare il telefono.</string>
@@ -187,6 +190,7 @@
     <string name="card_doctor_edit">Cambia il medico</string>
     <string name="card_doctor_name">Nome</string>
     <string name="card_doctor_phone">Telefono</string>
+    <string name="card_doctor_phone2">Altro telefono</string>
     <string name="card_save">Salva</string>
     <string name="card_remove_title">Togliere la tessera di %1$s?</string>
     <string name="card_remove_text">Per riaverla dovrai leggerla di nuovo.</string>
