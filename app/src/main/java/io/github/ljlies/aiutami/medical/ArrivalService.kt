@@ -110,6 +110,10 @@ class ArrivalService : Service() {
                 say()
                 speaking?.invokeOnCompletion { endIfIdle() }
             }
+            NOT_ON_TOP -> {
+                notifications.cancel(OFFER_ID)
+                endIfIdle()
+            }
             CARD -> if (hasCard) showCard() else endIfIdle()
             else -> {
                 following?.cancel()
@@ -288,7 +292,7 @@ class ArrivalService : Service() {
                             if (open) offerCard()
                         }
                         // The medical information is likely still there, and the staff may only be looking now
-                        Intent.ACTION_SCREEN_ON -> if (offering && offer?.isActive != true) offerCard(again = true)
+                        Intent.ACTION_SCREEN_ON -> if (offering && offer?.isActive != true) offerCard(after = SCREEN_ON_AGAIN_MS)
                         // It's in the owner's hands
                         else -> offering = false
                     }
@@ -325,15 +329,15 @@ class ArrivalService : Service() {
 
     /**
      * A notification on top of the medical information, as nothing there tells that there's a card too. With a full-screen
-     * intent it stays until it's touched. If there's nothing to be on top of, Android opens that intent instead, so it's
-     * the medical information once more, not the card. [again], when that can well have been closed, it's only there for a moment.
+     * intent it stays until it's touched. If there's nothing to be on top of, Android sends that intent at once instead: the
+     * medical information has been closed, so it must open nothing, and only takes the notification away.
      */
-    private fun offerCard(again: Boolean = false) {
+    private fun offerCard(after: Long = OFFER_MS) {
         if (!hasCard) return
         offering = true
         offer?.cancel()
         offer = scope.launch {
-            delay(if (again) SCREEN_OFF_MS else OFFER_MS)
+            delay(after)
             val card = (if (trying) EXAMPLE else ownersCard()) ?: return@launch
             if (!hasCard || !offering) return@launch
             post(OFFER_ID, builder(CARDS)
@@ -343,7 +347,7 @@ class ArrivalService : Service() {
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setContentIntent(cardPage())
                 .setAutoCancel(true)
-                .apply { if (again) setTimeoutAfter(OFFER_AGAIN_MS) else setFullScreenIntent(medicalInfo(), true) })
+                .setFullScreenIntent(action(NOT_ON_TOP, 7), true))
         }
     }
 
@@ -473,6 +477,7 @@ class ArrivalService : Service() {
         private const val KEEP = "keep"
         private const val SAY = "say"
         private const val CARD = "card"
+        private const val NOT_ON_TOP = "notOnTop"
         private const val STOP = "stop"
         private const val FACILITY = "facility"
         private const val LONGEST_MS = 4 * 3600_000L
@@ -489,7 +494,7 @@ class ArrivalService : Service() {
         private const val CARD_WAIT_MS = 2_000L
         /** For the medical information to be there */
         const val OFFER_MS = 3_000L
-        private const val OFFER_AGAIN_MS = 10_000L
+        private const val SCREEN_ON_AGAIN_MS = 1_000L
         private const val PAGE_WAIT_MS = 2_000L
         private const val POST_AWAKE_MS = 5_000L
         const val TRIAL_MS = 10_000L

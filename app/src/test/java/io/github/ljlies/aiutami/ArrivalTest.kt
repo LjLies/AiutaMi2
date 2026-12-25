@@ -375,7 +375,11 @@ class ArrivalTest {
             waitFor(ArrivalService.OFFER_MS + 100) { posted(ArrivalService.OFFER_ID) != null }
             val offer = posted(ArrivalService.OFFER_ID)
             page(offer)
-            assertEquals("never the card by itself", "com.android.emergency", shadowOf(offer.fullScreenIntent).savedIntent.component!!.packageName)
+            // Sent by Android if the medical information has been closed: it opens nothing, and takes the offer away
+            assertTrue(shadowOf(offer.fullScreenIntent).isService)
+            service.get().onStartCommand(shadowOf(offer.fullScreenIntent).savedIntent, 0, 5)
+            assertNull(posted(ArrivalService.OFFER_ID))
+            assertNull(shadowOf(app).nextStartedActivity)
             assertEquals("RSSNNA80A41F205X · Tocca per la tessera", offer.extras.getString(Notification.EXTRA_TEXT))
 
             // Gone with the screen, and back with it
@@ -383,7 +387,7 @@ class ArrivalTest {
             waitFor(2_000) { posted(ArrivalService.OFFER_ID) == null }
             app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
             waitFor(1_100) { posted(ArrivalService.OFFER_ID) != null }
-            assertNull(posted(ArrivalService.OFFER_ID).fullScreenIntent)
+            assertTrue(shadowOf(posted(ArrivalService.OFFER_ID).fullScreenIntent).isService)
 
             // The button: the page if that opens, or else in the notification
             val tap = Intent(app, ArrivalService::class.java).setAction("card")
