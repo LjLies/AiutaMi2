@@ -367,7 +367,7 @@ class ArrivalService : Service() {
         private const val NEAR_AWAKE_MS = 3 * 60_000L
         /** At most, if there's no position to tell that one has left */
         private const val KEPT_MS = 3 * 24 * 3600_000L
-        private const val TRIAL_KEPT_MS = 2 * 60_000L
+        private const val TRIAL_KEPT_MS = 5 * 60_000L
         private const val ROUGH_INTERVAL_MS = 15 * 60_000L
         /** Not a single position: the network's can be wrong */
         private const val MOVED_MS = 60_000L
