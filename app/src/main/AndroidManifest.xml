@@ -71,14 +71,15 @@
         </activity>
 
         <!-- The owner's health card on arrival. The attribute, and not just the code, is what lets a
-             notification open it without unlocking. -->
+             notification open it without unlocking. Android usually turns the screen on for it, but not always. -->
         <activity
             android:name=".medical.CardActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:launchMode="singleTask"
             android:showWhenLocked="true"
-            android:taskAffinity="" />
+            android:taskAffinity=""
+            android:turnScreenOn="true" />
 
         <service
             android:name=".medical.ArrivalService"

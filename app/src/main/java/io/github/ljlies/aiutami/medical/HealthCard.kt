@@ -93,7 +93,7 @@ data class HealthCard(
                 fun date(key: String) = o.getString(key).takeIf { it.isNotEmpty() }?.let(LocalDate::parse)
                 HealthCard(
                     o.getString("surname"), o.getString("name"), o.getString("taxCode"), date("born"), o.getString("sex"), o.getString("number"),
-                    date("expires"), o.getBoolean("mine"), o.getString("doctor"), o.getString("doctorPhone"),
+                    date("expires"), o.optBoolean("mine"), o.getString("doctor"), o.getString("doctorPhone"),
                     // Not in the cards saved by the first versions
                     o.optString("doctorPhone2"),
                 )

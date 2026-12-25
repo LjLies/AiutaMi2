@@ -39,7 +39,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNotSame
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -299,7 +301,21 @@ class ArrivalTest {
         }
     }
 
-    /** Without the permission and with the screen off: new ones, until someone turns it on */
+    /** Android would hold it back for ten seconds, and with it the screen that it opens. */
+    @Test
+    @Config(sdk = [34])
+    fun shownAtOnce() {
+        installMedicalInfo()
+        val service = follow()
+        // What Android itself looks at, which isn't in the public SDK
+        fun behaviour() = Notification::class.java.getDeclaredField("mFgsDeferBehavior").apply { isAccessible = true }.get(shadowOf(service.get()).lastForegroundNotification)
+        assertEquals(Notification.FOREGROUND_SERVICE_IMMEDIATE, behaviour())
+        arrive()
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
+        assertEquals(Notification.FOREGROUND_SERVICE_IMMEDIATE, behaviour())
+    }
+
+    /** With the screen off and no permission, a single notification: others would only get in each other's way. */
     @Test
     fun screenStaysOff() {
         installMedicalInfo()
@@ -310,30 +326,25 @@ class ArrivalTest {
         val service = follow()
         arrive()
         val main = shadowOf(Looper.getMainLooper())
-        fun last() = shadowOf(service.get()).lastForegroundNotificationId
-        fun quiet() = shadowOf(service.get()).lastForegroundNotification.fullScreenIntent == null
-        val ids = mutableListOf(last())
-        repeat(40) {
-            main.idleFor(Duration.ofSeconds(1))
-            if (last() != ids.last()) ids += last()
-        }
-        assertTrue("$ids", ids.size > 1)
-        assertFalse(quiet())
-        fun arrived() = notifications.activeNotifications.map { it.id } - ArrivalService.FOLLOWING_ID
-        assertEquals("one in place of the other", listOf(last()), arrived())
+        val first = shadowOf(service.get()).lastForegroundNotification
+        assertNotNull(first.fullScreenIntent)
+        main.idleFor(Duration.ofMinutes(2))
+        assertSame(first, shadowOf(service.get()).lastForegroundNotification)
 
+        // Once the page has been closed, the same one again, quietly, for the lock screen
         power.turnScreenOn(true)
-        app.sendBroadcast(Intent(Intent.ACTION_SCREEN_ON))
-        main.idleFor(Duration.ofSeconds(4))
-        assertTrue(quiet())
-        val seen = last()
-        main.idleFor(Duration.ofSeconds(60))
-        assertEquals("nobody to call any more", seen, last())
+        ArrivalService.onPageLeft()
+        main.idle()
+        assertNotSame(first, shadowOf(service.get()).lastForegroundNotification)
+        assertNull(shadowOf(service.get()).lastForegroundNotification.fullScreenIntent)
+        assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
 
         // Swiped away, it's not for this to bring back
-        notifications.cancel(seen)
-        main.idleFor(Duration.ofSeconds(10))
-        assertEquals(emptyList<Int>(), arrived())
+        notifications.cancel(ArrivalService.ARRIVED_ID)
+        ArrivalService.onPageLeft()
+        main.idle()
+        assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
+        service.destroy()
     }
 
     @Test

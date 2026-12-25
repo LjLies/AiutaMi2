@@ -43,6 +43,11 @@ class CardActivity : ComponentActivity() {
         }
     }
 
+    override fun onStop() {
+        super.onStop()
+        ArrivalService.onPageLeft()
+    }
+
     companion object {
         fun intent(context: Context) = Intent(context, CardActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

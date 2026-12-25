@@ -54,13 +54,14 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
@@ -133,6 +134,7 @@ class ArrivalService : Service() {
             return
         }
         for (id in listOf(ARRIVED_ID, AGAIN_ID)) notifications.cancel(id)
+        _card.value = null
         _kept.value = false
         _destination.value = if (trial) null else f?.key ?: ANYWHERE
         following?.cancel()
@@ -140,8 +142,8 @@ class ArrivalService : Service() {
             if (trial) {
                 awake.acquire(AWAKE_MS)
                 delay(TRIAL_MS)
-                say()
-                val showing = launch { show(trial = true) }
+                val opens = show(trial = true)
+                val showing = launch { keepShown(trial = true, opens) }
                 speaking?.join()
                 // Asleep, the wait would be longer
                 awake.acquire(TRIAL_KEPT_MS + POST_AWAKE_MS)
@@ -150,6 +152,7 @@ class ArrivalService : Service() {
             } else arrivals(f)
             _destination.value = null
             following = null
+            _card.value = null
             _kept.value = false
             if (awake.isHeld) awake.release()
             ServiceCompat.stopForeground(this@ArrivalService, ServiceCompat.STOP_FOREGROUND_REMOVE)
@@ -177,9 +180,9 @@ class ArrivalService : Service() {
             _destination.value = null
             _kept.value = true
             swiped.tryReceive()
-            say()
+            val opens = show(trial = false)
             coroutineScope {
-                val showing = launch { show(trial = false) }
+                val showing = launch { keepShown(trial = false, opens) }
                 speaking?.join()
                 // As long as one is there: more people may have to see it
                 val gone = launch { withTimeoutOrNull(KEPT_MS) { Arrival.left(roughPositions(), at) } }
@@ -203,6 +206,7 @@ class ArrivalService : Service() {
                 for (job in listOf(gone, moved, dismissed, showing)) job.cancel()
             }
             if (reached == null) return
+            _card.value = null
             _kept.value = false
             _destination.value = f?.key
             foreground(FOLLOWING_ID, followingNotification(f))
@@ -249,86 +253,61 @@ class ArrivalService : Service() {
      * it also opens by itself; in use, it shows on top of the other app, to be tapped. Then it opens by
      * itself as soon as the screen goes off, posted as a new one.
      *
-     * Later on it's posted again, quietly, when the screen goes off and while the lock screen may be
-     * showing: Android can hide from it what it takes as already seen, until it's updated, and nothing
-     * tells when the medical information has been closed.
+     * The voice comes after it, so that there's something to see by then. Returns whether it has yet to open.
      */
-    private suspend fun show(trial: Boolean) {
+    private suspend fun show(trial: Boolean): Boolean {
         // The medical information matters more: it doesn't wait for long
         val owners = scope.async { ownersCard() }
         val card = withTimeoutOrNull(CARD_WAIT_MS) { owners.await() }
         // Trying out needs no unlocking, so it doesn't show the real one
         _card.value = if (card != null && trial) EXAMPLE else card
-        val screenOn = getSystemService(PowerManager::class.java).isInteractive
-        val inUse = screenOn && !locked
-        var opens = inUse
+        val inUse = screenOn && !getSystemService(KeyguardManager::class.java).isKeyguardLocked
         shown = ARRIVED_ID
         foreground(shown, arrivedNotification(trial))
+        say()
         val state = ActivityManager.RunningAppProcessInfo().also(ActivityManager::getMyMemoryState)
         if (inUse && state.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
             if (card != null) startActivity(CardActivity.intent(this)) else MedicalInfo.open(this)
-            opens = false
+            return false
         }
-        val since = SystemClock.elapsedRealtime()
-        try {
-            coroutineScope {
-                val calling = if (screenOn || opensWhenLocked(this@ArrivalService)) null else launch { callAgain(trial) }
-                screens().onStart { if (screenOn) emit(true) }.collectLatest { on ->
-                    if (on) {
-                        calling?.cancel()
-                        while (true) {
-                            delay(LOCK_SCREEN_MS)
-                            if (!locked) break
-                            // If it was swiped away, that's for the delete intent
-                            if (notifications.activeNotifications.any { it.id == shown }) foreground(shown, arrivedNotification(trial, again = true))
-                        }
-                    } else {
-                        // Until the system considers it off
-                        delay(SCREEN_OFF_MS)
-                        val open = opens && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this@ArrivalService)
-                        opens = false
-                        if (open) shown = AGAIN_ID
-                        foreground(shown, arrivedNotification(trial, again = !open))
-                    }
-                }
-            }
-        } finally {
-            _card.value = null
-        }
+        return inUse
     }
-
-    private val locked get() = getSystemService(KeyguardManager::class.java).isKeyguardLocked
 
     /**
-     * Without the permission to open by itself, an app can't turn the screen on: at most Android does,
-     * for a moment, for a new notification, if it's set to and the phone isn't covered. So there are a
-     * few, one in place of the other, after the voice has made someone look for the phone.
+     * The same notification is posted again, quietly, when the screen goes off or [CardActivity] is left: Android
+     * can hide from the lock screen what it takes as already seen, until it's updated. If it still [opens], the first
+     * time it's a new one instead, which can open by itself.
      */
-    private suspend fun callAgain(trial: Boolean) {
-        speaking?.join()
-        repeat(CALLS) {
-            val before = shown
-            shown = if (before == ARRIVED_ID) AGAIN_ID else ARRIVED_ID
-            foreground(shown, arrivedNotification(trial))
-            notifications.cancel(before)
-            delay(CALLS_MS)
+    private suspend fun keepShown(trial: Boolean, opens: Boolean) {
+        val since = SystemClock.elapsedRealtime()
+        var first = opens
+        merge(screenOffs().map { true }, pageLeft.map { false }).collect { off ->
+            if (off) {
+                // Until the system considers it off
+                delay(SCREEN_OFF_MS)
+                val open = first && SystemClock.elapsedRealtime() - since < SCREEN_ON_MS && opensWhenLocked(this)
+                first = false
+                if (open) shown = AGAIN_ID
+                foreground(shown, arrivedNotification(trial, again = !open))
+            // The page is also left as the screen goes off. If the notification was swiped away, that's for the delete intent.
+            } else if (screenOn && notifications.activeNotifications.any { it.id == shown }) foreground(shown, arrivedNotification(trial, again = true))
         }
     }
+
+    private val screenOn get() = getSystemService(PowerManager::class.java).isInteractive
 
     /** The phone owner's, and nobody else's */
     private suspend fun ownersCard() = CardStore(this).run { if (any) withContext(Dispatchers.IO) { load() } else null }?.find { it.mine }
 
-    /** Whether it's on, when that changes */
-    private fun screens(): Flow<Boolean> = callbackFlow {
+    private fun screenOffs(): Flow<Unit> = callbackFlow {
         val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context, intent: Intent) {
-                val on = intent.action == Intent.ACTION_SCREEN_ON
                 // Not to shorten a longer one, for the voice
-                if (!on && !awake.isHeld) awake.acquire(POST_AWAKE_MS)
-                trySend(on)
+                if (!awake.isHeld) awake.acquire(POST_AWAKE_MS)
+                trySend(Unit)
             }
         }
-        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF).apply { addAction(Intent.ACTION_SCREEN_ON) }, ContextCompat.RECEIVER_NOT_EXPORTED)
+        ContextCompat.registerReceiver(this@ArrivalService, receiver, IntentFilter(Intent.ACTION_SCREEN_OFF), ContextCompat.RECEIVER_NOT_EXPORTED)
         awaitClose { unregisterReceiver(receiver) }
     }
 
@@ -352,7 +331,9 @@ class ArrivalService : Service() {
         },
     ))
 
+    /** Immediate, or Android may hold back a foreground service's notification for ten seconds, along with the screen that it opens. */
     private fun builder(channel: String) = NotificationCompat.Builder(this, channel)
+        .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
         .setSmallIcon(R.drawable.ic_medical)
         .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
 
@@ -397,6 +378,7 @@ class ArrivalService : Service() {
     override fun onDestroy() {
         // Puts the volume back too, if it's still speaking
         scope.cancel()
+        _card.value = null
         _destination.value = null
         _kept.value = false
         if (awake.isHeld) awake.release()
@@ -427,9 +409,6 @@ class ArrivalService : Service() {
         private const val CHECK_INTERVAL_MS = 1_000L
         private const val SCREEN_ON_MS = 30 * 60_000L
         private const val SCREEN_OFF_MS = 1_000L
-        private const val LOCK_SCREEN_MS = 3_000L
-        private const val CALLS = 3
-        private const val CALLS_MS = 15_000L
         private const val CARD_WAIT_MS = 2_000L
         private const val POST_AWAKE_MS = 5_000L
         const val TRIAL_MS = 10_000L
@@ -483,6 +462,12 @@ class ArrivalService : Service() {
                     if (card.hasDoctor) words.getString(R.string.arrived_card_doctor, (listOf(card.doctor) + card.doctorPhones.map { it.replace(' ', '\u00A0') }).filter { it.isNotEmpty() }.joinToString(" · ")) else null,
                 ).joinToString("\n")
             })
+        }
+
+        private val pageLeft = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+        /** [CardActivity] isn't on screen any more */
+        fun onPageLeft() {
+            pageLeft.tryEmit(Unit)
         }
 
         /** Whether the position is allowed, and precise enough to tell an arrival. */
