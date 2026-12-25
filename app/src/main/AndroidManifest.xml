@@ -70,16 +70,6 @@
                 android:resource="@xml/nfc_tech_filter" />
         </activity>
 
-        <!-- The owner's health card on arrival. The attribute, and not just the code, is what lets its
-             notification open it without unlocking. -->
-        <activity
-            android:name=".medical.CardActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleTask"
-            android:showWhenLocked="true"
-            android:taskAffinity="" />
-
         <service
             android:name=".medical.ArrivalService"
             android:exported="false"

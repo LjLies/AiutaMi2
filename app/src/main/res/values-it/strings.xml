@@ -194,9 +194,12 @@
     <string name="card_save">Salva</string>
     <string name="card_remove_title">Togliere la tessera di %1$s?</string>
     <string name="card_remove_text">Per riaverla dovrai leggerla di nuovo.</string>
-    <string name="card_notification">Tessera sanitaria</string>
-    <string name="card_notification_text">Tocca per mostrare codice fiscale e numero</string>
-    <string name="card_example">Un esempio, perché questa è solo una prova. All\'arrivo qui c\'è la tua tessera.</string>
+    <string name="arrived_info">Dati medici</string>
+    <string name="arrived_card">Tessera sanitaria</string>
+    <string name="arrived_card_short">Tessera</string>
+    <string name="arrived_card_number">N. %s</string>
+    <string name="arrived_card_hide">Nascondi</string>
+    <string name="card_example">Un esempio: questa è solo una prova.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d in attesa</item>
         <item quantity="many">%1$d in attesa</item>

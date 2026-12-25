@@ -3,6 +3,8 @@
 
 package io.github.ljlies.aiutami
 
+import android.content.Intent
+import android.app.PendingIntent
 import android.graphics.Bitmap
 import android.location.Location
 import androidx.activity.ComponentActivity
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,7 +48,6 @@ import io.github.ljlies.aiutami.regions.Trentino
 import io.github.ljlies.aiutami.ui.AboutScreen
 import io.github.ljlies.aiutami.ui.AiutaMiTheme
 import io.github.ljlies.aiutami.ui.ArrivalSettings
-import io.github.ljlies.aiutami.ui.ArrivedCard
 import io.github.ljlies.aiutami.ui.CardList
 import io.github.ljlies.aiutami.ui.EmergencyScreen
 import io.github.ljlies.aiutami.ui.ListScreen
@@ -146,8 +148,15 @@ class ScreenshotTest {
     @Test @Config(qualifiers = "it-rIT-w360dp-h1100dp-xhdpi")
     fun cardsItalian() = shoot("cards-it") { CardList(cards, false, false, true, true, Scan.WAITING, {}, first = true) }
     @Test fun cardsNone() = shoot("cards-none") { CardList(emptyList(), false, false, true, true, Scan.WAITING, {}) }
-    @Test @Config(qualifiers = "it-rIT-w360dp-h740dp-xhdpi")
-    fun cardArrived() = shoot("card-arrived", dark = true) { ArrivedCard(cards[0], false) {} }
+    @Test @Config(qualifiers = "it-rIT-w360dp-h700dp-xhdpi")
+    fun notificationCard() = shoot("notification-card") {
+        Column(Modifier.background(Color.White).padding(16.dp), Arrangement.spacedBy(24.dp)) {
+            for (card in listOf(null, cards[0])) for (l in listOf(R.layout.arrived_small, R.layout.arrived_big)) AndroidView({
+                ArrivalService.arrivedViews(it, l, PendingIntent.getService(it, 0, Intent(), PendingIntent.FLAG_IMMUTABLE), card).apply(it, null)
+                // What a narrow phone leaves beside the icon and the arrow
+            }, Modifier.width(if (l == R.layout.arrived_small) 240.dp else 270.dp))
+        }
+    }
     @Test fun trentoOpen() = shoot("trento-open") { List(trento(0)) }
     @Test @Config(qualifiers = "it-rIT-w411dp-h891dp-xhdpi")
     fun trentoItalian() = shoot("altoadige-open-it", dark = true) { List(trento(8), scroll = 8) }

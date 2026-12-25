@@ -3,6 +3,9 @@
 
 package io.github.ljlies.aiutami
 
+import org.junit.Assert.assertSame
+import android.widget.TextView
+import android.view.View
 import android.Manifest
 import android.app.ActivityManager
 import android.app.ActivityManager.RunningAppProcessInfo
@@ -26,7 +29,6 @@ import io.github.ljlies.aiutami.er.Catalogue
 import io.github.ljlies.aiutami.er.Facility
 import io.github.ljlies.aiutami.er.Kind
 import io.github.ljlies.aiutami.medical.ArrivalService
-import io.github.ljlies.aiutami.medical.CardShown
 import io.github.ljlies.aiutami.medical.CardStore
 import io.github.ljlies.aiutami.medical.HealthCard
 import io.github.ljlies.aiutami.medical.MedicalInfo
@@ -316,19 +318,29 @@ class ArrivalTest {
         try {
             CardStore(app).save(listOf(HealthCard("ROSSI", "ANNA", "RSSNNA80A41F205X", null, "F", "", null, mine = true)))
             val service = follow()
-            assertEquals("not on the way", CardShown.NONE, ArrivalService.card.value)
             arrive()
-            for (i in 1..100) {
+            @Suppress("DEPRECATION")
+            fun code() = shadowOf(service.get()).lastForegroundNotification.bigContentView.apply(app, null).findViewById<TextView>(R.id.card_code)
+            fun waitUntil(what: () -> Boolean) = assertTrue((1..200).any {
                 shadowOf(Looper.getMainLooper()).idle()
-                if (ArrivalService.card.value != CardShown.NONE) break
-                Thread.sleep(10)
-            }
-            assertEquals(CardShown.MINE, ArrivalService.card.value)
-            assertNotNull(shadowOf(notifications).getNotification(ArrivalService.CARD_ID))
+                what().also { done -> if (!done) Thread.sleep(10) }
+            })
+            waitUntil { shadowOf(service.get()).lastForegroundNotificationId == ArrivalService.ARRIVED_ID }
+            assertEquals("only when tapped", View.GONE, code().visibility)
+            val tap = Intent(app, ArrivalService::class.java).setAction("card")
+            service.get().onStartCommand(tap, 0, 2)
+            waitUntil { code().visibility == View.VISIBLE }
+            assertEquals("RSSNNA80A41F205X", code().text)
+            // Folded away with the screen
+            app.sendBroadcast(Intent(Intent.ACTION_SCREEN_OFF))
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(2))
+            assertEquals(View.GONE, code().visibility)
             ArrivalService.stop(app)
-            service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 2)
-            assertEquals(CardShown.NONE, ArrivalService.card.value)
-            assertNull(shadowOf(notifications).getNotification(ArrivalService.CARD_ID))
+            service.get().onStartCommand(shadowOf(app).nextStartedService, 0, 3)
+            val posted = shadowOf(service.get()).lastForegroundNotification
+            service.get().onStartCommand(tap, 0, 4)
+            shadowOf(Looper.getMainLooper()).idle()
+            assertSame("not once it's over", posted, shadowOf(service.get()).lastForegroundNotification)
         } finally {
             CardStore.key = key
         }

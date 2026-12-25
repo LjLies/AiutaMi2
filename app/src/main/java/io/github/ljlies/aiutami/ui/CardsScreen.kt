@@ -292,9 +292,9 @@ internal fun CardList(
     }
 }
 
-/** What's on [card], large enough to be copied by somebody else. [dial] where the phone is unlocked. */
+/** What's on [card], large enough to be copied by somebody else. */
 @Composable
-private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable () -> Unit = {}) = SoftCard {
+private fun CardView(card: HealthCard, more: @Composable () -> Unit = {}) = SoftCard {
     val context = LocalContext.current
     Text(card.surname + " " + card.name, style = MaterialTheme.typography.titleLarge)
     Labelled(stringResource(R.string.card_tax_code)) {
@@ -310,13 +310,13 @@ private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable (
     }
     if (card.hasDoctor) Labelled(stringResource(R.string.card_doctor)) {
         if (card.doctor.isNotEmpty()) Text(card.doctor)
-        if (dial) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             for (phone in card.doctorPhones) FilledTonalButton(onClick = { context.dial(phone) }) {
                 Icon(Icons.Filled.Call, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(phone)
             }
-        } else for (phone in card.doctorPhones) Text(phone)
+        }
     }
     more()
 }
@@ -325,18 +325,6 @@ private fun CardView(card: HealthCard, dial: Boolean = true, more: @Composable (
 private fun Labelled(label: String, content: @Composable () -> Unit) = Column {
     Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
     content()
-}
-
-/** On arrival, for the staff */
-@Composable
-fun ArrivedCard(card: HealthCard, example: Boolean, onClose: () -> Unit) = Scaffold(topBar = { BackTopBar(stringResource(R.string.card_notification), onClose) }) { padding ->
-    Column(
-        Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        if (example) Text(stringResource(R.string.card_example))
-        CardView(card, dial = false)
-    }
 }
 
 @Composable

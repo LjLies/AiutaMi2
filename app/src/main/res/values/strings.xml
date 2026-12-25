@@ -196,9 +196,12 @@
     <string name="card_save">Save</string>
     <string name="card_remove_title">Remove the card of %1$s?</string>
     <string name="card_remove_text">To have it back, you\'ll need to scan it again.</string>
-    <string name="card_notification">Health card</string>
-    <string name="card_notification_text">Tap to show the codice fiscale and card number</string>
-    <string name="card_example">An example, as this is only a trial. On arrival your own card is here.</string>
+    <string name="arrived_info">Medical info</string>
+    <string name="arrived_card">Health card</string>
+    <string name="arrived_card_short">Card</string>
+    <string name="arrived_card_number">No. %s</string>
+    <string name="arrived_card_hide">Hide the card</string>
+    <string name="card_example">An example, as this is only a trial.</string>
     <plurals name="waiting">
         <item quantity="one">%1$d waiting</item>
         <item quantity="other">%1$d waiting</item>
