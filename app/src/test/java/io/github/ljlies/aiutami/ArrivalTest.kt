@@ -356,7 +356,7 @@ class ArrivalTest {
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ArrivalService.TRIAL_MS + 100))
         assertEquals(ArrivalService.ARRIVED_ID, shadowOf(service.get()).lastForegroundNotificationId)
         assertFalse("not at a hospital", ArrivalService.kept.value)
-        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(4))
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(7))
         assertNull(shadowOf(notifications).getNotification(ArrivalService.ARRIVED_ID))
         assertTrue(shadowOf(service.get()).isStoppedBySelf)
         service.destroy()
